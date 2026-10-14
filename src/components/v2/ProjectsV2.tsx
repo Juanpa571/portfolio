@@ -177,10 +177,12 @@ export const ProjectsV2: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Grid de Métricas Clave Auditadas con micro-etiquetas */}
+                  {/* Grid de Métricas Clave Auditadas en Geist */}
                   <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-5 border-t border-white/[0.08]">
                     <div className="p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                      <div className="text-[10px] sm:text-xs font-mono text-slate-400 mb-1">VELOCIDAD</div>
+                      <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
+                        VELOCIDAD
+                      </div>
                       <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-sans tracking-tight text-emerald-400">
                         &lt; 1.5s
                       </div>
@@ -190,7 +192,9 @@ export const ProjectsV2: React.FC = () => {
                     </div>
 
                     <div className="p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                      <div className="text-[10px] sm:text-xs font-mono text-slate-400 mb-1">CONVERSIÓN</div>
+                      <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
+                        CONVERSIÓN
+                      </div>
                       <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-sans tracking-tight text-white">
                         1 Clic
                       </div>
@@ -200,7 +204,9 @@ export const ProjectsV2: React.FC = () => {
                     </div>
 
                     <div className="p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/[0.05]">
-                      <div className="text-[10px] sm:text-xs font-mono text-slate-400 mb-1">GOOGLE</div>
+                      <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
+                        GOOGLE
+                      </div>
                       <div className="text-lg sm:text-xl lg:text-2xl font-extrabold font-sans tracking-tight text-cyan-400">
                         #1 en Cali
                       </div>
@@ -228,7 +234,7 @@ export const ProjectsV2: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] active:scale-[0.98] text-slate-300 hover:text-white border border-white/10 text-xs font-sans font-medium transition-all duration-150"
                     >
-                      <span>Auditar en PageSpeed (100/100)</span>
+                      <span>Auditar en Google PageSpeed</span>
                       <span className="text-slate-500">↗</span>
                     </a>
                   </div>
@@ -249,8 +255,8 @@ export const ProjectsV2: React.FC = () => {
                       className="group/preview block relative rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/40 bg-[#060709] shadow-2xl transition-all duration-300 cursor-pointer"
                       aria-label="Abrir sitio web de Maranatha Papelería Creativa en una nueva pestaña"
                     >
-                      {/* Barra de Navegador / Inspector Minimalista */}
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/[0.08] text-xs font-mono select-none">
+                      {/* Barra de Navegador / Inspector Minimalista en Geist */}
+                      <div className="flex items-center justify-between px-4 py-2.5 bg-white/[0.03] border-b border-white/[0.08] text-xs font-sans select-none">
                         <div className="flex items-center gap-1.5">
                           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                           <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
@@ -262,7 +268,7 @@ export const ProjectsV2: React.FC = () => {
                             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                             <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                           </svg>
-                          <span className="text-slate-300 font-mono">maranathapapeleria.com</span>
+                          <span className="text-slate-300 font-sans font-medium">maranathapapeleria.com</span>
                         </div>
 
                         <div className="w-10" aria-hidden="true" />
@@ -283,9 +289,9 @@ export const ProjectsV2: React.FC = () => {
                         {/* Viñeta sutil de profundidad */}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#060709]/70 via-transparent to-transparent pointer-events-none" />
 
-                        {/* Overlay de Inspección Awwwards (Emerge en hover) */}
+                        {/* Overlay de Inspección (Emerge en hover) */}
                         <div className="absolute inset-0 flex flex-col justify-between p-6 pointer-events-none opacity-0 group-hover/preview:opacity-100 transition-opacity duration-300">
-                          <div className="flex justify-between text-white/40 font-mono text-xs">
+                          <div className="flex justify-between text-white/40 font-sans text-xs">
                             <span>+</span>
                             <span>+</span>
                           </div>
@@ -295,12 +301,12 @@ export const ProjectsV2: React.FC = () => {
                               <span>Explorar catálogo en vivo</span>
                               <span className="text-sm">↗</span>
                             </div>
-                            <span className="text-[11px] font-mono text-slate-300 mt-2.5 tracking-wider">
+                            <span className="text-[11px] font-sans font-medium text-slate-200 mt-2.5 tracking-wider">
                               React 19 · Vite · Cloudflare Pages
                             </span>
                           </div>
 
-                          <div className="flex justify-between text-white/40 font-mono text-xs">
+                          <div className="flex justify-between text-white/40 font-sans text-xs">
                             <span>+</span>
                             <span>+</span>
                           </div>
