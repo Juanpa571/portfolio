@@ -4,9 +4,8 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 export const HeroV2: React.FC = () => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
-  const sheenRef = useRef<HTMLDivElement | null>(null);
 
-  // Física 3D reactiva de grado Awwwards: inclinación angular suave + luz volumétrica reactiva
+  // Física 3D reactiva de grado Awwwards: inclinación angular suave + luz ambiental fluida
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
@@ -17,8 +16,6 @@ export const HeroV2: React.FC = () => {
     let targetTranslateY = 0;
     let targetGlowX = 0;
     let targetGlowY = 0;
-    let targetSheenX = 50;
-    let targetSheenY = 50;
 
     let currentRotateX = 0;
     let currentRotateY = 0;
@@ -26,8 +23,6 @@ export const HeroV2: React.FC = () => {
     let currentTranslateY = 0;
     let currentGlowX = 0;
     let currentGlowY = 0;
-    let currentSheenX = 50;
-    let currentSheenY = 50;
     let rAFId: number;
     let isRunning = false;
 
@@ -46,13 +41,9 @@ export const HeroV2: React.FC = () => {
       targetTranslateX = normX * 16;
       targetTranslateY = normY * 12;
 
-      // Luz volumétrica ambiental en oposición sutil
+      // Luz ambiental en oposición sutil (perspectiva de profundidad)
       targetGlowX = -normX * 28;
       targetGlowY = -normY * 22;
-
-      // Reflejo especular sobre el cristal (0% a 100%)
-      targetSheenX = (normX + 0.5) * 100;
-      targetSheenY = (normY + 0.5) * 100;
     };
 
     const handleMouseLeave = () => {
@@ -62,8 +53,6 @@ export const HeroV2: React.FC = () => {
       targetTranslateY = 0;
       targetGlowX = 0;
       targetGlowY = 0;
-      targetSheenX = 50;
-      targetSheenY = 50;
     };
 
     const updatePhysics = () => {
@@ -74,8 +63,6 @@ export const HeroV2: React.FC = () => {
       currentTranslateY += (targetTranslateY - currentTranslateY) * ease;
       currentGlowX += (targetGlowX - currentGlowX) * ease;
       currentGlowY += (targetGlowY - currentGlowY) * ease;
-      currentSheenX += (targetSheenX - currentSheenX) * ease;
-      currentSheenY += (targetSheenY - currentSheenY) * ease;
 
       const rx = Number(currentRotateX.toFixed(2));
       const ry = Number(currentRotateY.toFixed(2));
@@ -89,11 +76,7 @@ export const HeroV2: React.FC = () => {
       if (glowRef.current) {
         const gx = Number(currentGlowX.toFixed(1));
         const gy = Number(currentGlowY.toFixed(1));
-        glowRef.current.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
-      }
-
-      if (sheenRef.current) {
-        sheenRef.current.style.background = `radial-gradient(circle 650px at ${currentSheenX.toFixed(1)}% ${currentSheenY.toFixed(1)}%, rgba(255,255,255,0.08) 0%, rgba(167,139,250,0.03) 35%, transparent 75%)`;
+        glowRef.current.style.transform = `translate3d(calc(-50% + ${gx}px), calc(-50% + ${gy}px), 0)`;
       }
 
       const isConverged =
@@ -255,11 +238,14 @@ export const HeroV2: React.FC = () => {
           {/* --------------------------------------------------------- */}
           <div className="lg:col-span-6 xl:col-span-6 relative flex flex-col justify-center items-center lg:items-end [perspective:1400px]">
             
-            {/* Halo de luz volumétrica reactiva (se desplaza en oposición sutil al tilt) */}
+            {/* Luz ambiental difusa orgánica (cero bordes rectangulares, disipación radial 100% suave) */}
             <div 
               ref={glowRef}
               aria-hidden="true" 
-              className="absolute -inset-10 bg-gradient-to-tr from-violet-600/[0.16] via-cyan-500/[0.10] to-transparent blur-[45px] md:blur-[105px] rounded-full pointer-events-none will-change-transform" 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] lg:w-[1100px] xl:w-[1250px] h-[550px] lg:h-[700px] pointer-events-none will-change-transform" 
+              style={{
+                background: 'radial-gradient(ellipse 65% 55% at 50% 50%, rgba(139, 92, 246, 0.14) 0%, rgba(56, 189, 248, 0.07) 35%, rgba(14, 165, 233, 0.015) 55%, transparent 70%)',
+              }}
             />
 
             {/* Escenario con física 3D real y preservación de capas de profundidad */}
@@ -302,13 +288,8 @@ export const HeroV2: React.FC = () => {
                 </div>
               </div>
 
-              {/* Contenedor del dispositivo con sheen especular de cristal (translateZ 0px) */}
+              {/* Contenedor del dispositivo (translateZ 0px) */}
               <div className="relative [transform:translateZ(0px)] group/stage">
-                <div 
-                  ref={sheenRef}
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none rounded-2xl z-10 transition-opacity duration-300 opacity-90"
-                />
 
                 <picture>
                   {/* Móvil optimizado (Pantallas hasta 768px / smartphones Retina) */}
