@@ -3,17 +3,33 @@ import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 export const HeroV2: React.FC = () => {
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const glowRef = useRef<HTMLDivElement | null>(null);
+  const sheenRef = useRef<HTMLDivElement | null>(null);
 
-  // Efecto de levitación física por paralaje suave (translate3d sin deformación angular)
+  // Física 3D reactiva de grado Awwwards: inclinación angular suave + luz volumétrica reactiva
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
 
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
+    let targetRotateX = 0;
+    let targetRotateY = 0;
+    let targetTranslateX = 0;
+    let targetTranslateY = 0;
+    let targetGlowX = 0;
+    let targetGlowY = 0;
+    let targetSheenX = 50;
+    let targetSheenY = 50;
+
+    let currentRotateX = 0;
+    let currentRotateY = 0;
+    let currentTranslateX = 0;
+    let currentTranslateY = 0;
+    let currentGlowX = 0;
+    let currentGlowY = 0;
+    let currentSheenX = 50;
+    let currentSheenY = 50;
     let rAFId: number;
+    let isRunning = false;
 
     const handleMouseMove = (e: MouseEvent) => {
       // Normalizado respecto a la ventana con clamp elíptico seguro (Cero reflows)
@@ -21,46 +37,93 @@ export const HeroV2: React.FC = () => {
       const rawY = (e.clientY / window.innerHeight) - 0.5;
       const normX = Math.max(-0.5, Math.min(0.5, rawX));
       const normY = Math.max(-0.5, Math.min(0.5, rawY));
-      targetX = normX * 18; // Desplazamiento sutil controlado en px
-      targetY = normY * 13;
+
+      // Rotación 3D precisa (calibrada para elegancia sobria Awwwards: máx ~5.5deg)
+      targetRotateX = -normY * 8.5;
+      targetRotateY = normX * 10.5;
+
+      // Desplazamiento sutil de masa física
+      targetTranslateX = normX * 16;
+      targetTranslateY = normY * 12;
+
+      // Luz volumétrica ambiental en oposición sutil
+      targetGlowX = -normX * 28;
+      targetGlowY = -normY * 22;
+
+      // Reflejo especular sobre el cristal (0% a 100%)
+      targetSheenX = (normX + 0.5) * 100;
+      targetSheenY = (normY + 0.5) * 100;
     };
 
     const handleMouseLeave = () => {
-      targetX = 0;
-      targetY = 0;
+      targetRotateX = 0;
+      targetRotateY = 0;
+      targetTranslateX = 0;
+      targetTranslateY = 0;
+      targetGlowX = 0;
+      targetGlowY = 0;
+      targetSheenX = 50;
+      targetSheenY = 50;
     };
 
-    let parallaxRunning = false;
-    const updateParallax = () => {
-      currentX += (targetX - currentX) * 0.06;
-      currentY += (targetY - currentY) * 0.06;
-      // Redondear a décima de pixel para evitar raster downsampling difuso en el compositor GPU
-      const posX = Math.abs(currentX) < 0.05 ? 0 : Number(currentX.toFixed(1));
-      const posY = Math.abs(currentY) < 0.05 ? 0 : Number(currentY.toFixed(1));
-      stage.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
-      // Sleep when converged instead of running 60fps indefinitely
-      if (Math.abs(currentX - targetX) > 0.1 || Math.abs(currentY - targetY) > 0.1) {
-        rAFId = requestAnimationFrame(updateParallax);
+    const updatePhysics = () => {
+      const ease = 0.055;
+      currentRotateX += (targetRotateX - currentRotateX) * ease;
+      currentRotateY += (targetRotateY - currentRotateY) * ease;
+      currentTranslateX += (targetTranslateX - currentTranslateX) * ease;
+      currentTranslateY += (targetTranslateY - currentTranslateY) * ease;
+      currentGlowX += (targetGlowX - currentGlowX) * ease;
+      currentGlowY += (targetGlowY - currentGlowY) * ease;
+      currentSheenX += (targetSheenX - currentSheenX) * ease;
+      currentSheenY += (targetSheenY - currentSheenY) * ease;
+
+      const rx = Number(currentRotateX.toFixed(2));
+      const ry = Number(currentRotateY.toFixed(2));
+      const tx = Number(currentTranslateX.toFixed(1));
+      const ty = Number(currentTranslateY.toFixed(1));
+
+      if (stage) {
+        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+
+      if (glowRef.current) {
+        const gx = Number(currentGlowX.toFixed(1));
+        const gy = Number(currentGlowY.toFixed(1));
+        glowRef.current.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      }
+
+      if (sheenRef.current) {
+        sheenRef.current.style.background = `radial-gradient(circle 650px at ${currentSheenX.toFixed(1)}% ${currentSheenY.toFixed(1)}%, rgba(255,255,255,0.08) 0%, rgba(167,139,250,0.03) 35%, transparent 75%)`;
+      }
+
+      const isConverged =
+        Math.abs(currentRotateX - targetRotateX) < 0.02 &&
+        Math.abs(currentRotateY - targetRotateY) < 0.02 &&
+        Math.abs(currentTranslateX - targetTranslateX) < 0.05 &&
+        Math.abs(currentTranslateY - targetTranslateY) < 0.05;
+
+      if (!isConverged) {
+        rAFId = requestAnimationFrame(updatePhysics);
       } else {
-        parallaxRunning = false;
+        isRunning = false;
       }
     };
 
-    const startParallax = () => {
-      if (!parallaxRunning) {
-        parallaxRunning = true;
-        rAFId = requestAnimationFrame(updateParallax);
+    const startLoop = () => {
+      if (!isRunning) {
+        isRunning = true;
+        rAFId = requestAnimationFrame(updatePhysics);
       }
     };
 
     const handleMouseMoveWrapped = (e: MouseEvent) => {
       handleMouseMove(e);
-      startParallax();
+      startLoop();
     };
 
     const handleMouseLeaveWrapped = () => {
       handleMouseLeave();
-      startParallax();
+      startLoop();
     };
 
     window.addEventListener('mousemove', handleMouseMoveWrapped, { passive: true });
@@ -188,23 +251,24 @@ export const HeroV2: React.FC = () => {
           </div>
 
           {/* --------------------------------------------------------- */}
-          {/* COLUMNA DERECHA: AUTORÍA DIRECTA + MOCKUP DE MARANATHA    */}
+          {/* COLUMNA DERECHA: AUTORÍA DIRECTA + ESCENARIO 3D INTERACTIVO */}
           {/* --------------------------------------------------------- */}
-          <div className="lg:col-span-6 xl:col-span-6 relative flex flex-col justify-center items-center lg:items-end">
+          <div className="lg:col-span-6 xl:col-span-6 relative flex flex-col justify-center items-center lg:items-end [perspective:1400px]">
             
-            {/* Resplandor ambiental de pantalla (Ambilight orgánico calibrado con la pantalla lavanda) */}
+            {/* Halo de luz volumétrica reactiva (se desplaza en oposición sutil al tilt) */}
             <div 
+              ref={glowRef}
               aria-hidden="true" 
-              className="absolute -inset-10 bg-gradient-to-tr from-violet-500/[0.10] via-cyan-500/[0.05] to-transparent blur-[35px] md:blur-[90px] rounded-full pointer-events-none" 
+              className="absolute -inset-10 bg-gradient-to-tr from-violet-600/[0.16] via-cyan-500/[0.10] to-transparent blur-[45px] md:blur-[105px] rounded-full pointer-events-none will-change-transform" 
             />
 
-            {/* Objeto visual libre con escala calibrada para llenar el espacio sin desbordar el alto */}
+            {/* Escenario con física 3D real y preservación de capas de profundidad */}
             <div 
               ref={stageRef}
-              className="relative w-full max-w-[760px] lg:max-w-[840px] xl:max-w-[920px] 2xl:max-w-[980px] transition-transform duration-75 ease-out will-change-transform"
+              className="relative w-full max-w-[760px] lg:max-w-[840px] xl:max-w-[920px] 2xl:max-w-[980px] will-change-transform [transform-style:preserve-3d] select-none"
             >
-              {/* Micro-ficha de autoría humana situada justo arriba del showcase */}
-              <div className="mb-3.5 flex items-center justify-between gap-3 px-1">
+              {/* Micro-ficha de autoría humana (Capa Z frontal: translateZ 26px) */}
+              <div className="mb-3.5 flex items-center justify-between gap-3 px-1 [transform:translateZ(26px)] will-change-transform">
                 <div className="flex items-center gap-3">
                   <div className="relative shrink-0">
                     <img
@@ -238,43 +302,52 @@ export const HeroV2: React.FC = () => {
                 </div>
               </div>
 
-              <picture>
-                {/* Móvil optimizado (Pantallas hasta 768px / smartphones Retina) */}
-                <source 
-                  media="(max-width: 768px)"
-                  type="image/webp" 
-                  srcSet="/hero-showcase-mobile.webp" 
-                  width="720"
-                  height="405"
+              {/* Contenedor del dispositivo con sheen especular de cristal (translateZ 0px) */}
+              <div className="relative [transform:translateZ(0px)] group/stage">
+                <div 
+                  ref={sheenRef}
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none rounded-2xl z-10 transition-opacity duration-300 opacity-90"
                 />
-                {/* Escritorio y pantallas grandes (Desktop / Retina 2x) */}
-                <source 
-                  media="(min-width: 769px)"
-                  type="image/webp" 
-                  srcSet="/hero-showcase-desktop.webp 1x, /hero-showcase.webp 2x" 
-                  width="840"
-                  height="473"
-                />
-                <img
-                  src="/hero-showcase-mobile.webp"
-                  alt="Sitio web y catálogo interactivo para Maranatha Papelería en Cali optimizado para vender en laptop y celular por Juan Pablo Chacón"
-                  className="w-full h-auto object-contain cursor-default transition-all duration-300 ease-out md:drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)] md:[filter:drop-shadow(0px_10px_25px_rgba(167,139,250,0.18))_drop-shadow(0px_25px_50px_rgba(0,0,0,0.85))] hover:md:[filter:drop-shadow(0px_15px_35px_rgba(167,139,250,0.30))_drop-shadow(0px_30px_60px_rgba(0,0,0,0.95))] hover:md:-translate-y-[4px]"
-                  style={{
-                    imageRendering: 'auto',
-                    WebkitBackfaceVisibility: 'hidden',
-                    aspectRatio: '840 / 473',
-                  }}
-                  width="840"
-                  height="473"
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  onLoad={() => {
-                    (window as any).__heroLoaded = true;
-                    window.dispatchEvent(new Event('hero-loaded'));
-                  }}
-                />
-              </picture>
+
+                <picture>
+                  {/* Móvil optimizado (Pantallas hasta 768px / smartphones Retina) */}
+                  <source 
+                    media="(max-width: 768px)"
+                    type="image/webp" 
+                    srcSet="/hero-showcase-mobile.webp" 
+                    width="720"
+                    height="405"
+                  />
+                  {/* Escritorio y pantallas grandes (Desktop / Retina 2x) */}
+                  <source 
+                    media="(min-width: 769px)"
+                    type="image/webp" 
+                    srcSet="/hero-showcase-desktop.webp 1x, /hero-showcase.webp 2x" 
+                    width="840"
+                    height="473"
+                  />
+                  <img
+                    src="/hero-showcase-mobile.webp"
+                    alt="Sitio web y catálogo interactivo para Maranatha Papelería en Cali optimizado para vender en laptop y celular por Juan Pablo Chacón"
+                    className="w-full h-auto object-contain cursor-default transition-all duration-300 ease-out md:drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)] md:[filter:drop-shadow(0px_10px_25px_rgba(167,139,250,0.18))_drop-shadow(0px_25px_50px_rgba(0,0,0,0.85))] group-hover/stage:md:[filter:drop-shadow(0px_16px_35px_rgba(167,139,250,0.28))_drop-shadow(0px_32px_65px_rgba(0,0,0,0.95))]"
+                    style={{
+                      imageRendering: 'auto',
+                      WebkitBackfaceVisibility: 'hidden',
+                      aspectRatio: '840 / 473',
+                    }}
+                    width="840"
+                    height="473"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    onLoad={() => {
+                      (window as any).__heroLoaded = true;
+                      window.dispatchEvent(new Event('hero-loaded'));
+                    }}
+                  />
+                </picture>
+              </div>
             </div>
 
           </div>
