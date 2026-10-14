@@ -107,7 +107,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
     <div className="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/15 shadow-[0_4px_30px_rgba(0,0,0,0.5)] font-sans">
       {/* Encabezado del Widget */}
       <div className="border-b border-white/[0.08] pb-5 mb-6">
-        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight font-['Plus_Jakarta_Sans',sans-serif]">
+        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
           Calcula el rango de inversión justo para tu proyecto.
         </h3>
         <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed font-normal max-w-xl">

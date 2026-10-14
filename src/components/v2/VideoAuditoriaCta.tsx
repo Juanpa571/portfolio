@@ -11,7 +11,7 @@ export const VideoAuditoriaCta: React.FC = () => {
       <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/15 shadow-[0_4px_40px_rgba(0,0,0,0.6)] space-y-6 text-left">
         {/* Titular */}
         <div className="space-y-3 border-b border-white/[0.08] pb-5">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
             ¿Tu empresa ya tiene una página web y sientes que no genera ventas?
           </h2>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">

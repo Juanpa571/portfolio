@@ -101,7 +101,7 @@ export const ProjectsV2: React.FC = () => {
                       <span className="text-emerald-400 font-semibold">100/100 EN GOOGLE</span>
                     </div>
 
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                       Maranatha Papelería Creativa
                     </h3>
                     
