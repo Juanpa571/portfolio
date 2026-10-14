@@ -182,10 +182,6 @@ export const FaqV2: React.FC = () => {
         {/* ENCABEZADO EDITORIAL DEL BLOQUE: DUDAS FRECUENTES         */}
         {/* ========================================================= */}
         <div id="faq-header" className="max-w-3xl mb-12 sm:mb-16">
-          <div className="text-xs font-sans font-medium tracking-wider text-slate-300 uppercase mb-4">
-            Preguntas Frecuentes & Inversión
-          </div>
-          
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Precios, tiempos{' '}
             <span className="text-slate-200">

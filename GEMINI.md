@@ -36,4 +36,22 @@
    - La métrica oficial, real y verificable de rendimiento de JP Studios es **menos de 2.5 segundos (`< 2.5s`)**.
    - Queda TERMINANTEMENTE PROHIBIDO inventar o prometer tiempos de carga de *"menos de 1 segundo"*, *"0.8 segundos"* o cualquier otra cifra inflada. Toda referencia a velocidad debe ceñirse con honestidad técnica a la promesa real: **carga rápida en menos de 2.5 segundos (`< 2.5s`)**.
 
+7. **Verificación Estricta y Obligatoria de Correos y Entregabilidad (Cero Rebotes / Anti-Bounce):**
+   - **Mandato Universal de Triple Candado:** Aplica de forma retroactiva a TODOS los prospectos ya investigados en la base de datos y a TODOS los que se investiguen en el futuro. Queda terminantemente PROHIBIDO despachar correos o almacenar prospectos como "listos para envío" sin pasar antes por los **3 Candados de Verificación**:
+     1. **Candado Web (HTTP 200 OK y Sitio Vivo):** Verificar mediante petición HTTP/HTTPS que la página web esté activa y cargando contenido legítimo. Descartar de inmediato dominios caídos, pantallas de *Account Suspended*, *Cpanel Default Page*, *Hosting Vencido*, o páginas de dominios en venta/aparcados.
+     2. **Candado DNS MX Activo y Resoluble:** Verificar que el dominio del correo tenga registros MX válidos y servidores de correo autorizados activos en DNS.
+     3. **Filtro Estricto de Correo Visible en la Web (Presencia Real en HTML):**
+        - **Obligación de Correo Visible:** El correo electrónico DEBE estar publicado y visible de forma explícita en el sitio web del prospecto (pie de página, barra superior o sección de contacto/cotizaciones). Queda terminantemente PROHIBIDO deducir, adivinar o asumir correos estándar tipo `contacto@dominio.com` o `ventas@dominio.com` si no aparecen en el código HTML de la página web. Si la empresa no publica un correo en su web, NO se envía correo electrónico.
+        - **Buzones Departamentales Reales:** Priorizar los correos comerciales activos encontrados en la web (`ventas@`, `comercial@`, `gerencia@`, `cotizaciones@` o nombres propios corporativos).
+        - **Prohibición de Alias Técnicos:** Prohibido terminantemente enviar a alias obsoletos o de riesgo (`webmaster@`, `admin@`, `root@`, `postmaster@`) o buzones dummy (`empresa.com`, `doe.com`).
+        - **Cero Rebotes por Inexistencia:** Descartar de inmediato buzones que no existan o devuelvan rechazos de política (DBEB de Microsoft Exchange, 550 NoSuchUser).
+   - **Depuración Obligatoria de Bases de Datos:** Antes de reactivar o despachar lotes de cualquier lista existente (`prospectos_master_*.json`, `pipeline_*.json`, etc.), la base debe ser auditada y filtrada mediante un script automatizado que ejecute este Cuádruple Candado (Web Viva + DNS MX + Presencia Real en HTML + Buzón Válido), descartando las entradas que fallen y generando una lista limpia certificada.
+
+8. **Foco en Dolores Reales vs. Tareas Genéricas y Lenguaje Simple (Cero "Botones de WhatsApp"):**
+   - **Prohibido vender comodidades genéricas:** Queda terminantemente PROHIBIDO usar como argumento de venta o propuesta de valor frases triviales como *"colocar botones directos a WhatsApp"* o *"poner enlaces de contacto"*, ya que cualquier persona o creador novato puede poner un botón y no justifica el valor de un servicio profesional.
+   - **Propuesta de valor orientada a conversión real:** En su lugar, formular la solución desde la arquitectura y el resultado comercial tangible: *"estructuro las secciones de la página web para que tengan la mayor probabilidad de que un visitante termine contactándose con ustedes"* o *"diseño el recorrido del usuario para convertir visitas frías en cotizaciones reales"*.
+   - **Lenguaje simple y dolores que de verdad duelan:** Hablar en términos cotidianos que cualquier dueño de empresa o gerente entienda de inmediato, atacando los dolores reales del negocio (clientes que se van con la competencia porque la web no abre rápido, información técnica imposible de leer en celulares, catálogos pesados en PDF que nadie descarga, falta de posicionamiento en Google cuando buscan su servicio en su ciudad).
+
+
+
 

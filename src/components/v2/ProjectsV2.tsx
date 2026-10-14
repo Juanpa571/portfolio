@@ -29,10 +29,6 @@ export const ProjectsV2: React.FC = () => {
         {/* ENCABEZADO EDITORIAL DEL BLOQUE: EVIDENCIA REAL           */}
         {/* ========================================================= */}
         <div id="proyectos-header" className="max-w-3xl mb-16 sm:mb-20">
-          <div className="text-xs font-sans font-semibold tracking-widest text-cyan-400 uppercase mb-4">
-            Evidencia de Ingeniería & Negocio
-          </div>
-          
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Casos de estudio donde la técnica{' '}
             <span className="text-white">genera ventas.</span>

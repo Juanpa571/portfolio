@@ -40,10 +40,6 @@ export const ServicesV2: React.FC = () => {
         {/* ENCABEZADO EDITORIAL DEL BLOQUE: LA SOLUCIÓN ESTRUCTURADA */}
         {/* ========================================================= */}
         <div id="servicios-header" className="max-w-3xl mb-16 sm:mb-20">
-          <div className="text-xs font-sans font-semibold tracking-widest text-emerald-400 uppercase mb-4">
-            Pilares del Servicio
-          </div>
-          
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Desarrollo web a la medida{' '}
             <span className="text-emerald-400">
@@ -272,9 +268,6 @@ export const ServicesV2: React.FC = () => {
         <div className="mt-8 sm:mt-16 p-5 sm:p-8 lg:p-9 rounded-2xl bg-white/[0.02] border border-white/[0.08] backdrop-blur-sm">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 pb-4 sm:pb-6 border-b border-white/[0.08]">
             <div className="max-w-2xl">
-              <div className="text-[11px] sm:text-xs font-sans text-slate-400 font-semibold tracking-widest uppercase mb-1 sm:mb-2">
-                Protocolo de Entrega & Garantía Técnica
-              </div>
               <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
                 Auditoría exhaustiva antes de publicar
               </h3>

@@ -320,10 +320,6 @@ export const ContactV2: React.FC = () => {
           {/* ========================================================= */}
           <div className="lg:col-span-4 flex flex-col justify-between self-stretch space-y-10">
             <div id="contacto-header">
-              <div className="text-xs font-['Geist',sans-serif] font-medium tracking-wider text-emerald-400 uppercase mb-4">
-                Cotización sin Fricción
-              </div>
-
               <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.03em] text-white leading-[1.1]">
                 Inicia tu proyecto{' '}
                 <span className="text-emerald-400">

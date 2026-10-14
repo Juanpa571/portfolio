@@ -455,9 +455,6 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
         {/* Banner de Cierre: El Puente hacia la Solución */}
         <div className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-3xl bg-gradient-to-r from-white/[0.05] via-white/[0.02] to-transparent border border-white/10 backdrop-blur-md">
           <div className="max-w-2xl">
-            <div className="text-xs font-mono text-cyan-400 uppercase tracking-widest mb-2 font-medium">
-              Solución de Ingeniería Web
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               ¿Tu página web no aparece o no convierte visitantes en clientes?
             </h2>

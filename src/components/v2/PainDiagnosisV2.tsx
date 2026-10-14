@@ -15,10 +15,6 @@ export const PainDiagnosisV2: React.FC = () => {
         {/* ENCABEZADO EDITORIAL DEL BLOQUE: EL ESPEJO DE LA REALIDAD   */}
         {/* ========================================================= */}
         <div id="diagnostico-header" className="max-w-3xl mb-16 sm:mb-20">
-          <div className="text-xs font-sans font-semibold tracking-widest text-rose-400 uppercase mb-4">
-            Diagnóstico
-          </div>
-          
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Por qué tu página web{' '}
             <span className="text-rose-400">
@@ -184,9 +180,6 @@ export const PainDiagnosisV2: React.FC = () => {
         <div className="mt-7 sm:mt-14 lg:mt-16 p-6 sm:p-8 lg:p-10 rounded-2xl bg-gradient-to-r from-white/[0.03] via-white/[0.02] to-transparent border border-white/[0.08]">
           <div className="space-y-6">
             <div className="max-w-3xl">
-              <div className="text-xs font-sans font-semibold tracking-widest text-slate-400 uppercase mb-2">
-                Comparativa de Retorno de Inversión
-              </div>
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug">
                 El verdadero costo de una página web barata
               </h3>

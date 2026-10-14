@@ -135,10 +135,6 @@ export const ProcessV2: React.FC = () => {
         {/* ENCABEZADO EDITORIAL DEL BLOQUE: METODOLOGÍA Y PLAZOS     */}
         {/* ========================================================= */}
         <div id="proceso-header" className="max-w-3xl mb-12 sm:mb-16">
-          <div className="text-xs font-['Geist',sans-serif] font-medium tracking-wider text-cyan-400 uppercase mb-4">
-            Metodología y Plazos
-          </div>
-          
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             De la idea a tu web lista{' '}
             <span className="text-cyan-400">
