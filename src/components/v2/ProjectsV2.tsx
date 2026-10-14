@@ -92,14 +92,6 @@ export const ProjectsV2: React.FC = () => {
                 {/* Columna Izquierda: Arquitectura del Caso y Métricas Reales */}
                 <div className="lg:col-span-6 flex flex-col justify-between h-full space-y-6">
                   <div>
-                    {/* Metadatos funcionales sin cápsulas */}
-                    <div className="flex items-center gap-3 text-xs font-mono text-slate-400 mb-3">
-                      <span className="text-cyan-400 font-bold">CASO 01</span>
-                      <span className="text-white/20">/</span>
-                      <span>CALI, COLOMBIA</span>
-                      <span className="text-white/20">/</span>
-                      <span className="text-emerald-400 font-semibold">100/100 EN GOOGLE</span>
-                    </div>
 
                     <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
                       Maranatha Papelería Creativa
