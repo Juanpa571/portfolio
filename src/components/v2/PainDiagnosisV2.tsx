@@ -177,8 +177,12 @@ export const PainDiagnosisV2: React.FC = () => {
         {/* ========================================================= */}
         {/* PANEL COMPARATIVO DE CONTRASTE: EL VERDADERO COSTO DE UNA WEB */}
         {/* ========================================================= */}
-        <div className="mt-7 sm:mt-14 lg:mt-16 p-6 sm:p-8 lg:p-10 rounded-2xl bg-gradient-to-r from-white/[0.03] via-white/[0.02] to-transparent border border-white/[0.08]">
-          <div className="space-y-6">
+        <GlowingEdgeCard
+          mode="dark"
+          glowColor="rose"
+          className="mt-7 sm:mt-14 lg:mt-16"
+        >
+          <div className="p-6 sm:p-8 lg:p-10 space-y-6">
             <div className="max-w-3xl">
               <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight leading-snug">
                 El verdadero costo de una página web barata
@@ -258,7 +262,7 @@ export const PainDiagnosisV2: React.FC = () => {
               </a>
             </div>
           </div>
-        </div>
+        </GlowingEdgeCard>
 
       </div>
     </section>
