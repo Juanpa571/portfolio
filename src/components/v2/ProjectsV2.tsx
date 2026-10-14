@@ -85,7 +85,7 @@ export const ProjectsV2: React.FC = () => {
         {/* ========================================================= */}
         <div className="space-y-12 sm:space-y-16">
           
-          <GlowingEdgeCard mode="dark" glowColor="cyan" className="overflow-hidden">
+          <GlowingEdgeCard mode="dark" className="overflow-hidden">
             <article className="p-6 sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
@@ -252,7 +252,7 @@ export const ProjectsV2: React.FC = () => {
                       href="https://maranathapapeleria.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/preview block relative rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/40 bg-[#060709] shadow-2xl transition-all duration-300 cursor-pointer"
+                      className="group/preview block relative rounded-2xl overflow-hidden border border-white/10 hover:border-white/20 bg-[#060709] shadow-2xl transition-all duration-300 cursor-pointer"
                       aria-label="Abrir sitio web de Maranatha Papelería Creativa en una nueva pestaña"
                     >
                       {/* Barra de Navegador / Inspector Minimalista en Geist */}
