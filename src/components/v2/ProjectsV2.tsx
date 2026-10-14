@@ -93,7 +93,7 @@ export const ProjectsV2: React.FC = () => {
                 <div className="lg:col-span-6 flex flex-col justify-between h-full space-y-6">
                   <div>
 
-                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight font-['Plus_Jakarta_Sans',sans-serif]">
+                    <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
                       Maranatha Papelería Creativa
                     </h3>
                     
@@ -101,13 +101,13 @@ export const ProjectsV2: React.FC = () => {
                       Catálogo digital de productos y sistema de cotizaciones directas a WhatsApp.
                     </p>
 
-                    {/* Navegación por pestañas de análisis técnico */}
+                    {/* Navegación por pestañas de análisis técnico en Geist Sans */}
                     <div className="mt-6 pt-5 border-t border-white/[0.08]">
-                      <div className="flex border-b border-white/[0.08] gap-4 sm:gap-6 text-xs font-mono mb-4">
+                      <div className="flex border-b border-white/[0.08] gap-4 sm:gap-6 text-xs font-sans tracking-wide mb-4">
                         <button
                           type="button"
                           onClick={() => setActiveTab('reto')}
-                          className={`pb-2.5 transition-all text-left ${
+                          className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'reto'
                               ? 'text-white font-bold border-b-2 border-rose-400'
                               : 'text-slate-400 hover:text-slate-200'
@@ -118,7 +118,7 @@ export const ProjectsV2: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveTab('ingenieria')}
-                          className={`pb-2.5 transition-all text-left ${
+                          className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'ingenieria'
                               ? 'text-white font-bold border-b-2 border-cyan-400'
                               : 'text-slate-400 hover:text-slate-200'
@@ -129,7 +129,7 @@ export const ProjectsV2: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setActiveTab('impacto')}
-                          className={`pb-2.5 transition-all text-left ${
+                          className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'impacto'
                               ? 'text-white font-bold border-b-2 border-emerald-400'
                               : 'text-slate-400 hover:text-slate-200'
@@ -265,10 +265,7 @@ export const ProjectsV2: React.FC = () => {
                           <span className="text-slate-300 font-mono">maranathapapeleria.com</span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold tracking-wider">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                          <span>100/100</span>
-                        </div>
+                        <div className="w-10" aria-hidden="true" />
                       </div>
 
                       {/* Contenedor de la Imagen con Zoom Suave y Overlay Elegante */}
