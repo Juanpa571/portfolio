@@ -23,62 +23,23 @@ interface SectionTheme {
   headerBorder: string;
 }
 
+const UNIFIED_NOCTURNAL_THEME: SectionTheme = {
+  accentColor: '#10b981', // Emerald 500
+  glowColor: 'rgba(16, 185, 129, 0.45)',
+  badgeBg: 'rgba(16, 185, 129, 0.1)',
+  headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.35) 50%, transparent 100%)',
+};
+
 const SECTION_THEMES: Record<string, SectionTheme> = {
-  servicios: {
-    accentColor: '#34d399', // Emerald 400
-    glowColor: 'rgba(52, 211, 153, 0.55)',
-    badgeBg: 'rgba(52, 211, 153, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.35) 50%, transparent 100%)',
-  },
-  proyectos: {
-    accentColor: '#38bdf8', // Cyan / Sky 400
-    glowColor: 'rgba(56, 189, 248, 0.55)',
-    badgeBg: 'rgba(56, 189, 248, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.35) 50%, transparent 100%)',
-  },
-  proceso: {
-    accentColor: '#c084fc', // Purple 400
-    glowColor: 'rgba(192, 132, 252, 0.55)',
-    badgeBg: 'rgba(192, 132, 252, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.35) 50%, transparent 100%)',
-  },
-  precios: {
-    accentColor: '#fbbf24', // Amber 400
-    glowColor: 'rgba(251, 191, 36, 0.55)',
-    badgeBg: 'rgba(251, 191, 36, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.35) 50%, transparent 100%)',
-  },
-  faq: {
-    accentColor: '#38bdf8', // Sky 400
-    glowColor: 'rgba(56, 189, 248, 0.55)',
-    badgeBg: 'rgba(56, 189, 248, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.35) 50%, transparent 100%)',
-  },
-  // Subpágina Guía de Precios
-  'tabla-precios': {
-    accentColor: '#fbbf24',
-    glowColor: 'rgba(251, 191, 36, 0.55)',
-    badgeBg: 'rgba(251, 191, 36, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.35) 50%, transparent 100%)',
-  },
-  'costos-recurrentes': {
-    accentColor: '#34d399',
-    glowColor: 'rgba(52, 211, 153, 0.55)',
-    badgeBg: 'rgba(52, 211, 153, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.35) 50%, transparent 100%)',
-  },
-  'checklist-contratacion': {
-    accentColor: '#38bdf8',
-    glowColor: 'rgba(56, 189, 248, 0.55)',
-    badgeBg: 'rgba(56, 189, 248, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.35) 50%, transparent 100%)',
-  },
-  'tarifas-jp': {
-    accentColor: '#c084fc',
-    glowColor: 'rgba(192, 132, 252, 0.55)',
-    badgeBg: 'rgba(192, 132, 252, 0.1)',
-    headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(192, 132, 252, 0.35) 50%, transparent 100%)',
-  },
+  servicios: UNIFIED_NOCTURNAL_THEME,
+  proyectos: UNIFIED_NOCTURNAL_THEME,
+  proceso: UNIFIED_NOCTURNAL_THEME,
+  precios: UNIFIED_NOCTURNAL_THEME,
+  faq: UNIFIED_NOCTURNAL_THEME,
+  'tabla-precios': UNIFIED_NOCTURNAL_THEME,
+  'costos-recurrentes': UNIFIED_NOCTURNAL_THEME,
+  'checklist-contratacion': UNIFIED_NOCTURNAL_THEME,
+  'tarifas-jp': UNIFIED_NOCTURNAL_THEME,
 };
 
 const DEFAULT_THEME: SectionTheme = {
@@ -526,7 +487,7 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
                 className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-slate-200 transition-colors py-3 px-3.5 -mx-3.5 rounded-xl flex items-center justify-between border-b border-white/[0.06]"
               >
                 <span>Auditoría en Google</span>
-                <span className="text-xs font-mono text-cyan-400">Herramienta ↗</span>
+                <span className="text-xs font-mono text-emerald-400">Herramienta ↗</span>
               </a>
             </nav>
           </div>

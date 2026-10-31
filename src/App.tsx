@@ -64,26 +64,26 @@ export const App: React.FC = () => {
     <ErrorBoundary>
       <div 
         id="top" 
-        className="min-h-screen bg-[#070709] text-slate-100 selection:bg-cyan-500 selection:text-black font-sans antialiased relative"
+        className="min-h-screen bg-[#070b14] text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans antialiased relative"
       >
         {isNotFound ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#070709]" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
             <NotFoundPage onNavigateHome={() => navigate('/')} />
           </Suspense>
         ) : isPrecios ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#070709]" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
             <CuantoCuestaPaginaWebColombiaPage onNavigateHome={() => navigate('/')} />
           </Suspense>
         ) : isAuditoria ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#070709]" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
             <AuditoriaGooglePage onNavigateHome={() => navigate('/')} />
           </Suspense>
         ) : isPrivacy ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#070709]" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
             <PrivacyPage onNavigateHome={() => navigate('/')} />
           </Suspense>
         ) : isTerms ? (
-          <Suspense fallback={<div className="min-h-screen bg-[#070709]" />}>
+          <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>
             <TermsPage onNavigateHome={() => navigate('/')} />
           </Suspense>
         ) : (

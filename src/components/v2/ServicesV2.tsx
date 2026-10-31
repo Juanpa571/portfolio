@@ -132,7 +132,7 @@ export const ServicesV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           {/* FILA 02: VISIBILIDAD LOCAL Y MOTORES DE BÚSQUEDA       */}
           {/* ------------------------------------------------------- */}
-          <GlowingEdgeCard mode="dark" glowColor="cyan">
+          <GlowingEdgeCard mode="dark" glowColor="emerald">
             <div className="p-6 sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
@@ -272,7 +272,7 @@ export const ServicesV2: React.FC = () => {
         {/* ========================================================= */}
         {/* FRANJA DE PROTOCOLO Y AUDITORÍA: QA, GEO, SEO & SPEED     */}
         {/* ========================================================= */}
-        <GlowingEdgeCard mode="dark" glowColor="cyan" className="mt-8 sm:mt-16">
+        <GlowingEdgeCard mode="dark" glowColor="emerald" className="mt-8 sm:mt-16">
           <div className="p-5 sm:p-8 lg:p-9">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 pb-4 sm:pb-6 border-b border-white/[0.08]">
               <div className="max-w-2xl">
@@ -289,7 +289,7 @@ export const ServicesV2: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 pt-4 sm:pt-6">
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">01</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">01</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Control de Calidad en Celulares</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
@@ -309,7 +309,7 @@ export const ServicesV2: React.FC = () => {
 
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">03</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">03</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Posicionamiento en Google & IA</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">

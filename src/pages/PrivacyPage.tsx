@@ -13,7 +13,7 @@ interface PrivacyPageProps {
 
 export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
   return (
-    <div className="min-h-screen bg-[#070709] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-black flex flex-col justify-between">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col justify-between">
       <MetaTags
         title="Política de Privacidad | JP Studios — Juan Pablo Chacón"
         description="Política de privacidad y tratamiento de datos personales de JP Studios conforme a la Ley 1581 de 2012 de Colombia. Transparencia, seguridad y cero comercialización de datos."

@@ -6,7 +6,7 @@ export const PainDiagnosisV2: React.FC = () => {
   return (
     <section 
       id="diagnostico" 
-      data-ambient-theme="rose"
+      data-ambient-theme="emerald"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -218,8 +218,8 @@ export const PainDiagnosisV2: React.FC = () => {
               </div>
 
               {/* Opción B: Ingeniería web JP Studios */}
-              <div className="p-5 rounded-xl bg-cyan-500/[0.04] border border-cyan-500/20 space-y-3">
-                <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+              <div className="p-5 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
                   <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                   </svg>
@@ -227,15 +227,15 @@ export const PainDiagnosisV2: React.FC = () => {
                 </div>
                 <ul className="space-y-2 text-xs sm:text-sm text-slate-300">
                   <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Carga ágil en &lt; 2.5s con +90 en rendimiento PageSpeed en redes móviles.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Código limpio en React 19 sin dependencias obsoletas ni riesgos de seguridad.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-cyan-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Estructura semántica preparada para competir orgánicamente en los resultados de búsqueda de tu nicho.</span>
                   </li>
                 </ul>
@@ -252,7 +252,7 @@ export const PainDiagnosisV2: React.FC = () => {
               >
                 <span>Ver casos de estudio en vivo</span>
                 <svg 
-                  className="w-4 h-4 text-cyan-400 transition-transform group-hover:translate-y-0.5" 
+                  className="w-4 h-4 text-emerald-400 transition-transform group-hover:translate-y-0.5" 
                   fill="none" 
                   stroke="currentColor" 
                   viewBox="0 0 24 24"

@@ -46,11 +46,11 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
       aria-label="JP Studios Monograma"
     >
       <defs>
-        {/* Gradiente Cian Eléctrico Primario */}
+        {/* Gradiente Esmeralda Nocturno Primario */}
         <linearGradient id="jp-cyan-grad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#00F0FF" />
-          <stop offset="50%" stopColor="#06B6D4" />
-          <stop offset="100%" stopColor="#2563EB" />
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="50%" stopColor="#10B981" />
+          <stop offset="100%" stopColor="#047857" />
         </linearGradient>
 
         {/* Gradiente Titanio / Cristal Reflejado */}
@@ -62,7 +62,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
 
         {/* Sombra sutil de profundidad isométrica */}
         <filter id="jp-glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#06B6D4" floodOpacity="0.4" />
+          <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#10B981" floodOpacity="0.4" />
         </filter>
       </defs>
 

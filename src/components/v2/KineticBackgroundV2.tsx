@@ -56,10 +56,10 @@ export const KineticBackgroundV2: React.FC = () => {
     }
 
     const THEMES: Record<string, ThemePalette> = {
-      cyan: { c1: [0, 240, 255], c2: [37, 99, 235], c3: [79, 70, 229] },
-      rose: { c1: [244, 63, 94], c2: [190, 18, 60], c3: [76, 5, 25] },
-      emerald: { c1: [16, 185, 129], c2: [5, 150, 105], c3: [2, 44, 34] },
-      platinum: { c1: [210, 218, 228], c2: [148, 163, 184], c3: [45, 55, 72] }
+      cyan: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
+      rose: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
+      emerald: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
+      platinum: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] }
     };
 
     const blendColors = (cA: [number, number, number], cB: [number, number, number], t: number): [number, number, number] => {
@@ -245,7 +245,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const c2: [number, number, number] = [Math.round(curC2[0]), Math.round(curC2[1]), Math.round(curC2[2])];
       const c3: [number, number, number] = [Math.round(curC3[0]), Math.round(curC3[1]), Math.round(curC3[2])];
       
-      ctx.fillStyle = '#060709';
+      ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, width, height);
       
       const mouseDx = (mouseX - 0.5) * 100;

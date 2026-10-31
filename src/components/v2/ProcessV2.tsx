@@ -29,15 +29,15 @@ export const ProcessV2: React.FC = () => {
       summary: 'Analizo tu modelo de negocio, lo que vendes y cómo buscan tus servicios en Google.',
       description: 'Defino la estructura de textos comerciales, las rutas de contacto para que los clientes potenciales te escriban o llamen y entrego una cotización formal con precio fijo, sin sorpresas ni cobros imprevistos.',
       deliverable: 'Estructura de la web aprobada y propuesta técnica clara.',
-      accentHex: '#38bdf8',
-      accentColor: 'text-sky-400',
-      activeBorder: 'border-sky-500/40',
-      glowShadow: 'shadow-[0_0_30px_rgba(56,189,248,0.12)]',
-      badgeBorder: 'border-sky-500/25 bg-sky-500/10 text-sky-300',
-      deliverableIconColor: 'text-sky-400',
+      accentHex: '#10b981',
+      accentColor: 'text-emerald-400',
+      activeBorder: 'border-emerald-500/40',
+      glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
-      indicatorActiveBorder: 'border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.4)]',
-      indicatorPhaseColor: 'text-sky-400',
+      indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
+      indicatorPhaseColor: 'text-emerald-400',
     },
     {
       id: 2,
@@ -47,15 +47,15 @@ export const ProcessV2: React.FC = () => {
       summary: 'Construyo tu página desde cero con tecnología moderna ultrarrápida, garantizando una web ligera que nunca se cuelga ni se desconfigura.',
       description: 'Sin plantillas lentas ni plugins pesados de WordPress que ralentizan la carga y se rompen con las actualizaciones. Construyo una plataforma moderna, fiel a la imagen de tu marca y optimizada para vender en celulares y computadores.',
       deliverable: 'Enlace privado para que pruebes la navegación e interacción en vivo.',
-      accentHex: '#38bdf8',
-      accentColor: 'text-sky-400',
-      activeBorder: 'border-sky-500/40',
-      glowShadow: 'shadow-[0_0_30px_rgba(56,189,248,0.12)]',
-      badgeBorder: 'border-sky-500/25 bg-sky-500/10 text-sky-300',
-      deliverableIconColor: 'text-sky-400',
+      accentHex: '#10b981',
+      accentColor: 'text-emerald-400',
+      activeBorder: 'border-emerald-500/40',
+      glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
-      indicatorActiveBorder: 'border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.4)]',
-      indicatorPhaseColor: 'text-sky-400',
+      indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
+      indicatorPhaseColor: 'text-emerald-400',
     },
     {
       id: 3,
@@ -65,15 +65,15 @@ export const ProcessV2: React.FC = () => {
       summary: 'Someto la web a un riguroso control de calidad antes de abrirla a tus clientes.',
       description: 'Compruebo que la web abra en menos de 2 segundos en celulares. Reviso cada botón, enlace y formulario para que no haya fugas de clientes, y configuro la conexión con Google Maps y motores de búsqueda para que empieces a recibir visitas.',
       deliverable: 'Tu web auditada, desplegada en producción y lista para facturar.',
-      accentHex: '#38bdf8',
-      accentColor: 'text-sky-400',
-      activeBorder: 'border-sky-500/40',
-      glowShadow: 'shadow-[0_0_30px_rgba(56,189,248,0.12)]',
-      badgeBorder: 'border-sky-500/25 bg-sky-500/10 text-sky-300',
-      deliverableIconColor: 'text-sky-400',
+      accentHex: '#10b981',
+      accentColor: 'text-emerald-400',
+      activeBorder: 'border-emerald-500/40',
+      glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
-      indicatorActiveBorder: 'border-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.4)]',
-      indicatorPhaseColor: 'text-sky-400',
+      indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
+      indicatorPhaseColor: 'text-emerald-400',
     },
   ];
 
@@ -137,7 +137,7 @@ export const ProcessV2: React.FC = () => {
         <div id="proceso-header" className="max-w-3xl mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             De la idea a tu web lista{' '}
-            <span className="text-cyan-400">
+            <span className="text-emerald-400">
               en 3 pasos.
             </span>
           </h2>
@@ -165,7 +165,7 @@ export const ProcessV2: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleStepClick(item.id)}
-                      className="group/ind flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 active:scale-[0.96] rounded-xl p-1.5 cursor-pointer min-h-[44px] min-w-[44px] transition-transform duration-150"
+                      className="group/ind flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-[0.96] rounded-xl p-1.5 cursor-pointer min-h-[44px] min-w-[44px] transition-transform duration-150"
                       aria-label={`Ver paso ${item.id}: ${item.title}`}
                       aria-current={isCurrent ? 'step' : undefined}
                     >
@@ -221,7 +221,7 @@ export const ProcessV2: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-sans font-semibold bg-white/10 hover:bg-white/20 active:scale-[0.97] text-white border border-white/20 transition-all duration-150 cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-sans font-semibold bg-white/10 hover:bg-white/20 active:scale-[0.97] text-white border border-white/20 transition-all duration-150 cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <span>Reiniciar recorrido</span>
                   <span>↺</span>
@@ -239,7 +239,7 @@ export const ProcessV2: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-sans font-semibold bg-cyan-400 hover:bg-cyan-300 active:scale-[0.97] text-slate-950 transition-all duration-150 shadow-[0_0_18px_rgba(6,182,212,0.3)] hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="min-h-[44px] px-5 py-2.5 rounded-xl text-xs font-sans font-semibold bg-emerald-400 hover:bg-emerald-300 active:scale-[0.97] text-slate-950 transition-all duration-150 shadow-[0_0_18px_rgba(16,185,129,0.25)] hover:shadow-[0_0_24px_rgba(6,182,212,0.5)] cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 >
                   <span>Continuar al paso {activeStep + 1}</span>
                   <span>→</span>
@@ -284,7 +284,7 @@ export const ProcessV2: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleReset}
-                        className="min-h-[44px] px-5 py-3 rounded-xl text-xs font-sans font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        className="min-h-[44px] px-5 py-3 rounded-xl text-xs font-sans font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                       >
                         <span>Reiniciar recorrido</span>
                         <span>↺</span>
@@ -352,7 +352,7 @@ export const ProcessV2: React.FC = () => {
                             <button
                               type="button"
                               onClick={handlePrev}
-                              className="min-h-[44px] px-4 py-3 rounded-xl text-xs font-sans font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                              className="min-h-[44px] px-4 py-3 rounded-xl text-xs font-sans font-medium text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                             >
                               <span>← Anterior</span>
                             </button>
@@ -373,7 +373,7 @@ export const ProcessV2: React.FC = () => {
                             <button
                               type="button"
                               onClick={handleNext}
-                              className="min-h-[44px] px-5 py-3 rounded-xl text-xs font-sans font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950 transition-all shadow-[0_0_18px_rgba(6,182,212,0.3)] cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                              className="min-h-[44px] px-5 py-3 rounded-xl text-xs font-sans font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition-all shadow-[0_0_18px_rgba(16,185,129,0.25)] cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                             >
                               <span>Continuar al Paso {activeStep + 1}</span>
                               <span>→</span>
@@ -428,7 +428,7 @@ export const ProcessV2: React.FC = () => {
                         ✓ Completado
                       </span>
                     ) : isCurrent ? (
-                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-cyan-400">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400">
                         En Foco
                       </span>
                     ) : (
@@ -481,8 +481,8 @@ export const ProcessV2: React.FC = () => {
                       onClick={() => handleStepClick(item.id)}
                       className="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center bg-black/50 backdrop-blur-[2px] cursor-pointer group/lock"
                     >
-                      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 shadow-xl group-hover/lock:scale-105 group-hover/lock:border-cyan-400/40 transition-all">
-                        <svg className="w-5 h-5 text-slate-400 group-hover/lock:text-cyan-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center mb-3 shadow-xl group-hover/lock:scale-105 group-hover/lock:border-emerald-400/40 transition-all">
+                        <svg className="w-5 h-5 text-slate-400 group-hover/lock:text-emerald-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                         </svg>
@@ -501,7 +501,7 @@ export const ProcessV2: React.FC = () => {
                           e.stopPropagation();
                           handleStepClick(item.id);
                         }}
-                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] active:scale-[0.96] text-white border border-white/15 hover:border-cyan-400/40 text-xs font-mono font-medium transition-all duration-150 group-hover/lock:scale-105 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        className="min-h-[44px] px-4 py-2.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] active:scale-[0.96] text-white border border-white/15 hover:border-emerald-400/40 text-xs font-mono font-medium transition-all duration-150 group-hover/lock:scale-105 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                       >
                         <span>Desbloquear paso</span>
                         <span>→</span>
@@ -531,11 +531,11 @@ export const ProcessV2: React.FC = () => {
             href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20conocer%20los%20tiempos%20y%20proceso%20para%20crear%20la%20p%C3%A1gina%20web%20de%20mi%20empresa"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto shrink-0 min-h-[44px] px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-[0.97] backdrop-blur-md text-white border border-white/20 hover:border-cyan-400/50 text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2.5 group cursor-pointer shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_8px_24px_-4px_rgba(0,0,0,0.5)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),0_0_28px_rgba(6,182,212,0.3)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="w-full sm:w-auto shrink-0 min-h-[44px] px-6 py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] active:scale-[0.97] backdrop-blur-md text-white border border-white/20 hover:border-emerald-400/50 text-sm font-bold transition-all duration-150 flex items-center justify-center gap-2.5 group cursor-pointer shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25),0_8px_24px_-4px_rgba(0,0,0,0.5)] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),0_0_28px_rgba(16,185,129,0.3)] hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
-            <WhatsAppIcon className="w-4 h-4 fill-cyan-400 shrink-0 transition-transform group-hover:scale-110" />
+            <WhatsAppIcon className="w-4 h-4 fill-emerald-400 shrink-0 transition-transform group-hover:scale-110" />
             <span>Consultar disponibilidad de fechas</span>
-            <svg className="w-4 h-4 text-cyan-400 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-emerald-400 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>

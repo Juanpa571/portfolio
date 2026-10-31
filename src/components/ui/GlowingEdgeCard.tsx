@@ -24,8 +24,8 @@ function resolveSpotlightColors(color?: string) {
   }
   if (lower.includes('cyan') || lower.includes('192deg') || lower.includes('sky')) {
     return {
-      border: 'rgba(56, 189, 248, 0.60)', // sky-400
-      surface: 'rgba(6, 182, 212, 0.05)',  // cyan-500
+      border: 'rgba(52, 211, 153, 0.60)', // emerald-400
+      surface: 'rgba(16, 185, 129, 0.05)', // emerald-500
     };
   }
   if (lower.includes('emerald') || lower.includes('136deg') || lower.includes('green')) {

@@ -120,7 +120,7 @@ export const HeroV2: React.FC = () => {
   }, []);
 
   return (
-    <section id="hero" data-ambient-theme="cyan" className="relative min-h-screen pt-32 pb-16 lg:pt-[8.5rem] lg:pb-24 xl:pb-28 bg-transparent text-slate-100 flex flex-col justify-center">
+    <section id="hero" data-ambient-theme="emerald" className="relative min-h-screen pt-32 pb-16 lg:pt-[8.5rem] lg:pb-24 xl:pb-28 bg-transparent text-slate-100 flex flex-col justify-center">
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 my-auto">
         
@@ -138,7 +138,7 @@ export const HeroV2: React.FC = () => {
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] 2xl:text-[4.75rem] font-extrabold tracking-[-0.04em] text-white leading-[1.03]">
               Diseño de páginas web en Cali{' '}
               <br />
-              <span className="text-cyan-400 inline-block">
+              <span className="text-emerald-400 inline-block">
                 para vender más.
               </span>
             </h1>
@@ -173,7 +173,7 @@ export const HeroV2: React.FC = () => {
                 className="px-5 sm:px-6 py-3.5 sm:py-4 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] active:scale-[0.96] active:brightness-95 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 text-sm sm:text-base font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] flex items-center gap-2 group"
               >
                 <span>Precios 2026</span>
-                <span className="text-slate-400 group-hover:text-cyan-400 transition-colors">↗</span>
+                <span className="text-slate-400 group-hover:text-emerald-400 transition-colors">↗</span>
               </a>
 
               <a
@@ -195,7 +195,7 @@ export const HeroV2: React.FC = () => {
             {/* Fila de Pilares Reales (Unificados cromáticamente para máxima sobriedad) */}
             <div className="pt-6 sm:pt-8 border-t border-white/[0.08] grid grid-cols-3 gap-6 sm:gap-8">
               <div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight">
                   24/7
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">
@@ -207,7 +207,7 @@ export const HeroV2: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight">
                   1 Clic
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">
@@ -219,7 +219,7 @@ export const HeroV2: React.FC = () => {
               </div>
 
               <div>
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight">
                   &lt; 2.5s
                 </div>
                 <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">
@@ -244,7 +244,7 @@ export const HeroV2: React.FC = () => {
               aria-hidden="true" 
               className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] lg:w-[1100px] xl:w-[1250px] h-[550px] lg:h-[700px] pointer-events-none will-change-transform" 
               style={{
-                background: 'radial-gradient(ellipse 65% 55% at 50% 50%, rgba(139, 92, 246, 0.14) 0%, rgba(56, 189, 248, 0.07) 35%, rgba(14, 165, 233, 0.015) 55%, transparent 70%)',
+                background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(16, 185, 129, 0.13) 0%, rgba(14, 116, 144, 0.08) 35%, rgba(7, 11, 20, 0) 70%)',
               }}
             />
 
@@ -283,7 +283,7 @@ export const HeroV2: React.FC = () => {
 
                 {/* Referencia contextual al proyecto real mostrado */}
                 <div className="hidden sm:flex items-center gap-1.5 text-xs font-sans text-slate-400 tracking-normal">
-                  <span className="w-1.5 h-1.5 rounded-full bg-violet-400/80" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>Caso real: Maranatha</span>
                 </div>
               </div>
@@ -311,7 +311,7 @@ export const HeroV2: React.FC = () => {
                   <img
                     src="/hero-showcase-mobile.webp"
                     alt="Sitio web y catálogo interactivo para Maranatha Papelería en Cali optimizado para vender en laptop y celular por Juan Pablo Chacón"
-                    className="w-full h-auto object-contain cursor-default transition-all duration-300 ease-out md:drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)] md:[filter:drop-shadow(0px_10px_25px_rgba(167,139,250,0.18))_drop-shadow(0px_25px_50px_rgba(0,0,0,0.85))] group-hover/stage:md:[filter:drop-shadow(0px_16px_35px_rgba(167,139,250,0.28))_drop-shadow(0px_32px_65px_rgba(0,0,0,0.95))]"
+                    className="w-full h-auto object-contain cursor-default transition-all duration-300 ease-out md:drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)] md:[filter:drop-shadow(0px_10px_25px_rgba(16,185,129,0.12))_drop-shadow(0px_25px_50px_rgba(0,0,0,0.85))] group-hover/stage:md:[filter:drop-shadow(0px_16px_35px_rgba(16,185,129,0.22))_drop-shadow(0px_32px_65px_rgba(0,0,0,0.95))]"
                     style={{
                       imageRendering: 'auto',
                       WebkitBackfaceVisibility: 'hidden',

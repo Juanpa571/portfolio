@@ -4,7 +4,7 @@ export interface AuditoriaBackgroundProps {
   variant?: 'cyan' | 'platinum';
 }
 
-export const AuditoriaBackground: React.FC<AuditoriaBackgroundProps> = ({ variant = 'cyan' }) => {
+export const AuditoriaBackground: React.FC<AuditoriaBackgroundProps> = ({ variant = 'platinum' }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {

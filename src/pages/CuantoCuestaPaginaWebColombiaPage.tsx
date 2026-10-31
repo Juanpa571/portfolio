@@ -114,7 +114,7 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
         ctaHref="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20le%C3%AD%20tu%20gu%C3%ADa%20de%20precios%20y%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio"
       />
 
-      <main className="relative min-h-screen bg-[#070709] text-slate-100 overflow-hidden font-sans">
+      <main className="relative min-h-screen bg-[#070b14] text-slate-100 overflow-hidden font-sans">
         <AuditoriaBackground variant="platinum" />
 
         {/* ========================================================= */}

@@ -30,7 +30,7 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-[#070709] text-white flex flex-col items-center justify-center p-6 text-center font-sans">
+        <div className="min-h-screen bg-[#070b14] text-white flex flex-col items-center justify-center p-6 text-center font-sans">
           <div className="max-w-md space-y-4">
             <h1 className="text-xl sm:text-2xl font-bold">Actualizando experiencia...</h1>
             <p className="text-sm text-slate-400">

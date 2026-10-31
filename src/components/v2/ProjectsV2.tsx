@@ -61,7 +61,7 @@ export const ProjectsV2: React.FC = () => {
   return (
     <section 
       id="proyectos" 
-      data-ambient-theme="platinum"
+      data-ambient-theme="emerald"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,7 +109,7 @@ export const ProjectsV2: React.FC = () => {
                           onClick={() => setActiveTab('reto')}
                           className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'reto'
-                              ? 'text-white font-bold border-b-2 border-rose-400'
+                              ? 'text-white font-bold border-b-2 border-emerald-400'
                               : 'text-slate-400 hover:text-slate-200'
                           }`}
                         >
@@ -120,7 +120,7 @@ export const ProjectsV2: React.FC = () => {
                           onClick={() => setActiveTab('ingenieria')}
                           className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'ingenieria'
-                              ? 'text-white font-bold border-b-2 border-cyan-400'
+                              ? 'text-white font-bold border-b-2 border-emerald-400'
                               : 'text-slate-400 hover:text-slate-200'
                           }`}
                         >
@@ -207,7 +207,7 @@ export const ProjectsV2: React.FC = () => {
                       <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
                         GOOGLE
                       </div>
-                      <div className="text-lg sm:text-xl lg:text-2xl font-extrabold font-sans tracking-tight text-cyan-400">
+                      <div className="text-lg sm:text-xl lg:text-2xl font-extrabold font-sans tracking-tight text-emerald-400">
                         #1 en Cali
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1 leading-snug">

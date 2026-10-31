@@ -71,7 +71,7 @@
   --font-display: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-surface: #fafaf8;
-  --color-obsidian: #1C1D20;
+  --color-obsidian: #070b14;
   --color-accent: #10b981;
 }
 
@@ -82,7 +82,7 @@
     text-rendering: geometricPrecision;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #070709;
+    background-color: #070b14;
     color: #f8fafc;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
@@ -97,7 +97,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #06b6d4;
+    outline: 2px solid #10b981;
     outline-offset: 3px;
   }
 
@@ -126,8 +126,8 @@
   }
 
   ::selection {
-    background-color: #06b6d4;
-    color: #000000;
+    background-color: #10b981;
+    color: #070b14;
   }
 }
 

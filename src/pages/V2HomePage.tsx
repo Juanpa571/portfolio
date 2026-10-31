@@ -65,7 +65,7 @@ export const V2HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-black relative">
+    <div className="min-h-screen bg-transparent text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 relative">
       <MetaTags
         title="Diseño Web Cali & Páginas Web para Vender | JP Studios"
         description="Estudio de diseño web en Cali y páginas para vender. Sitios web y catálogos de alta velocidad optimizados para posicionar en Google y captar clientes."
