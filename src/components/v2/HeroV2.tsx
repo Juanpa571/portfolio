@@ -22,35 +22,6 @@ export const HeroV2: React.FC = () => {
           {/* --------------------------------------------------------- */}
           <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-6 space-y-6 lg:space-y-7">
             
-            {/* Micro-ficha de autoría humana (Sobria, sin píldoras, tipografía pura) */}
-            <div className="flex items-center gap-3">
-              <div className="relative shrink-0">
-                <img
-                  src="/juan-pablo-chacon.jpg"
-                  alt="Juan Pablo Chacón - Desarrollador Web"
-                  width={40}
-                  height={40}
-                  className="w-10 h-10 rounded-full object-cover border border-white/20 shadow-md"
-                  loading="eager"
-                  decoding="async"
-                />
-                <span 
-                  className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-slate-950" 
-                  title="Disponible para proyectos"
-                />
-              </div>
-              <div>
-                <div className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5 font-sans">
-                  <span>Juan Pablo Chacón</span>
-                  <span className="text-slate-600 font-normal">/</span>
-                  <span className="text-slate-300 font-sans text-xs font-normal tracking-normal">Desarrollador Web</span>
-                </div>
-                <div className="text-xs text-slate-400 font-sans tracking-normal mt-0.5">
-                  Ingeniería y diseño a la medida en Cali
-                </div>
-              </div>
-            </div>
-
             {/* Titular H1 Monumental Preservando estructura y proporción */}
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] 2xl:text-[4.75rem] font-extrabold tracking-[-0.04em] text-white leading-[1.03]">
               Diseño de páginas web en Cali{' '}
