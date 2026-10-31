@@ -1,139 +1,56 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
 export const HeroV2: React.FC = () => {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const glowRef = useRef<HTMLDivElement | null>(null);
-
-  // Física 3D reactiva de grado Awwwards: inclinación angular suave + luz ambiental fluida
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || !window.matchMedia('(pointer: fine)').matches) return;
-
-    let targetRotateX = 0;
-    let targetRotateY = 0;
-    let targetTranslateX = 0;
-    let targetTranslateY = 0;
-    let targetGlowX = 0;
-    let targetGlowY = 0;
-
-    let currentRotateX = 0;
-    let currentRotateY = 0;
-    let currentTranslateX = 0;
-    let currentTranslateY = 0;
-    let currentGlowX = 0;
-    let currentGlowY = 0;
-    let rAFId: number;
-    let isRunning = false;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      // Normalizado respecto a la ventana con clamp elíptico seguro (Cero reflows)
-      const rawX = (e.clientX / window.innerWidth) - 0.5;
-      const rawY = (e.clientY / window.innerHeight) - 0.5;
-      const normX = Math.max(-0.5, Math.min(0.5, rawX));
-      const normY = Math.max(-0.5, Math.min(0.5, rawY));
-
-      // Rotación 3D precisa (calibrada para elegancia sobria Awwwards: máx ~5.5deg)
-      targetRotateX = -normY * 8.5;
-      targetRotateY = normX * 10.5;
-
-      // Desplazamiento sutil de masa física
-      targetTranslateX = normX * 16;
-      targetTranslateY = normY * 12;
-
-      // Luz ambiental en oposición sutil (perspectiva de profundidad)
-      targetGlowX = -normX * 28;
-      targetGlowY = -normY * 22;
-    };
-
-    const handleMouseLeave = () => {
-      targetRotateX = 0;
-      targetRotateY = 0;
-      targetTranslateX = 0;
-      targetTranslateY = 0;
-      targetGlowX = 0;
-      targetGlowY = 0;
-    };
-
-    const updatePhysics = () => {
-      const ease = 0.055;
-      currentRotateX += (targetRotateX - currentRotateX) * ease;
-      currentRotateY += (targetRotateY - currentRotateY) * ease;
-      currentTranslateX += (targetTranslateX - currentTranslateX) * ease;
-      currentTranslateY += (targetTranslateY - currentTranslateY) * ease;
-      currentGlowX += (targetGlowX - currentGlowX) * ease;
-      currentGlowY += (targetGlowY - currentGlowY) * ease;
-
-      const rx = Number(currentRotateX.toFixed(2));
-      const ry = Number(currentRotateY.toFixed(2));
-      const tx = Number(currentTranslateX.toFixed(1));
-      const ty = Number(currentTranslateY.toFixed(1));
-
-      if (stage) {
-        stage.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
-      }
-
-      if (glowRef.current) {
-        const gx = Number(currentGlowX.toFixed(1));
-        const gy = Number(currentGlowY.toFixed(1));
-        glowRef.current.style.transform = `translate3d(calc(-50% + ${gx}px), calc(-50% + ${gy}px), 0)`;
-      }
-
-      const isConverged =
-        Math.abs(currentRotateX - targetRotateX) < 0.02 &&
-        Math.abs(currentRotateY - targetRotateY) < 0.02 &&
-        Math.abs(currentTranslateX - targetTranslateX) < 0.05 &&
-        Math.abs(currentTranslateY - targetTranslateY) < 0.05;
-
-      if (!isConverged) {
-        rAFId = requestAnimationFrame(updatePhysics);
-      } else {
-        isRunning = false;
-      }
-    };
-
-    const startLoop = () => {
-      if (!isRunning) {
-        isRunning = true;
-        rAFId = requestAnimationFrame(updatePhysics);
-      }
-    };
-
-    const handleMouseMoveWrapped = (e: MouseEvent) => {
-      handleMouseMove(e);
-      startLoop();
-    };
-
-    const handleMouseLeaveWrapped = () => {
-      handleMouseLeave();
-      startLoop();
-    };
-
-    window.addEventListener('mousemove', handleMouseMoveWrapped, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeaveWrapped);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMoveWrapped);
-      window.removeEventListener('mouseleave', handleMouseLeaveWrapped);
-      cancelAnimationFrame(rAFId);
-    };
+    (window as any).__heroLoaded = true;
+    window.dispatchEvent(new Event('hero-loaded'));
   }, []);
 
   return (
-    <section id="hero" data-ambient-theme="emerald" className="relative min-h-screen pt-32 pb-16 lg:pt-[8.5rem] lg:pb-24 xl:pb-28 bg-transparent text-slate-100 flex flex-col justify-center">
+    <section id="hero" data-ambient-theme="emerald" className="relative min-h-[90vh] lg:min-h-screen pt-32 pb-16 lg:pt-[8.5rem] lg:pb-24 xl:pb-28 bg-transparent text-slate-100 flex flex-col justify-center">
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 my-auto">
         
         {/* ========================================================= */}
-        {/* GRID PRINCIPAL: TEXTO EDITORIAL (IZQ) + PRODUCTO LIBRE (DER) */}
+        {/* GRID PRINCIPAL: TEXTO EDITORIAL (IZQ) + HORIZONTE NOCTURNO (DER) */}
         {/* ========================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
           
           {/* --------------------------------------------------------- */}
-          {/* COLUMNA IZQUIERDA: COPYWRITING BASADO EN KEYWORD RESEARCH */}
+          {/* COLUMNA IZQUIERDA: AUTORÍA + TITULAR H1 + CTAS + PILARES */}
           {/* --------------------------------------------------------- */}
-          <div className="lg:col-span-6 xl:col-span-6 space-y-6 lg:space-y-7">
+          <div className="lg:col-span-7 xl:col-span-7 2xl:col-span-6 space-y-6 lg:space-y-7">
             
+            {/* Micro-ficha de autoría humana (Sobria, sin píldoras, tipografía pura) */}
+            <div className="flex items-center gap-3">
+              <div className="relative shrink-0">
+                <img
+                  src="/juan-pablo-chacon.jpg"
+                  alt="Juan Pablo Chacón - Desarrollador Web"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10 rounded-full object-cover border border-white/20 shadow-md"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span 
+                  className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-slate-950" 
+                  title="Disponible para proyectos"
+                />
+              </div>
+              <div>
+                <div className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5 font-sans">
+                  <span>Juan Pablo Chacón</span>
+                  <span className="text-slate-600 font-normal">/</span>
+                  <span className="text-slate-300 font-sans text-xs font-normal tracking-normal">Desarrollador Web</span>
+                </div>
+                <div className="text-xs text-slate-400 font-sans tracking-normal mt-0.5">
+                  Ingeniería y diseño a la medida en Cali
+                </div>
+              </div>
+            </div>
+
             {/* Titular H1 Monumental Preservando estructura y proporción */}
             <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] 2xl:text-[4.75rem] font-extrabold tracking-[-0.04em] text-white leading-[1.03]">
               Diseño de páginas web en Cali{' '}
@@ -192,7 +109,7 @@ export const HeroV2: React.FC = () => {
               </a>
             </div>
 
-            {/* Fila de Pilares Reales (Unificados cromáticamente para máxima sobriedad) */}
+            {/* Fila de Pilares Reales (Unificados en Verde Esmeralda para máxima sobriedad) */}
             <div className="pt-6 sm:pt-8 border-t border-white/[0.08] grid grid-cols-3 gap-6 sm:gap-8">
               <div>
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight">
@@ -234,103 +151,10 @@ export const HeroV2: React.FC = () => {
           </div>
 
           {/* --------------------------------------------------------- */}
-          {/* COLUMNA DERECHA: AUTORÍA DIRECTA + ESCENARIO 3D INTERACTIVO */}
+          {/* COLUMNA DERECHA: ESPACIO ABIERTO PARA EL SKYLINE NOCTURNO */}
           {/* --------------------------------------------------------- */}
-          <div className="lg:col-span-6 xl:col-span-6 relative flex flex-col justify-center items-center lg:items-end [perspective:1400px]">
-            
-            {/* Luz ambiental difusa orgánica (cero bordes rectangulares, disipación radial 100% suave) */}
-            <div 
-              ref={glowRef}
-              aria-hidden="true" 
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] lg:w-[1100px] xl:w-[1250px] h-[550px] lg:h-[700px] pointer-events-none will-change-transform" 
-              style={{
-                background: 'radial-gradient(ellipse 70% 55% at 50% 50%, rgba(16, 185, 129, 0.13) 0%, rgba(14, 116, 144, 0.08) 35%, rgba(7, 11, 20, 0) 70%)',
-              }}
-            />
-
-            {/* Escenario con física 3D real y preservación de capas de profundidad */}
-            <div 
-              ref={stageRef}
-              className="relative w-full max-w-[760px] lg:max-w-[840px] xl:max-w-[920px] 2xl:max-w-[980px] will-change-transform [transform-style:preserve-3d] select-none"
-            >
-              {/* Micro-ficha de autoría humana (Capa Z frontal: translateZ 26px) */}
-              <div className="mb-3.5 flex items-center justify-between gap-3 px-1 [transform:translateZ(26px)] will-change-transform">
-                <div className="flex items-center gap-3">
-                  <div className="relative shrink-0">
-                    <img
-                      src="/juan-pablo-chacon.jpg"
-                      alt="Juan Pablo Chacón - Desarrollador Web"
-                      width={38}
-                      height={38}
-                      className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-white/20 shadow-md"
-                    />
-                    <span 
-                      className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 rounded-full ring-2 ring-slate-950" 
-                      title="Disponible para proyectos"
-                    />
-                  </div>
-                  <div>
-                    <div className="text-xs sm:text-sm font-bold text-white tracking-tight flex items-center gap-1.5 font-sans">
-                      <span>Juan Pablo Chacón</span>
-                      <span className="text-slate-600 font-normal">/</span>
-                      <span className="text-slate-300 font-sans text-xs font-normal tracking-normal">Desarrollador Web</span>
-                    </div>
-                    <div className="text-xs text-slate-400 font-sans tracking-normal mt-0.5">
-                      Ingeniería y diseño a la medida en Cali
-                    </div>
-                  </div>
-                </div>
-
-                {/* Referencia contextual al proyecto real mostrado */}
-                <div className="hidden sm:flex items-center gap-1.5 text-xs font-sans text-slate-400 tracking-normal">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Caso real: Maranatha</span>
-                </div>
-              </div>
-
-              {/* Contenedor del dispositivo (translateZ 0px) */}
-              <div className="relative [transform:translateZ(0px)] group/stage">
-
-                <picture>
-                  {/* Móvil optimizado (Pantallas hasta 768px / smartphones Retina) */}
-                  <source 
-                    media="(max-width: 768px)"
-                    type="image/webp" 
-                    srcSet="/hero-showcase-mobile.webp" 
-                    width="720"
-                    height="405"
-                  />
-                  {/* Escritorio y pantallas grandes (Desktop / Retina 2x) */}
-                  <source 
-                    media="(min-width: 769px)"
-                    type="image/webp" 
-                    srcSet="/hero-showcase-desktop.webp 1x, /hero-showcase.webp 2x" 
-                    width="840"
-                    height="473"
-                  />
-                  <img
-                    src="/hero-showcase-mobile.webp"
-                    alt="Sitio web y catálogo interactivo para Maranatha Papelería en Cali optimizado para vender en laptop y celular por Juan Pablo Chacón"
-                    className="w-full h-auto object-contain cursor-default transition-all duration-300 ease-out md:drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)] md:[filter:drop-shadow(0px_10px_25px_rgba(16,185,129,0.12))_drop-shadow(0px_25px_50px_rgba(0,0,0,0.85))] group-hover/stage:md:[filter:drop-shadow(0px_16px_35px_rgba(16,185,129,0.22))_drop-shadow(0px_32px_65px_rgba(0,0,0,0.95))]"
-                    style={{
-                      imageRendering: 'auto',
-                      WebkitBackfaceVisibility: 'hidden',
-                      aspectRatio: '840 / 473',
-                    }}
-                    width="840"
-                    height="473"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    onLoad={() => {
-                      (window as any).__heroLoaded = true;
-                      window.dispatchEvent(new Event('hero-loaded'));
-                    }}
-                  />
-                </picture>
-              </div>
-            </div>
-
+          <div className="lg:col-span-5 xl:col-span-5 2xl:col-span-6 relative hidden lg:flex flex-col justify-end items-end min-h-[380px] pointer-events-none select-none">
+            {/* Espacio intencional para permitir que los rascacielos iluminados y la atmósfera nocturna respiren libremente */}
           </div>
 
         </div>

@@ -24,7 +24,7 @@ export const KineticBackgroundV2: React.FC = () => {
     let targetMouseY = 0.5;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // Canvases fuera de pantalla para rendimiento extremo (pre-renderizado 0 reflows)
+    // Canvases fuera de pantalla pre-renderizados con máscara de difusión ya horneada
     const farSkylineCanvas = document.createElement('canvas');
     const nearSkylineCanvas = document.createElement('canvas');
     const parkCanvas = document.createElement('canvas');
@@ -32,7 +32,6 @@ export const KineticBackgroundV2: React.FC = () => {
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-    // Función pseudo-aleatoria determinista con semilla para evitar parpadeos
     const createPrng = (seed: number) => {
       let s = seed;
       return () => {
@@ -42,16 +41,20 @@ export const KineticBackgroundV2: React.FC = () => {
     };
 
     /**
-     * Pre-renderiza la arquitectura de la ciudad moderna nocturna:
-     * - Capa Lejana: Rascacielos tenues con luces discretas
-     * - Capa Media/Cercana: Grandes torres corporativas con ventanas de oficinas iluminadas
-     * - Capa Parque: Siluetas de árboles en el horizonte (atmósfera de la fotografía)
+     * Pre-renderiza la arquitectura nocturna con DIFUSIÓN TOTAL en la zona de texto:
+     * - En escritorio: el skyline solo existe del centro hacia la derecha (x: 40% a 100%).
+     *   Toda la mitad izquierda (detrás de las letras) se difumina y funde a negro azulado (#070b14).
+     * - En móvil: el skyline se posiciona debajo del contenido (y: 60% a 100%) con difusión vertical superior.
      */
     const renderSkylineOffscreen = (w: number, h: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const canvasW = Math.floor(w * dpr);
       const canvasH = Math.floor(h * dpr);
-      const horizonY = Math.floor(canvasH * 0.72);
+      const isMobile = w < 1024;
+      const horizonY = isMobile ? Math.floor(canvasH * 0.78) : Math.floor(canvasH * 0.72);
+
+      // Límites de la zona del skyline (Despejando por completo la zona de lectura del texto)
+      const startX = isMobile ? 0 : Math.floor(canvasW * 0.38);
 
       // 1. Capa Lejana (Far Skyline)
       farSkylineCanvas.width = canvasW;
@@ -60,53 +63,73 @@ export const KineticBackgroundV2: React.FC = () => {
       if (farCtx) {
         farCtx.clearRect(0, 0, canvasW, canvasH);
         const rand = createPrng(42);
-        let curX = 0;
-        while (curX < canvasW + 100 * dpr) {
+        let curX = startX;
+        while (curX < canvasW + 80 * dpr) {
           const bW = (50 + rand() * 70) * dpr;
           const bH = (160 + rand() * 260) * dpr;
           const topY = horizonY - bH;
 
-          // Silueta arquitectónica tenue
           farCtx.fillStyle = '#0a101d';
           farCtx.fillRect(curX, topY, bW, bH);
-          farCtx.strokeStyle = 'rgba(28, 44, 72, 0.45)';
+          farCtx.strokeStyle = 'rgba(28, 44, 72, 0.40)';
           farCtx.lineWidth = 1 * dpr;
           farCtx.strokeRect(curX, topY, bW, bH);
 
-          // Ventanas tenues
           const cols = Math.max(2, Math.floor(bW / (14 * dpr)));
           const rows = Math.max(4, Math.floor(bH / (16 * dpr)));
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
-              if (rand() < 0.22) {
+              if (rand() < 0.20) {
                 const wx = curX + (8 + c * 12) * dpr;
                 const wy = topY + (12 + r * 14) * dpr;
                 if (wy < horizonY - 15 * dpr) {
-                  const alpha = 0.15 + rand() * 0.35;
+                  const alpha = 0.12 + rand() * 0.28;
                   farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
-                  farCtx.fillRect(wx, wy, 3.5 * dpr, 4.5 * dpr);
+                  farCtx.fillRect(wx, wy, 3 * dpr, 4 * dpr);
                 }
               }
             }
           }
-          curX += bW - (10 + rand() * 18) * dpr;
+          curX += bW - (8 + rand() * 16) * dpr;
         }
+
+        // Aplicar máscara de difusión suave a la capa lejana
+        farCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = farCtx.createLinearGradient(canvasW * 0.34, 0, canvasW * 0.54, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          farCtx.fillStyle = fadeGrad;
+          farCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = farCtx.createLinearGradient(0, canvasH * 0.52, 0, canvasH * 0.72);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          farCtx.fillStyle = fadeGrad;
+          farCtx.fillRect(0, 0, canvasW, canvasH);
+        }
+        farCtx.globalCompositeOperation = 'source-over';
       }
 
-      // 2. Capa Cercana (Near Skyline: Grandes Rascacielos con Ventanas de Oficinas)
+      // 2. Capa Cercana (Near Skyline: Torres Modernas concentradas en la derecha)
       nearSkylineCanvas.width = canvasW;
       nearSkylineCanvas.height = canvasH;
       const nearCtx = nearSkylineCanvas.getContext('2d');
       if (nearCtx) {
         nearCtx.clearRect(0, 0, canvasW, canvasH);
-        const towers = [
-          { xPct: 0.12, w: 130, h: 420, crown: 'spire', litProb: 0.35, seed: 101 },
-          { xPct: 0.24, w: 175, h: 480, crown: 'angled', litProb: 0.40, seed: 202 },
-          { xPct: 0.36, w: 155, h: 410, crown: 'stepped', litProb: 0.30, seed: 303 },
-          { xPct: 0.48, w: 210, h: 540, crown: 'antenna', litProb: 0.42, seed: 404 }, // Torre insignia central
-          { xPct: 0.62, w: 165, h: 470, crown: 'angled', litProb: 0.36, seed: 505 },
-          { xPct: 0.76, w: 185, h: 450, crown: 'flat', litProb: 0.32, seed: 606 },
-          { xPct: 0.89, w: 140, h: 390, crown: 'spire', litProb: 0.28, seed: 707 },
+        
+        // Rascacielos ubicados estratégicamente para no solapar la columna izquierda
+        const towers = isMobile ? [
+          { xPct: 0.18, w: 110, h: 280, crown: 'spire', litProb: 0.30, seed: 101 },
+          { xPct: 0.42, w: 130, h: 330, crown: 'angled', litProb: 0.38, seed: 202 },
+          { xPct: 0.68, w: 150, h: 360, crown: 'antenna', litProb: 0.42, seed: 303 },
+          { xPct: 0.88, w: 120, h: 300, crown: 'stepped', litProb: 0.32, seed: 404 },
+        ] : [
+          { xPct: 0.46, w: 145, h: 420, crown: 'stepped', litProb: 0.32, seed: 501 },
+          { xPct: 0.58, w: 185, h: 510, crown: 'angled', litProb: 0.40, seed: 502 },
+          { xPct: 0.70, w: 220, h: 570, crown: 'antenna', litProb: 0.44, seed: 503 }, // Torre insignia
+          { xPct: 0.82, w: 175, h: 480, crown: 'spire', litProb: 0.36, seed: 504 },
+          { xPct: 0.93, w: 155, h: 420, crown: 'angled', litProb: 0.30, seed: 505 },
         ];
 
         towers.forEach(t => {
@@ -116,36 +139,34 @@ export const KineticBackgroundV2: React.FC = () => {
           const topY = horizonY - tH;
           const rand = createPrng(t.seed);
 
-          // Fachada del rascacielos
           nearCtx.fillStyle = '#0d1527';
           nearCtx.fillRect(tx, topY, tW, tH);
-          nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.6)';
+          nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.55)';
           nearCtx.lineWidth = 1 * dpr;
           nearCtx.strokeRect(tx, topY, tW, tH);
 
-          // Remates y agujas arquitectónicas
           if (t.crown === 'antenna') {
             const antX = tx + tW / 2;
             const antH = 75 * dpr;
-            nearCtx.strokeStyle = 'rgba(100, 140, 180, 0.7)';
+            nearCtx.strokeStyle = 'rgba(100, 140, 180, 0.75)';
             nearCtx.lineWidth = 2 * dpr;
             nearCtx.beginPath();
             nearCtx.moveTo(antX, topY);
             nearCtx.lineTo(antX, topY - antH);
             nearCtx.stroke();
 
-            // Faro / baliza luminosa esmeralda en la punta
+            // Faro esmeralda nocturno
             nearCtx.fillStyle = '#10b981';
             nearCtx.beginPath();
             nearCtx.arc(antX, topY - antH, 3 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
           } else if (t.crown === 'spire') {
             nearCtx.fillStyle = '#111b30';
-            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.7)';
+            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.65)';
             nearCtx.lineWidth = 1 * dpr;
             nearCtx.beginPath();
             nearCtx.moveTo(tx, topY);
-            nearCtx.lineTo(tx + tW / 2, topY - 40 * dpr);
+            nearCtx.lineTo(tx + tW / 2, topY - 38 * dpr);
             nearCtx.lineTo(tx + tW, topY);
             nearCtx.closePath();
             nearCtx.fill();
@@ -154,26 +175,26 @@ export const KineticBackgroundV2: React.FC = () => {
             nearCtx.fillStyle = '#111b30';
             nearCtx.beginPath();
             nearCtx.moveTo(tx, topY);
-            nearCtx.lineTo(tx + tW, topY - 28 * dpr);
+            nearCtx.lineTo(tx + tW, topY - 26 * dpr);
             nearCtx.lineTo(tx + tW, topY);
             nearCtx.closePath();
             nearCtx.fill();
           } else if (t.crown === 'stepped') {
             nearCtx.fillStyle = '#101a2e';
-            nearCtx.fillRect(tx + 18 * dpr, topY - 24 * dpr, tW - 36 * dpr, 24 * dpr);
-            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.6)';
-            nearCtx.strokeRect(tx + 18 * dpr, topY - 24 * dpr, tW - 36 * dpr, 24 * dpr);
+            nearCtx.fillRect(tx + 18 * dpr, topY - 22 * dpr, tW - 36 * dpr, 22 * dpr);
+            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.55)';
+            nearCtx.strokeRect(tx + 18 * dpr, topY - 22 * dpr, tW - 36 * dpr, 22 * dpr);
           }
 
-          // Matriz geométrica de ventanas de oficinas
+          // Ventanas de oficinas iluminadas
           const cols = Math.max(3, Math.floor((tW - 20 * dpr) / (15 * dpr)));
-          const rows = Math.max(6, Math.floor((tH - 35 * dpr) / (17 * dpr)));
+          const rows = Math.max(5, Math.floor((tH - 35 * dpr) / (17 * dpr)));
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               if (rand() < t.litProb) {
                 const wx = tx + (12 + c * 15) * dpr;
                 const wy = topY + (18 + r * 17) * dpr;
-                if (wy < horizonY - 20 * dpr) {
+                if (wy < horizonY - 18 * dpr) {
                   const isEmeraldGlow = rand() < 0.28;
                   if (isEmeraldGlow) {
                     const alpha = 0.55 + rand() * 0.40;
@@ -182,22 +203,39 @@ export const KineticBackgroundV2: React.FC = () => {
                     const alpha = 0.60 + rand() * 0.35;
                     nearCtx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
                   }
-                  nearCtx.fillRect(wx, wy, 5.5 * dpr, 7 * dpr);
+                  nearCtx.fillRect(wx, wy, 5 * dpr, 6.5 * dpr);
                 }
               }
             }
           }
         });
+
+        // Aplicar máscara de difusión suave a la capa cercana
+        nearCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = nearCtx.createLinearGradient(canvasW * 0.36, 0, canvasW * 0.56, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          nearCtx.fillStyle = fadeGrad;
+          nearCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = nearCtx.createLinearGradient(0, canvasH * 0.54, 0, canvasH * 0.74);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          nearCtx.fillStyle = fadeGrad;
+          nearCtx.fillRect(0, 0, canvasW, canvasH);
+        }
+        nearCtx.globalCompositeOperation = 'source-over';
       }
 
-      // 3. Capa Parque (Silueta de Árboles en el Horizonte, como en la fotografía)
+      // 3. Capa Parque (Silueta de Árboles en el Horizonte)
       parkCanvas.width = canvasW;
       parkCanvas.height = canvasH;
       const parkCtx = parkCanvas.getContext('2d');
       if (parkCtx) {
         parkCtx.clearRect(0, 0, canvasW, canvasH);
         const rand = createPrng(99);
-        let treeX = 0;
+        let treeX = startX;
         while (treeX < canvasW + 60 * dpr) {
           const tW = (65 + rand() * 65) * dpr;
           const tH = (50 + rand() * 45) * dpr;
@@ -210,9 +248,25 @@ export const KineticBackgroundV2: React.FC = () => {
           treeX += (35 + rand() * 30) * dpr;
         }
 
-        // Suelo base debajo del horizonte
         parkCtx.fillStyle = '#070b14';
         parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
+
+        // Difusión a la capa de árboles
+        parkCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = parkCtx.createLinearGradient(canvasW * 0.34, 0, canvasW * 0.52, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          parkCtx.fillStyle = fadeGrad;
+          parkCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = parkCtx.createLinearGradient(0, canvasH * 0.54, 0, canvasH * 0.74);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          parkCtx.fillStyle = fadeGrad;
+          parkCtx.fillRect(0, 0, canvasW, canvasH);
+        }
+        parkCtx.globalCompositeOperation = 'source-over';
       }
 
       skylineRendered = true;
@@ -278,8 +332,6 @@ export const KineticBackgroundV2: React.FC = () => {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
     }
 
-    let time = 0;
-
     function render() {
       if (!ctx) return;
       if (document.hidden) {
@@ -287,7 +339,6 @@ export const KineticBackgroundV2: React.FC = () => {
         return;
       }
 
-      time += 0.015;
       scrollProgress = lerp(scrollProgress, targetScrollProgress, 0.08);
       mouseX = lerp(mouseX, targetMouseX, 0.05);
       mouseY = lerp(mouseY, targetMouseY, 0.05);
@@ -296,71 +347,81 @@ export const KineticBackgroundV2: React.FC = () => {
       ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, width, height);
 
-      // Desplazamiento por mouse (Paralaje)
-      const mouseDx = (mouseX - 0.5) * 60;
-      const mouseDy = (mouseY - 0.5) * 30;
+      const isMobile = width < 1024;
+      const mouseDx = (mouseX - 0.5) * 55;
+      const mouseDy = (mouseY - 0.5) * 25;
 
-      // Desvanecimiento suave del skyline al scrollear hacia abajo (fade out hacia secciones técnicas)
+      // Desvanecimiento suave del skyline al scrollear hacia abajo
       const skylineFade = Math.max(0, 1 - (currentScrollY / (height * 0.95)));
 
       if (skylineFade > 0 && skylineRendered) {
-        // 2. Halo Atmosférico Nocturno Central
+        // 2. Halo Atmosférico Nocturno sobre el área de la ciudad (Centro-derecha)
+        const skyGlowX = isMobile ? width * 0.5 : width * 0.68 + mouseDx * 0.2;
+        const skyGlowY = height * 0.45 + mouseDy * 0.2;
+        const skyGlowR = Math.max(width * 0.55, 520);
         const skyGlow = ctx.createRadialGradient(
-          width * 0.5 + mouseDx * 0.2, height * 0.45 + mouseDy * 0.2, 50,
-          width * 0.5 + mouseDx * 0.2, height * 0.45 + mouseDy * 0.2, Math.max(width * 0.6, 600)
+          skyGlowX, skyGlowY, 40,
+          skyGlowX, skyGlowY, skyGlowR
         );
         skyGlow.addColorStop(0, 'rgba(14, 116, 144, 0.12)');
-        skyGlow.addColorStop(0.45, 'rgba(10, 25, 47, 0.08)');
+        skyGlow.addColorStop(0.50, 'rgba(10, 25, 47, 0.06)');
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
 
-        // 3. Pintado de Capa Lejana (Far Skyline con paralaje sutil)
+        // 3. Pintado de Capa Lejana
         ctx.save();
-        ctx.globalAlpha = 0.65 * skylineFade;
-        ctx.drawImage(farSkylineCanvas, mouseDx * 0.25, mouseDy * 0.15 - (scrollProgress * 40), width, height);
+        ctx.globalAlpha = 0.60 * skylineFade;
+        ctx.drawImage(farSkylineCanvas, mouseDx * 0.20, mouseDy * 0.10 - (scrollProgress * 35), width, height);
         ctx.restore();
 
-        // 4. Pintado de Capa Cercana (Near Skyline: Rascacielos con paralaje medio)
+        // 4. Pintado de Capa Cercana (Rascacielos con ventanas iluminadas)
         ctx.save();
         ctx.globalAlpha = 0.85 * skylineFade;
-        ctx.drawImage(nearSkylineCanvas, mouseDx * 0.55, mouseDy * 0.30 - (scrollProgress * 70), width, height);
+        ctx.drawImage(nearSkylineCanvas, mouseDx * 0.45, mouseDy * 0.25 - (scrollProgress * 65), width, height);
         ctx.restore();
 
-        // 5. Silueta de Parque y Árboles (Horizonte inmediato)
+        // 5. Silueta de Parque y Árboles
         ctx.save();
         ctx.globalAlpha = 0.95 * skylineFade;
-        ctx.drawImage(parkCanvas, mouseDx * 0.80, mouseDy * 0.45 - (scrollProgress * 90), width, height);
+        ctx.drawImage(parkCanvas, mouseDx * 0.70, mouseDy * 0.40 - (scrollProgress * 85), width, height);
         ctx.restore();
 
-        // 6. Resplandor de Césped Iluminado (Verdoso Nocturno) en la base inferior
-        // Reproduce exactamente la luz del suelo de la fotografía de referencia
-        const turfGlowY = height * 0.88 - (scrollProgress * 100);
-        const turfGlowR = Math.max(width * 0.55, 550);
+        // 6. Resplandor de Césped Iluminado (Verdoso Nocturno) en el horizonte
+        const turfGlowX = isMobile ? width * 0.5 : width * 0.70 + mouseDx * 0.4;
+        const turfGlowY = height * 0.88 - (scrollProgress * 95);
+        const turfGlowR = Math.max(width * 0.50, 480);
         const turfGlow = ctx.createRadialGradient(
-          width * 0.5 + mouseDx * 0.5, turfGlowY, 20,
-          width * 0.5 + mouseDx * 0.5, turfGlowY, turfGlowR
+          turfGlowX, turfGlowY, 20,
+          turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.18)');
+        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.20)');
         turfGlow.addColorStop(0.35, 'rgba(16, 185, 129, 0.08)');
-        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.03)');
+        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.02)');
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 7. Scrim y Viñeta Editorial para Garantizar Contraste WCAG AA en Textos
-      const scrim = ctx.createRadialGradient(
-        width * 0.35, height * 0.5, width * 0.15,
-        width * 0.35, height * 0.5, width * 0.85
-      );
-      scrim.addColorStop(0, 'rgba(7, 11, 20, 0.25)');
-      scrim.addColorStop(0.5, 'rgba(7, 11, 20, 0.45)');
-      scrim.addColorStop(1, 'rgba(7, 11, 20, 0.75)');
-      ctx.fillStyle = scrim;
-      ctx.fillRect(0, 0, width, height);
+      // 7. Scrim y Difusión Editorial Exclusiva en la Zona del Texto (Izquierda)
+      // Garantiza un fondo 100% puro, aterciopelado y de máximo contraste detrás de los titulares
+      if (!isMobile) {
+        const textVignette = ctx.createLinearGradient(0, 0, width * 0.55, 0);
+        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.92)');
+        textVignette.addColorStop(0.65, 'rgba(7, 11, 20, 0.70)');
+        textVignette.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        ctx.fillStyle = textVignette;
+        ctx.fillRect(0, 0, width * 0.60, height);
+      } else {
+        const textVignette = ctx.createLinearGradient(0, 0, 0, height * 0.65);
+        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.90)');
+        textVignette.addColorStop(0.70, 'rgba(7, 11, 20, 0.55)');
+        textVignette.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        ctx.fillStyle = textVignette;
+        ctx.fillRect(0, 0, width, height * 0.70);
+      }
 
-      // Verificación de convergencia de animación (Ahorro total de CPU en reposo)
+      // Verificación de convergencia
       const scrollDelta = Math.abs(scrollProgress - targetScrollProgress);
       const mouseDelta = Math.abs(mouseX - targetMouseX) + Math.abs(mouseY - targetMouseY);
                        
@@ -388,11 +449,12 @@ export const KineticBackgroundV2: React.FC = () => {
       requestTick();
     };
 
+    // Inicialización inmediata (cero bloqueo, el skyline se despliega fluidamente)
+    requestAnimationFrame(initCanvas);
     if ((window as any).__heroLoaded) {
       initCanvas();
     } else {
       window.addEventListener('hero-loaded', initCanvas, { once: true });
-      fallbackTimeoutId = setTimeout(initCanvas, 1200);
     }
 
     const onVisibilityChange = () => {
