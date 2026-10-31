@@ -55,3 +55,20 @@
 
 
 
+
+
+9. **Regla Estricta de Cero Duplicidad por Dominio / Empresa (Anti-Overlap Mandate):**
+   - **Prohibición Total de Recontactar la Misma Empresa en el Mismo Lote o el Mismo Día:** Queda terminantemente PROHIBIDO enviar más de un correo electrónico a la misma empresa (mismo dominio raíz o misma razón social) en la misma jornada o en lotes sucesivos de prospección en frío, sin importar si los correos electrónicos o asesores son distintos (ej. enviar a entas@ y a comercial@ o a dos asesores distintos de la misma empresa).
+   - **Candado de Dominio Raíz Único (Filtro Anti-Colisión Obligatorio):** Antes de certificar, empaquetar o autorizar cualquier lote para despacho, es OBLIGATORIO cruzar la lista contra el histórico completo de despachos (prospectos_despachados_hoy.json, destinatarios_reales_gmail.json y bases previas) a nivel de **DOMINIO RAÍZ NORMALIZADO** (ej. empresa.com.co). Si el dominio ya fue contactado hoy o en los últimos 30 días, la empresa DEBE ser descartada de inmediato del lote.
+   - **Cero Duplicados Internos en el Mismo Lote:** Dentro de un mismo archivo o lote de prospección (lote_*.json), no puede existir más de un registro con el mismo dominio raíz o mismo nombre de empresa.
+   - **Filtro Anti-Proveedores de Infraestructura (Cero Correos de Registradores o Hosting):** Queda estrictamente PROHIBIDO enviar correos a buzones pertenecientes a empresas de hosting, registradores de dominios o plataformas aparcadas (ej. @mi.com.co, @godaddy.com, @hostinger.com, @cpanel.net, @wordpress.com, etc.). Si la web de un prospecto muestra el contacto del proveedor de infraestructura o hosting en lugar del correo de la empresa, debe ser descartado inmediatamente.
+
+10. **Mandato de Servicio Principal (SEO y Posicionamiento en Google vs. Obsesión Técnica de Velocidad):**
+    - **El Servicio Principal es el SEO y la Captación de Clientes en Google:** Lo que se vende a los empresarios y dueños de negocio es APARECER EN GOOGLE, posicionar por encima de la competencia en su ciudad y captar cotizaciones corporativas que hoy se están perdiendo.
+    - **Degradación de la Velocidad (< 2.5s) a Característica Secundaria Silenciosa:** Queda TERMINANTEMENTE PROHIBIDO obsesionarse con la métrica de velocidad < 2.5s o ponerla como el gancho principal de venta. Al dueño de un negocio no le importa si su página web es más rápida si no tiene tráfico ni clientes. La velocidad es únicamente un requisito técnico silencioso para ayudar al SEO, NUNCA el titular ni la propuesta de valor principal.
+    - **Prohibición Total de Anglicismos Pretenciosos y Jerga Técnica Inútil:** Queda estrictamente PROHIBIDO usar anglicismos de escuela de negocios (ej. *trade-off*, *pipeline*, *framework*, *pain point*) o tecnicismos de programador que confundan al cliente (ej. *Schema.org*, *scripts bloqueantes*, *render tree*). La comunicación con clientes debe ser 100% en español claro, directo, cotidiano y enfocado en la plata que están dejando sobre la mesa porque Google muestra a su competencia en lugar de a ellos.
+
+11. **Estándar de Videos de Auditoría y Consumo de ElevenLabs (Máximo 1.5 Minutos / 90s):**
+    - **Duración Máxima Estricta de 1.5 Minutos (90 segundos):** Todo video de diagnóstico o auditoría para prospectos debe durar como máximo 1 minuto y medio (90 segundos). En correos y mensajes de prospección se promete explícitamente: *"un video corto de 1 minuto y medio"* (o *"90 segundos"*), reduciendo la fricción del prospecto para verlo.
+    - **Control de Caracteres y Créditos de ElevenLabs:** Los guiones para la voz de ElevenLabs deben diseñarse con una extensión máxima de 150 a 180 palabras (máximo ~1,100 caracteres), garantizando un ritmo ágil de lectura, máxima retención del tomador de decisiones y blindando el consumo de créditos de la API de ElevenLabs.
+    - **Estructura Rápida de 90s:** 15s de apertura al dolor en Google, 45s mostrando en pantalla la búsqueda o término que se está llevando la competencia, y 30s mostrando cómo estructurar la web para que Google empiece a mandarles las cotizaciones a ellos.
