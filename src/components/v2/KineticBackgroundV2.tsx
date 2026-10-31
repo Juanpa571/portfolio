@@ -22,71 +22,201 @@ export const KineticBackgroundV2: React.FC = () => {
     let mouseY = 0.5;
     let targetMouseX = 0.5;
     let targetMouseY = 0.5;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    let emblemImg: HTMLImageElement | null = null;
-    let emblemLoaded = false;
-    
-    const loadEmblem = () => {
-      if (emblemImg) return;
-      emblemImg = new Image();
-      
-      // Cargar imagen pre-desenfocada en móviles para evitar usar ctx.filter
-      if (window.innerWidth < 768) {
-        emblemImg.src = '/jp-emblem-crystal-blurred.webp';
-      } else {
-        emblemImg.src = '/jp-emblem-crystal.webp';
-      }
+    // Canvases fuera de pantalla para rendimiento extremo (pre-renderizado 0 reflows)
+    const farSkylineCanvas = document.createElement('canvas');
+    const nearSkylineCanvas = document.createElement('canvas');
+    const parkCanvas = document.createElement('canvas');
+    let skylineRendered = false;
 
-      emblemImg.onload = () => {
-        emblemLoaded = true;
-        requestTick();
+    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+    // Función pseudo-aleatoria determinista con semilla para evitar parpadeos
+    const createPrng = (seed: number) => {
+      let s = seed;
+      return () => {
+        s = (s * 9301 + 49297) % 233280;
+        return s / 233280;
       };
     };
 
-    const tintCanvas = document.createElement('canvas');
-    tintCanvas.width = 512;
-    tintCanvas.height = 512;
-    const tintCtx = tintCanvas.getContext('2d');
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+    /**
+     * Pre-renderiza la arquitectura de la ciudad moderna nocturna:
+     * - Capa Lejana: Rascacielos tenues con luces discretas
+     * - Capa Media/Cercana: Grandes torres corporativas con ventanas de oficinas iluminadas
+     * - Capa Parque: Siluetas de árboles en el horizonte (atmósfera de la fotografía)
+     */
+    const renderSkylineOffscreen = (w: number, h: number) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const canvasW = Math.floor(w * dpr);
+      const canvasH = Math.floor(h * dpr);
+      const horizonY = Math.floor(canvasH * 0.72);
 
-    interface ThemePalette {
-      c1: [number, number, number];
-      c2: [number, number, number];
-      c3: [number, number, number];
-    }
+      // 1. Capa Lejana (Far Skyline)
+      farSkylineCanvas.width = canvasW;
+      farSkylineCanvas.height = canvasH;
+      const farCtx = farSkylineCanvas.getContext('2d');
+      if (farCtx) {
+        farCtx.clearRect(0, 0, canvasW, canvasH);
+        const rand = createPrng(42);
+        let curX = 0;
+        while (curX < canvasW + 100 * dpr) {
+          const bW = (50 + rand() * 70) * dpr;
+          const bH = (160 + rand() * 260) * dpr;
+          const topY = horizonY - bH;
 
-    const THEMES: Record<string, ThemePalette> = {
-      cyan: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
-      rose: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
-      emerald: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] },
-      platinum: { c1: [16, 185, 129], c2: [14, 116, 144], c3: [7, 11, 20] }
+          // Silueta arquitectónica tenue
+          farCtx.fillStyle = '#0a101d';
+          farCtx.fillRect(curX, topY, bW, bH);
+          farCtx.strokeStyle = 'rgba(28, 44, 72, 0.45)';
+          farCtx.lineWidth = 1 * dpr;
+          farCtx.strokeRect(curX, topY, bW, bH);
+
+          // Ventanas tenues
+          const cols = Math.max(2, Math.floor(bW / (14 * dpr)));
+          const rows = Math.max(4, Math.floor(bH / (16 * dpr)));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (rand() < 0.22) {
+                const wx = curX + (8 + c * 12) * dpr;
+                const wy = topY + (12 + r * 14) * dpr;
+                if (wy < horizonY - 15 * dpr) {
+                  const alpha = 0.15 + rand() * 0.35;
+                  farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+                  farCtx.fillRect(wx, wy, 3.5 * dpr, 4.5 * dpr);
+                }
+              }
+            }
+          }
+          curX += bW - (10 + rand() * 18) * dpr;
+        }
+      }
+
+      // 2. Capa Cercana (Near Skyline: Grandes Rascacielos con Ventanas de Oficinas)
+      nearSkylineCanvas.width = canvasW;
+      nearSkylineCanvas.height = canvasH;
+      const nearCtx = nearSkylineCanvas.getContext('2d');
+      if (nearCtx) {
+        nearCtx.clearRect(0, 0, canvasW, canvasH);
+        const towers = [
+          { xPct: 0.12, w: 130, h: 420, crown: 'spire', litProb: 0.35, seed: 101 },
+          { xPct: 0.24, w: 175, h: 480, crown: 'angled', litProb: 0.40, seed: 202 },
+          { xPct: 0.36, w: 155, h: 410, crown: 'stepped', litProb: 0.30, seed: 303 },
+          { xPct: 0.48, w: 210, h: 540, crown: 'antenna', litProb: 0.42, seed: 404 }, // Torre insignia central
+          { xPct: 0.62, w: 165, h: 470, crown: 'angled', litProb: 0.36, seed: 505 },
+          { xPct: 0.76, w: 185, h: 450, crown: 'flat', litProb: 0.32, seed: 606 },
+          { xPct: 0.89, w: 140, h: 390, crown: 'spire', litProb: 0.28, seed: 707 },
+        ];
+
+        towers.forEach(t => {
+          const tW = t.w * dpr;
+          const tH = t.h * dpr;
+          const tx = Math.floor(canvasW * t.xPct - tW / 2);
+          const topY = horizonY - tH;
+          const rand = createPrng(t.seed);
+
+          // Fachada del rascacielos
+          nearCtx.fillStyle = '#0d1527';
+          nearCtx.fillRect(tx, topY, tW, tH);
+          nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.6)';
+          nearCtx.lineWidth = 1 * dpr;
+          nearCtx.strokeRect(tx, topY, tW, tH);
+
+          // Remates y agujas arquitectónicas
+          if (t.crown === 'antenna') {
+            const antX = tx + tW / 2;
+            const antH = 75 * dpr;
+            nearCtx.strokeStyle = 'rgba(100, 140, 180, 0.7)';
+            nearCtx.lineWidth = 2 * dpr;
+            nearCtx.beginPath();
+            nearCtx.moveTo(antX, topY);
+            nearCtx.lineTo(antX, topY - antH);
+            nearCtx.stroke();
+
+            // Faro / baliza luminosa esmeralda en la punta
+            nearCtx.fillStyle = '#10b981';
+            nearCtx.beginPath();
+            nearCtx.arc(antX, topY - antH, 3 * dpr, 0, Math.PI * 2);
+            nearCtx.fill();
+          } else if (t.crown === 'spire') {
+            nearCtx.fillStyle = '#111b30';
+            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.7)';
+            nearCtx.lineWidth = 1 * dpr;
+            nearCtx.beginPath();
+            nearCtx.moveTo(tx, topY);
+            nearCtx.lineTo(tx + tW / 2, topY - 40 * dpr);
+            nearCtx.lineTo(tx + tW, topY);
+            nearCtx.closePath();
+            nearCtx.fill();
+            nearCtx.stroke();
+          } else if (t.crown === 'angled') {
+            nearCtx.fillStyle = '#111b30';
+            nearCtx.beginPath();
+            nearCtx.moveTo(tx, topY);
+            nearCtx.lineTo(tx + tW, topY - 28 * dpr);
+            nearCtx.lineTo(tx + tW, topY);
+            nearCtx.closePath();
+            nearCtx.fill();
+          } else if (t.crown === 'stepped') {
+            nearCtx.fillStyle = '#101a2e';
+            nearCtx.fillRect(tx + 18 * dpr, topY - 24 * dpr, tW - 36 * dpr, 24 * dpr);
+            nearCtx.strokeStyle = 'rgba(51, 74, 110, 0.6)';
+            nearCtx.strokeRect(tx + 18 * dpr, topY - 24 * dpr, tW - 36 * dpr, 24 * dpr);
+          }
+
+          // Matriz geométrica de ventanas de oficinas
+          const cols = Math.max(3, Math.floor((tW - 20 * dpr) / (15 * dpr)));
+          const rows = Math.max(6, Math.floor((tH - 35 * dpr) / (17 * dpr)));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (rand() < t.litProb) {
+                const wx = tx + (12 + c * 15) * dpr;
+                const wy = topY + (18 + r * 17) * dpr;
+                if (wy < horizonY - 20 * dpr) {
+                  const isEmeraldGlow = rand() < 0.28;
+                  if (isEmeraldGlow) {
+                    const alpha = 0.55 + rand() * 0.40;
+                    nearCtx.fillStyle = `rgba(52, 211, 153, ${alpha})`;
+                  } else {
+                    const alpha = 0.60 + rand() * 0.35;
+                    nearCtx.fillStyle = `rgba(248, 250, 252, ${alpha})`;
+                  }
+                  nearCtx.fillRect(wx, wy, 5.5 * dpr, 7 * dpr);
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 3. Capa Parque (Silueta de Árboles en el Horizonte, como en la fotografía)
+      parkCanvas.width = canvasW;
+      parkCanvas.height = canvasH;
+      const parkCtx = parkCanvas.getContext('2d');
+      if (parkCtx) {
+        parkCtx.clearRect(0, 0, canvasW, canvasH);
+        const rand = createPrng(99);
+        let treeX = 0;
+        while (treeX < canvasW + 60 * dpr) {
+          const tW = (65 + rand() * 65) * dpr;
+          const tH = (50 + rand() * 45) * dpr;
+          const tY = horizonY - tH / 2;
+
+          parkCtx.fillStyle = '#060a12';
+          parkCtx.beginPath();
+          parkCtx.ellipse(treeX, tY, tW / 2, tH / 2, 0, 0, Math.PI * 2);
+          parkCtx.fill();
+          treeX += (35 + rand() * 30) * dpr;
+        }
+
+        // Suelo base debajo del horizonte
+        parkCtx.fillStyle = '#070b14';
+        parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
+      }
+
+      skylineRendered = true;
     };
-
-    const blendColors = (cA: [number, number, number], cB: [number, number, number], t: number): [number, number, number] => {
-      const clamped = Math.max(0, Math.min(1, t));
-      return [
-        Math.round(lerp(cA[0], cB[0], clamped)),
-        Math.round(lerp(cA[1], cB[1], clamped)),
-        Math.round(lerp(cA[2], cB[2], clamped))
-      ];
-    };
-
-    const blendPalettes = (pA: ThemePalette, pB: ThemePalette, t: number): ThemePalette => ({
-      c1: blendColors(pA.c1, pB.c1, t),
-      c2: blendColors(pA.c2, pB.c2, t),
-      c3: blendColors(pA.c3, pB.c3, t)
-    });
-
-    const curC1: [number, number, number] = [0, 240, 255];
-    const curC2: [number, number, number] = [37, 99, 235];
-    const curC3: [number, number, number] = [79, 70, 229];
-
-    let diagHeaderTop = 0;
-    let servHeaderTop = 0;
-    let projHeaderTop = 0;
-    let procHeaderTop = 0;
-    let faqHeaderTop = 0;
-    let contHeaderTop = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -98,6 +228,8 @@ export const KineticBackgroundV2: React.FC = () => {
       canvas.style.height = `${height}px`;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
+
+      renderSkylineOffscreen(width, height);
     };
 
     let isRunning = false;
@@ -114,21 +246,6 @@ export const KineticBackgroundV2: React.FC = () => {
       measureRAFId = requestAnimationFrame(() => {
         const bodyH = document.body ? document.body.clientHeight : 4000;
         maxScroll = Math.max(bodyH - height, 1);
-        const diagEl = document.getElementById('diagnostico-header') || document.getElementById('diagnostico');
-        const servEl = document.getElementById('servicios-header') || document.getElementById('servicios');
-        const projEl = document.getElementById('proyectos-header') || document.getElementById('proyectos');
-        const procEl = document.getElementById('proceso-header') || document.getElementById('proceso');
-        const faqEl = document.getElementById('faq-header') || document.getElementById('faq');
-        const contEl = document.getElementById('contacto-header') || document.getElementById('contacto');
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        
-        if (diagEl) diagHeaderTop = diagEl.getBoundingClientRect().top + scrollY;
-        if (servEl) servHeaderTop = servEl.getBoundingClientRect().top + scrollY;
-        if (projEl) projHeaderTop = projEl.getBoundingClientRect().top + scrollY;
-        if (procEl) procHeaderTop = procEl.getBoundingClientRect().top + scrollY;
-        if (faqEl) faqHeaderTop = faqEl.getBoundingClientRect().top + scrollY;
-        if (contEl) contHeaderTop = contEl.getBoundingClientRect().top + scrollY;
-        
         measureRAFId = null;
         requestTick();
       });
@@ -136,13 +253,7 @@ export const KineticBackgroundV2: React.FC = () => {
 
     function handleScroll() {
       currentScrollY = window.scrollY || window.pageYOffset || 0;
-      if (diagHeaderTop === 0) measureSections();
       targetScrollProgress = Math.min(Math.max(currentScrollY / maxScroll, 0), 1);
-      
-      // Cargar el emblema de forma diferida únicamente cuando el usuario comience a hacer scroll
-      if (currentScrollY > 30) {
-        loadEmblem();
-      }
       requestTick();
     }
 
@@ -158,66 +269,16 @@ export const KineticBackgroundV2: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isFinePointer) return;
       targetMouseX = e.clientX / width;
       targetMouseY = e.clientY / height;
       requestTick();
     };
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    if (isFinePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
 
-    const rgba = (rgb: [number, number, number], a: number) => 
-      `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a})`;
     let time = 0;
-
-    const getTargetPalette = (scrollY: number, innerH: number): ThemePalette => {
-      if (scrollY < 80) return THEMES.cyan;
-      if (diagHeaderTop === 0 || servHeaderTop === 0) return THEMES.cyan;
-      const scrollBottom = scrollY + innerH;
-      const transitionDistance = 380;
-      
-      // 1. Hero -> Diagnóstico (Rose)
-      if (scrollBottom < diagHeaderTop) return THEMES.cyan;
-      if (scrollBottom < diagHeaderTop + transitionDistance) {
-        const t = (scrollBottom - diagHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.cyan, THEMES.rose, t);
-      }
-      
-      // 2. Diagnóstico -> Servicios (Emerald)
-      if (scrollBottom < servHeaderTop) return THEMES.rose;
-      if (scrollBottom < servHeaderTop + transitionDistance) {
-        const t = (scrollBottom - servHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.rose, THEMES.emerald, t);
-      }
-      
-      // 3. Servicios -> Casos de Estudio (Platinum)
-      if (projHeaderTop === 0 || scrollBottom < projHeaderTop) return THEMES.emerald;
-      if (scrollBottom < projHeaderTop + transitionDistance) {
-        const t = (scrollBottom - projHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.emerald, THEMES.platinum, t);
-      }
-
-      // 4. Casos de Estudio -> Metodología (Cyan)
-      if (procHeaderTop === 0 || scrollBottom < procHeaderTop) return THEMES.platinum;
-      if (scrollBottom < procHeaderTop + transitionDistance) {
-        const t = (scrollBottom - procHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.platinum, THEMES.cyan, t);
-      }
-      
-      // 5. Metodología -> FAQ (Platinum)
-      if (faqHeaderTop === 0 || scrollBottom < faqHeaderTop) return THEMES.cyan;
-      if (scrollBottom < faqHeaderTop + transitionDistance) {
-        const t = (scrollBottom - faqHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.cyan, THEMES.platinum, t);
-      }
-      
-      // 6. FAQ -> Cotización / Contacto (Emerald)
-      if (contHeaderTop === 0 || scrollBottom < contHeaderTop) return THEMES.platinum;
-      if (scrollBottom < contHeaderTop + transitionDistance) {
-        const t = (scrollBottom - contHeaderTop) / transitionDistance;
-        return blendPalettes(THEMES.platinum, THEMES.emerald, t);
-      }
-      
-      return THEMES.emerald;
-    };
 
     function render() {
       if (!ctx) return;
@@ -225,128 +286,90 @@ export const KineticBackgroundV2: React.FC = () => {
         isRunning = false;
         return;
       }
-      time += 0.012;
+
+      time += 0.015;
       scrollProgress = lerp(scrollProgress, targetScrollProgress, 0.08);
       mouseX = lerp(mouseX, targetMouseX, 0.05);
       mouseY = lerp(mouseY, targetMouseY, 0.05);
-      
-      const targetPalette = getTargetPalette(currentScrollY, height);
-      curC1[0] = lerp(curC1[0], targetPalette.c1[0], 0.06);
-      curC1[1] = lerp(curC1[1], targetPalette.c1[1], 0.06);
-      curC1[2] = lerp(curC1[2], targetPalette.c1[2], 0.06);
-      curC2[0] = lerp(curC2[0], targetPalette.c2[0], 0.06);
-      curC2[1] = lerp(curC2[1], targetPalette.c2[1], 0.06);
-      curC2[2] = lerp(curC2[2], targetPalette.c2[2], 0.06);
-      curC3[0] = lerp(curC3[0], targetPalette.c3[0], 0.06);
-      curC3[1] = lerp(curC3[1], targetPalette.c3[1], 0.06);
-      curC3[2] = lerp(curC3[2], targetPalette.c3[2], 0.06);
-      
-      const c1: [number, number, number] = [Math.round(curC1[0]), Math.round(curC1[1]), Math.round(curC1[2])];
-      const c2: [number, number, number] = [Math.round(curC2[0]), Math.round(curC2[1]), Math.round(curC2[2])];
-      const c3: [number, number, number] = [Math.round(curC3[0]), Math.round(curC3[1]), Math.round(curC3[2])];
-      
+
+      // 1. Fondo Base: Bóveda Azul Noche Profundo (#070b14)
       ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, width, height);
-      
-      const mouseDx = (mouseX - 0.5) * 100;
-      const mouseDy = (mouseY - 0.5) * 80;
-      
-      const orb1X = width * 0.65 + mouseDx + Math.sin(time * 0.9) * 45;
-      const orb1Y = height * 0.45 + mouseDy + Math.cos(time * 0.7) * 35;
-      const orb1R = Math.max(width * 0.42, 420);
-      const grad1 = ctx.createRadialGradient(orb1X, orb1Y, 10, orb1X, orb1Y, orb1R);
-      grad1.addColorStop(0, rgba(c1, 0.38));
-      grad1.addColorStop(0.35, rgba(c2, 0.22));
-      grad1.addColorStop(0.7, rgba(c3, 0.08));
-      grad1.addColorStop(1, 'rgba(6, 7, 9, 0)');
-      ctx.fillStyle = grad1;
-      ctx.beginPath();
-      ctx.arc(orb1X, orb1Y, orb1R, 0, Math.PI * 2);
-      ctx.fill();
-      
-      const orb2X = width * 0.22 - mouseDx * 0.8 + Math.cos(time * 0.8) * 50;
-      const orb2Y = height * 0.62 - mouseDy * 0.8 + Math.sin(time * 1.1) * 40;
-      const orb2R = Math.max(width * 0.45, 450);
-      const grad2 = ctx.createRadialGradient(orb2X, orb2Y, 10, orb2X, orb2Y, orb2R);
-      grad2.addColorStop(0, rgba(c2, 0.28));
-      grad2.addColorStop(0.4, rgba(c1, 0.14));
-      grad2.addColorStop(0.8, rgba(c3, 0.05));
-      grad2.addColorStop(1, 'rgba(6, 7, 9, 0)');
-      ctx.fillStyle = grad2;
-      ctx.beginPath();
-      ctx.arc(orb2X, orb2Y, orb2R, 0, Math.PI * 2);
-      ctx.fill();
-      
-      // El emblema aparece a partir de 50px de scroll y se desvanece por completo al llegar al footer
-      const topFade = Math.min(Math.max((currentScrollY - 50) / 250, 0), 1);
-      const distFromBottom = Math.max(maxScroll - currentScrollY, 0);
-      const bottomFade = Math.min(Math.max((distFromBottom - 80) / 400, 0), 1);
-      const emblemFade = topFade * bottomFade;
-      if (emblemLoaded && emblemImg && emblemFade > 0 && tintCtx) {
+
+      // Desplazamiento por mouse (Paralaje)
+      const mouseDx = (mouseX - 0.5) * 60;
+      const mouseDy = (mouseY - 0.5) * 30;
+
+      // Desvanecimiento suave del skyline al scrollear hacia abajo (fade out hacia secciones técnicas)
+      const skylineFade = Math.max(0, 1 - (currentScrollY / (height * 0.95)));
+
+      if (skylineFade > 0 && skylineRendered) {
+        // 2. Halo Atmosférico Nocturno Central
+        const skyGlow = ctx.createRadialGradient(
+          width * 0.5 + mouseDx * 0.2, height * 0.45 + mouseDy * 0.2, 50,
+          width * 0.5 + mouseDx * 0.2, height * 0.45 + mouseDy * 0.2, Math.max(width * 0.6, 600)
+        );
+        skyGlow.addColorStop(0, 'rgba(14, 116, 144, 0.12)');
+        skyGlow.addColorStop(0.45, 'rgba(10, 25, 47, 0.08)');
+        skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        ctx.fillStyle = skyGlow;
+        ctx.fillRect(0, 0, width, height);
+
+        // 3. Pintado de Capa Lejana (Far Skyline con paralaje sutil)
         ctx.save();
-        // Ajustamos la posición en móviles para que quede visible
-        const isMobile = width < 768;
-        const brandX = isMobile ? width * 0.5 : width * 0.52 + mouseDx * 0.35;
-        const brandY = isMobile ? height * 0.6 : height * 0.48 + mouseDy * 0.35;
-        const brandSize = Math.min(width, height) * (isMobile ? 0.85 : 0.68);
-        
-        ctx.translate(brandX, brandY);
-        const breathe = 1 + Math.sin(time * 0.8) * 0.025;
-        ctx.rotate(Math.sin(time * 0.3) * 0.025 + (scrollProgress - 0.5) * 0.12);
-        const drawSize = brandSize * breathe;
-        
-        tintCtx.clearRect(0, 0, 512, 512);
-        tintCtx.drawImage(emblemImg, 0, 0, 512, 512);
-        tintCtx.globalCompositeOperation = 'source-in';
-        tintCtx.fillStyle = rgba(c1, 0.85);
-        tintCtx.fillRect(0, 0, 512, 512);
-        tintCtx.globalCompositeOperation = 'source-over';
-        
-        const ringGrad = ctx.createRadialGradient(0, 0, drawSize * 0.12, 0, 0, drawSize * 0.50);
-        ringGrad.addColorStop(0, rgba(c1, 0.20 * emblemFade));
-        ringGrad.addColorStop(0.5, rgba(c2, 0.08 * emblemFade));
-        ringGrad.addColorStop(1, 'rgba(6, 7, 9, 0)');
-        ctx.fillStyle = ringGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, drawSize * 0.50, 0, Math.PI * 2);
-        ctx.fill();
-        
-        try { if (!isMobile && 'filter' in ctx) ctx.filter = 'blur(22px)'; } catch (_) {}
-        ctx.globalAlpha = 0.38 * emblemFade;
-        ctx.drawImage(emblemImg, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-        ctx.globalAlpha = 0.30 * emblemFade;
-        ctx.drawImage(tintCanvas, -drawSize * 0.5, -drawSize * 0.5, drawSize, drawSize);
-        
-        try { if (!isMobile && 'filter' in ctx) ctx.filter = 'none'; } catch (_) {}
+        ctx.globalAlpha = 0.65 * skylineFade;
+        ctx.drawImage(farSkylineCanvas, mouseDx * 0.25, mouseDy * 0.15 - (scrollProgress * 40), width, height);
         ctx.restore();
+
+        // 4. Pintado de Capa Cercana (Near Skyline: Rascacielos con paralaje medio)
+        ctx.save();
+        ctx.globalAlpha = 0.85 * skylineFade;
+        ctx.drawImage(nearSkylineCanvas, mouseDx * 0.55, mouseDy * 0.30 - (scrollProgress * 70), width, height);
+        ctx.restore();
+
+        // 5. Silueta de Parque y Árboles (Horizonte inmediato)
+        ctx.save();
+        ctx.globalAlpha = 0.95 * skylineFade;
+        ctx.drawImage(parkCanvas, mouseDx * 0.80, mouseDy * 0.45 - (scrollProgress * 90), width, height);
+        ctx.restore();
+
+        // 6. Resplandor de Césped Iluminado (Verdoso Nocturno) en la base inferior
+        // Reproduce exactamente la luz del suelo de la fotografía de referencia
+        const turfGlowY = height * 0.88 - (scrollProgress * 100);
+        const turfGlowR = Math.max(width * 0.55, 550);
+        const turfGlow = ctx.createRadialGradient(
+          width * 0.5 + mouseDx * 0.5, turfGlowY, 20,
+          width * 0.5 + mouseDx * 0.5, turfGlowY, turfGlowR
+        );
+        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.18)');
+        turfGlow.addColorStop(0.35, 'rgba(16, 185, 129, 0.08)');
+        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.03)');
+        turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
+        ctx.fillStyle = turfGlow;
+        ctx.fillRect(0, 0, width, height);
       }
-      
-      const centerMask = ctx.createRadialGradient(
-        width * 0.4, height * 0.5, width * 0.1,
-        width * 0.4, height * 0.5, width * 0.8
+
+      // 7. Scrim y Viñeta Editorial para Garantizar Contraste WCAG AA en Textos
+      const scrim = ctx.createRadialGradient(
+        width * 0.35, height * 0.5, width * 0.15,
+        width * 0.35, height * 0.5, width * 0.85
       );
-      centerMask.addColorStop(0, 'rgba(6, 7, 9, 0.40)');
-      centerMask.addColorStop(0.6, 'rgba(6, 7, 9, 0.15)');
-      centerMask.addColorStop(1, 'rgba(6, 7, 9, 0.60)');
-      ctx.fillStyle = centerMask;
+      scrim.addColorStop(0, 'rgba(7, 11, 20, 0.25)');
+      scrim.addColorStop(0.5, 'rgba(7, 11, 20, 0.45)');
+      scrim.addColorStop(1, 'rgba(7, 11, 20, 0.75)');
+      ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, width, height);
-      
+
+      // Verificación de convergencia de animación (Ahorro total de CPU en reposo)
       const scrollDelta = Math.abs(scrollProgress - targetScrollProgress);
       const mouseDelta = Math.abs(mouseX - targetMouseX) + Math.abs(mouseY - targetMouseY);
-      const colorDelta = Math.abs(curC1[0] - targetPalette.c1[0]) +
-                         Math.abs(curC1[1] - targetPalette.c1[1]) +
-                         Math.abs(curC2[0] - targetPalette.c2[0]) +
-                         Math.abs(curC3[0] - targetPalette.c3[0]);
-                         
-      if (scrollDelta > 0.0005 || colorDelta > 1 || mouseDelta > 0.001) {
+                       
+      if (scrollDelta > 0.0005 || mouseDelta > 0.001) {
         animationFrameId = requestAnimationFrame(render);
       } else {
         scrollProgress = targetScrollProgress;
         mouseX = targetMouseX;
         mouseY = targetMouseY;
-        curC1[0] = targetPalette.c1[0]; curC1[1] = targetPalette.c1[1]; curC1[2] = targetPalette.c1[2];
-        curC2[0] = targetPalette.c2[0]; curC2[1] = targetPalette.c2[1]; curC2[2] = targetPalette.c2[2];
-        curC3[0] = targetPalette.c3[0]; curC3[1] = targetPalette.c3[1]; curC3[2] = targetPalette.c3[2];
         isRunning = false;
       }
     }
@@ -354,15 +377,11 @@ export const KineticBackgroundV2: React.FC = () => {
     let initialized = false;
     let fallbackTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
-    // Reemplazamos el setTimeout rígido por sincronización basada en eventos reales del LCP
     const initCanvas = () => {
       if (initialized) return;
       initialized = true;
       if (fallbackTimeoutId) clearTimeout(fallbackTimeoutId);
 
-      if (window.scrollY > 30) {
-        loadEmblem();
-      }
       resize();
       measureSections();
       handleScroll();
@@ -373,8 +392,7 @@ export const KineticBackgroundV2: React.FC = () => {
       initCanvas();
     } else {
       window.addEventListener('hero-loaded', initCanvas, { once: true });
-      // Fallback de seguridad por si el evento ya pasó o demora más de 1.5s
-      fallbackTimeoutId = setTimeout(initCanvas, 1500);
+      fallbackTimeoutId = setTimeout(initCanvas, 1200);
     }
 
     const onVisibilityChange = () => {
@@ -392,7 +410,9 @@ export const KineticBackgroundV2: React.FC = () => {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
+      if (isFinePointer) {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
     };
   }, []);
 
