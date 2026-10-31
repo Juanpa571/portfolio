@@ -47,7 +47,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
     >
       <defs>
         {/* Gradiente Esmeralda Nocturno Primario */}
-        <linearGradient id="jp-cyan-grad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+        <linearGradient id="jp-emerald-grad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#34D399" />
           <stop offset="50%" stopColor="#10B981" />
           <stop offset="100%" stopColor="#047857" />
@@ -77,7 +77,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
            L 42 74
            L 42 22
            Z"
-        fill="url(#jp-cyan-grad)"
+        fill="url(#jp-emerald-grad)"
       />
 
       {/* Bisel superior del tallo J */}
@@ -100,7 +100,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
            L 54 58
            L 54 24
            Z"
-        fill="url(#jp-cyan-grad)"
+        fill="url(#jp-emerald-grad)"
       />
 
       {/* Contorno interior / espacio negativo de la P (Paralelogramo isométrico) */}
@@ -110,7 +110,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
            L 71 48
            L 61 55
            Z"
-        fill="#060709"
+        fill="#070b14"
       />
 
       {/* Faceta superior reflectante de la P */}
@@ -131,7 +131,7 @@ export const JpBrandEmblem: React.FC<JpBrandEmblemProps> = ({
            L 32 54
            L 24 60
            Z"
-        fill="url(#jp-cyan-grad)"
+        fill="url(#jp-emerald-grad)"
         opacity="0.95"
       />
     </svg>
