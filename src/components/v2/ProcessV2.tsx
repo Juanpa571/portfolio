@@ -33,7 +33,7 @@ export const ProcessV2: React.FC = () => {
       accentColor: 'text-emerald-400',
       activeBorder: 'border-emerald-500/40',
       glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
-      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',
       deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
       indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
@@ -51,7 +51,7 @@ export const ProcessV2: React.FC = () => {
       accentColor: 'text-emerald-400',
       activeBorder: 'border-emerald-500/40',
       glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
-      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',
       deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
       indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
@@ -69,7 +69,7 @@ export const ProcessV2: React.FC = () => {
       accentColor: 'text-emerald-400',
       activeBorder: 'border-emerald-500/40',
       glowShadow: 'shadow-[0_0_30px_rgba(16,185,129,0.12)]',
-      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300',
+      badgeBorder: 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',
       deliverableIconColor: 'text-emerald-400',
       // Indicador Tracker
       indicatorActiveBorder: 'border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]',
@@ -126,7 +126,7 @@ export const ProcessV2: React.FC = () => {
   return (
     <section 
       id="proceso" 
-      data-ambient-theme="cyan"
+      data-ambient-theme="emerald"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -172,14 +172,14 @@ export const ProcessV2: React.FC = () => {
                       <div
                         className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center font-sans font-bold text-xs sm:text-sm transition-all duration-300 border ${
                           isCompleted
-                            ? 'bg-sky-500/20 text-sky-400 border-sky-500/40'
+                            ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
                             : isCurrent
                             ? `bg-white/10 text-white ${item.indicatorActiveBorder}`
                             : 'bg-white/[0.03] text-slate-400 border-white/10 hover:border-white/20'
                         }`}
                       >
                         {isCompleted ? (
-                          <svg className="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <svg className="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                           </svg>
                         ) : (
@@ -189,7 +189,7 @@ export const ProcessV2: React.FC = () => {
                       
                       <div className="hidden md:block text-left">
                         <div className={`text-[10px] font-sans uppercase tracking-wider ${
-                          isCurrent ? `${item.indicatorPhaseColor} font-bold` : isCompleted ? 'text-sky-400 font-semibold' : 'text-slate-500'
+                          isCurrent ? `${item.indicatorPhaseColor} font-bold` : isCompleted ? 'text-emerald-400 font-semibold' : 'text-slate-500'
                         }`}>
                           {item.phase}
                         </div>
@@ -203,7 +203,7 @@ export const ProcessV2: React.FC = () => {
                     {idx < steps.length - 1 && (
                       <div className="relative mx-3 sm:mx-4 h-[2px] flex-1 rounded-full bg-white/10 overflow-hidden">
                         <motion.div
-                          className="absolute inset-0 origin-left bg-sky-400"
+                          className="absolute inset-0 origin-left bg-emerald-400"
                           initial={false}
                           animate={{ scaleX: activeStep > item.id ? 1 : 0 }}
                           transition={{ duration: 0.45, ease: [0.33, 1, 0.68, 1] }}
@@ -266,11 +266,11 @@ export const ProcessV2: React.FC = () => {
                     transition={{ duration: 0.3 }}
                     className="py-4 text-center space-y-4"
                   >
-                    <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center font-bold text-2xl shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+                    <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-2xl shadow-[0_0_20px_rgba(56,189,248,0.2)]">
                       ✓
                     </div>
                     <div className="space-y-1">
-                      <div className="text-[11px] font-sans uppercase tracking-widest text-sky-400 font-semibold">
+                      <div className="text-[11px] font-sans uppercase tracking-widest text-emerald-400 font-semibold">
                         Recorrido Completado
                       </div>
                       <p className="text-xl font-extrabold text-white tracking-tight">

@@ -43,7 +43,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   window.location.reload();
                 }
               }}
-              className="px-6 py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm cursor-pointer transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+              className="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm cursor-pointer transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)]"
             >
               Recargar página
             </button>

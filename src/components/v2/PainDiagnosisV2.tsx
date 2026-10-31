@@ -17,7 +17,7 @@ export const PainDiagnosisV2: React.FC = () => {
         <div id="diagnostico-header" className="max-w-3xl mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Por qué tu página web{' '}
-            <span className="text-rose-400">
+            <span className="text-emerald-400">
               no genera ventas.
             </span>
           </h2>
@@ -37,7 +37,7 @@ export const PainDiagnosisV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           <GlowingEdgeCard
             mode="dark"
-            glowColor="349deg 100% 70%"
+            glowColor="emerald"
             className="flex flex-col h-full"
           >
             <div className="p-7 sm:p-9 flex flex-col justify-between flex-1">
@@ -48,7 +48,7 @@ export const PainDiagnosisV2: React.FC = () => {
 
                 {/* Letra capital numérica + frase destacada */}
                 <div className="flex items-start gap-4 mb-5">
-                  <div className="text-5xl sm:text-6xl font-black font-sans text-rose-400 tracking-tight shrink-0 leading-none">
+                  <div className="text-5xl sm:text-6xl font-black font-sans text-emerald-400 tracking-tight shrink-0 leading-none">
                     53%
                   </div>
                   <div className="text-sm sm:text-base font-bold text-white leading-snug">
@@ -66,15 +66,15 @@ export const PainDiagnosisV2: React.FC = () => {
                   href="https://pagespeed.web.dev/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-rose-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-rose-300 border border-white/10 hover:border-rose-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-emerald-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-emerald-400 border border-white/10 hover:border-emerald-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
                 >
                   <span className="flex items-center gap-2">
-                    <svg className="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                     <span>Medir mi web en Google PageSpeed</span>
                   </span>
-                  <span className="text-slate-500 group-hover/btn:text-rose-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all">↗</span>
+                  <span className="text-slate-500 group-hover/btn:text-emerald-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all">↗</span>
                 </a>
               </div>
             </div>
@@ -85,7 +85,7 @@ export const PainDiagnosisV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           <GlowingEdgeCard
             mode="dark"
-            glowColor="349deg 100% 70%"
+            glowColor="emerald"
             className="flex flex-col h-full"
           >
             <div className="p-7 sm:p-9 flex flex-col justify-between flex-1">
@@ -96,7 +96,7 @@ export const PainDiagnosisV2: React.FC = () => {
 
                 {/* Letra capital numérica + frase destacada */}
                 <div className="flex items-start gap-4 mb-5">
-                  <div className="text-5xl sm:text-6xl font-black font-sans text-rose-400 tracking-tight shrink-0 leading-none">
+                  <div className="text-5xl sm:text-6xl font-black font-sans text-emerald-400 tracking-tight shrink-0 leading-none">
                     75%
                   </div>
                   <div className="text-sm sm:text-base font-bold text-white leading-snug">
@@ -112,15 +112,15 @@ export const PainDiagnosisV2: React.FC = () => {
               <div className="pt-6 mt-6 border-t border-white/[0.06]">
                 <a
                   href="/auditar-posicionamiento"
-                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-rose-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-rose-300 border border-white/10 hover:border-rose-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-emerald-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-emerald-400 border border-white/10 hover:border-emerald-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
                 >
                   <span className="flex items-center gap-2">
-                    <svg className="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                     <span>Auditar mi visibilidad en Google</span>
                   </span>
-                  <span className="text-slate-500 group-hover/btn:text-rose-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all">→</span>
+                  <span className="text-slate-500 group-hover/btn:text-emerald-400 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-all">→</span>
                 </a>
               </div>
             </div>
@@ -131,7 +131,7 @@ export const PainDiagnosisV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           <GlowingEdgeCard
             mode="dark"
-            glowColor="349deg 100% 70%"
+            glowColor="emerald"
             className="flex flex-col h-full"
           >
             <div className="p-7 sm:p-9 flex flex-col justify-between flex-1">
@@ -142,7 +142,7 @@ export const PainDiagnosisV2: React.FC = () => {
 
                 {/* Letra capital numérica + frase destacada */}
                 <div className="flex items-start gap-4 mb-5">
-                  <div className="text-5xl sm:text-6xl font-black font-sans text-rose-400 tracking-tight shrink-0 leading-none">
+                  <div className="text-5xl sm:text-6xl font-black font-sans text-emerald-400 tracking-tight shrink-0 leading-none">
                     &lt; 1%
                   </div>
                   <div className="text-sm sm:text-base font-bold text-white leading-snug">
@@ -158,15 +158,15 @@ export const PainDiagnosisV2: React.FC = () => {
               <div className="pt-6 mt-6 border-t border-white/[0.06]">
                 <a
                   href="#contacto"
-                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-rose-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-rose-300 border border-white/10 hover:border-rose-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white/[0.03] hover:bg-emerald-500/10 active:scale-[0.96] active:brightness-95 text-slate-300 hover:text-emerald-400 border border-white/10 hover:border-emerald-500/30 text-xs font-sans font-medium transition-[transform,background-color,border-color,color] duration-150 ease-out group/btn"
                 >
                   <span className="flex items-center gap-2">
-                    <svg className="w-3.5 h-3.5 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg className="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <span>Probar cotizador de 1 toque a WhatsApp</span>
                   </span>
-                  <span className="text-slate-500 group-hover/btn:text-rose-400 group-hover/btn:translate-y-0.5 transition-all">↓</span>
+                  <span className="text-slate-500 group-hover/btn:text-emerald-400 group-hover/btn:translate-y-0.5 transition-all">↓</span>
                 </a>
               </div>
             </div>
@@ -179,7 +179,7 @@ export const PainDiagnosisV2: React.FC = () => {
         {/* ========================================================= */}
         <GlowingEdgeCard
           mode="dark"
-          glowColor="rose"
+          glowColor="emerald"
           className="mt-7 sm:mt-14 lg:mt-16"
         >
           <div className="p-6 sm:p-8 lg:p-10 space-y-6">
@@ -194,8 +194,8 @@ export const PainDiagnosisV2: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 pt-2">
               {/* Opción A: Web genérica / barata */}
-              <div className="p-5 rounded-xl bg-rose-500/[0.04] border border-rose-500/20 space-y-3">
-                <div className="flex items-center gap-2 text-rose-400 text-xs font-bold uppercase tracking-wider">
+              <div className="p-5 rounded-xl bg-white/[0.02] border border-white/10 space-y-3">
+                <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
                   <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
                   </svg>
@@ -203,15 +203,15 @@ export const PainDiagnosisV2: React.FC = () => {
                 </div>
                 <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Tarda de 5 a 10 segundos en abrir en celulares (más del 50% de visitantes abandonan).</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Docenas de plugins pesados que se rompen con actualizaciones o sufren ataques de malware.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-400 shrink-0 mt-0.5">•</span>
+                    <span className="text-emerald-400 shrink-0 mt-0.5">•</span>
                     <span>Invisible en Google: sin arquitectura semántica, Schema.org ni optimización local.</span>
                   </li>
                 </ul>

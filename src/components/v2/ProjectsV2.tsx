@@ -72,7 +72,7 @@ export const ProjectsV2: React.FC = () => {
         <div id="proyectos-header" className="max-w-3xl mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Casos de estudio donde la técnica{' '}
-            <span className="text-white">genera ventas.</span>
+            <span className="text-emerald-400">genera ventas.</span>
           </h2>
 
           <p className="mt-6 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">

@@ -171,7 +171,7 @@ export const FaqV2: React.FC = () => {
   return (
     <section 
       id="faq" 
-      data-ambient-theme="platinum"
+      data-ambient-theme="emerald"
       itemScope
       itemType="https://schema.org/FAQPage"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
@@ -184,7 +184,7 @@ export const FaqV2: React.FC = () => {
         <div id="faq-header" className="max-w-3xl mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Precios, tiempos{' '}
-            <span className="text-slate-200">
+            <span className="text-emerald-400">
               y funcionamiento.
             </span>
           </h2>

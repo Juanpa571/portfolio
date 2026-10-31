@@ -42,7 +42,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
               Inicio
             </a>
             <span className="text-slate-600" aria-hidden="true">/</span>
-            <span className="text-cyan-400 font-semibold" aria-current="page">
+            <span className="text-emerald-400 font-semibold" aria-current="page">
               Política de Privacidad
             </span>
           </nav>
@@ -82,7 +82,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </h2>
             <p>
               El responsable del tratamiento de los datos personales recopilados a través del sitio web{' '}
-              <a href="https://jpchacon.com" className="font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
+              <a href="https://jpchacon.com" className="font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
                 https://jpchacon.com
               </a>{' '}
               es:
@@ -92,7 +92,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
               <p><strong className="text-white font-semibold">Marca comercial:</strong> JP Studios (Estudio de Diseño y Desarrollo Web)</p>
               <p><strong className="text-white font-semibold">Ubicación y domicilio:</strong> Cali, Valle del Cauca, Colombia</p>
               <p><strong className="text-white font-semibold">Correo electrónico oficial:</strong>{' '}
-                <a href="mailto:hola@jpchacon.com" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">hola@jpchacon.com</a>
+                <a href="mailto:hola@jpchacon.com" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2">hola@jpchacon.com</a>
               </p>
               <p><strong className="text-white font-semibold">Línea de contacto oficial / WhatsApp:</strong> +57 317 737 1301</p>
             </div>
@@ -182,7 +182,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </ol>
             <p className="pt-2">
               Para ejercer cualquiera de estos derechos, basta con enviar una solicitud indicando tu nombre completo y requerimiento al correo electrónico{' '}
-              <a href="mailto:hola@jpchacon.com" className="font-semibold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+              <a href="mailto:hola@jpchacon.com" className="font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
                 hola@jpchacon.com
               </a>. Atenderemos tu petición en un plazo máximo de cinco (5) días hábiles.
             </p>
@@ -231,7 +231,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </h2>
             <p>
               JP Studios se reserva el derecho de modificar esta política en cualquier momento para adaptarla a modificaciones legislativas o mejoras técnicas en la plataforma. La versión vigente siempre estará accesible públicamente a través de esta dirección web ({' '}
-              <a href="https://jpchacon.com/privacidad" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
+              <a href="https://jpchacon.com/privacidad" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
                 https://jpchacon.com/privacidad
               </a>
               ).

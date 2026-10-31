@@ -461,7 +461,7 @@ export const ContactV2: React.FC = () => {
                               <div
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                   isSelected
-                                    ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40'
+                                    ? 'bg-emerald-400/20 text-emerald-400 border border-emerald-400/40'
                                     : 'bg-white/[0.04] text-slate-400 border border-white/5'
                                 }`}
                               >
@@ -574,7 +574,7 @@ export const ContactV2: React.FC = () => {
                               <div
                                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                                   isSelected
-                                    ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40'
+                                    ? 'bg-emerald-400/20 text-emerald-400 border border-emerald-400/40'
                                     : 'bg-white/[0.04] text-slate-400 border border-white/5'
                                 }`}
                               >
