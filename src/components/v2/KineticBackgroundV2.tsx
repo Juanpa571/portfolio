@@ -24,8 +24,10 @@ export const KineticBackgroundV2: React.FC = () => {
     let targetMouseY = 0.5;
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // Canvases fuera de pantalla para composición y bokeh cinematográfico
-    const cityBokehCanvas = document.createElement('canvas');
+    // Canvases fuera de pantalla para capas de la ciudad (Cero reflows, máximo rendimiento)
+    const farSkylineCanvas = document.createElement('canvas');
+    const nearSkylineCanvas = document.createElement('canvas');
+    const parkCanvas = document.createElement('canvas');
     let cityRendered = false;
 
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -39,189 +41,270 @@ export const KineticBackgroundV2: React.FC = () => {
     };
 
     /**
-     * Pre-renderiza la ciudad nocturna como BOKEH ATMOSFÉRICO CINEMATOGRÁFICO:
-     * - Siluetas arquitectónicas puras con gradientes de vidrio y acero nocturno.
-     * - Discos de bokeh desenfocados (orbes de luz cálida, cian y esmeralda).
-     * - Destellos verticales y faros de antena.
-     * - Máscara suave en el tercio izquierdo para proteger la legibilidad de la tipografía.
+     * Pre-renderiza la arquitectura nocturna de rascacielos con NÍTIDEZ TOTAL:
+     * - Edificios reconocibles con cuadrículas de oficinas y ventanas iluminadas.
+     * - Remates arquitectónicos iluminados, antenas con faros y agujas modernas.
+     * - Desvanecimiento degradado hacia la izquierda para que el fondo detrás de las letras sea negro puro.
      */
     const renderCityOffscreen = (w: number, h: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const canvasW = Math.floor(w * dpr);
       const canvasH = Math.floor(h * dpr);
       const isMobile = w < 1024;
-      const horizonY = isMobile ? Math.floor(canvasH * 0.82) : Math.floor(canvasH * 0.74);
+      const horizonY = isMobile ? Math.floor(canvasH * 0.80) : Math.floor(canvasH * 0.74);
 
-      cityBokehCanvas.width = canvasW;
-      cityBokehCanvas.height = canvasH;
-      const cCtx = cityBokehCanvas.getContext('2d');
-      if (!cCtx) return;
+      // Límites de la zona del skyline (Despejando la columna izquierda)
+      const startX = isMobile ? Math.floor(canvasW * 0.15) : Math.floor(canvasW * 0.36);
 
-      cCtx.clearRect(0, 0, canvasW, canvasH);
-      const rand = createPrng(88);
+      // =========================================================================
+      // 1. CAPA LEJANA (Far Skyline: siluetas densas de rascacielos con luces tenues)
+      // =========================================================================
+      farSkylineCanvas.width = canvasW;
+      farSkylineCanvas.height = canvasH;
+      const farCtx = farSkylineCanvas.getContext('2d');
+      if (farCtx) {
+        farCtx.clearRect(0, 0, canvasW, canvasH);
+        const rand = createPrng(42);
+        let curX = startX;
+        while (curX < canvasW + 80 * dpr) {
+          const bW = (50 + rand() * 70) * dpr;
+          const bH = (170 + rand() * 280) * dpr;
+          const topY = horizonY - bH;
 
-      // 1. Siluetas de Rascacielos Lejanos (Capa de fondo)
-      const startX = isMobile ? Math.floor(canvasW * 0.10) : Math.floor(canvasW * 0.32);
-      let curX = startX;
-      while (curX < canvasW + 60 * dpr) {
-        const bW = (65 + rand() * 95) * dpr;
-        const bH = (180 + rand() * 320) * dpr;
-        const topY = horizonY - bH;
+          // Cuerpo del edificio
+          farCtx.fillStyle = '#0a101d';
+          farCtx.fillRect(curX, topY, bW, bH);
+          farCtx.strokeStyle = 'rgba(30, 48, 78, 0.45)';
+          farCtx.lineWidth = 1 * dpr;
+          farCtx.strokeRect(curX, topY, bW, bH);
 
-        // Gradiente vertical de torre: de azul medianoche superior a obsidiana en la base
-        const towerGrad = cCtx.createLinearGradient(0, topY, 0, horizonY);
-        towerGrad.addColorStop(0, 'rgba(16, 26, 44, 0.75)');
-        towerGrad.addColorStop(0.6, 'rgba(11, 18, 32, 0.60)');
-        towerGrad.addColorStop(1, 'rgba(7, 11, 20, 0.40)');
-        cCtx.fillStyle = towerGrad;
-        cCtx.fillRect(curX, topY, bW, bH);
-
-        // Aguja o remate tenue
-        if (rand() < 0.45) {
-          const needleX = curX + bW / 2;
-          const needleH = (30 + rand() * 50) * dpr;
-          cCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-          cCtx.lineWidth = 1.5 * dpr;
-          cCtx.beginPath();
-          cCtx.moveTo(needleX, topY);
-          cCtx.lineTo(needleX, topY - needleH);
-          cCtx.stroke();
+          // Ventanas tenues de fondo
+          const cols = Math.max(2, Math.floor(bW / (13 * dpr)));
+          const rows = Math.max(4, Math.floor(bH / (15 * dpr)));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (rand() < 0.24) {
+                const wx = curX + (6 + c * 11) * dpr;
+                const wy = topY + (10 + r * 13) * dpr;
+                if (wy < horizonY - 14 * dpr) {
+                  const alpha = 0.20 + rand() * 0.35;
+                  farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+                  farCtx.fillRect(wx, wy, 3 * dpr, 4 * dpr);
+                }
+              }
+            }
+          }
+          curX += bW - (8 + rand() * 16) * dpr;
         }
 
-        curX += bW - (12 + rand() * 18) * dpr;
-      }
-
-      // 2. Grandes Rascacielos Modernos (Capa Media con volumen arquitectónico)
-      const towers = isMobile ? [
-        { xPct: 0.22, w: 120, h: 320, crown: 'spire', seed: 101 },
-        { xPct: 0.48, w: 140, h: 370, crown: 'angled', seed: 202 },
-        { xPct: 0.75, w: 160, h: 410, crown: 'antenna', seed: 303 },
-        { xPct: 0.92, w: 130, h: 340, crown: 'stepped', seed: 404 },
-      ] : [
-        { xPct: 0.42, w: 150, h: 440, crown: 'stepped', seed: 501 },
-        { xPct: 0.54, w: 190, h: 540, crown: 'angled', seed: 502 },
-        { xPct: 0.67, w: 230, h: 620, crown: 'antenna', seed: 503 }, // Torre insignia
-        { xPct: 0.80, w: 185, h: 510, crown: 'spire', seed: 504 },
-        { xPct: 0.92, w: 165, h: 460, crown: 'angled', seed: 505 },
-      ];
-
-      towers.forEach(t => {
-        const tW = t.w * dpr;
-        const tH = t.h * dpr;
-        const tx = Math.floor(canvasW * t.xPct - tW / 2);
-        const topY = horizonY - tH;
-
-        // Volumen de cristal y hormigón
-        const bodyGrad = cCtx.createLinearGradient(tx, 0, tx + tW, 0);
-        bodyGrad.addColorStop(0, 'rgba(13, 21, 39, 0.88)');
-        bodyGrad.addColorStop(0.5, 'rgba(20, 32, 58, 0.82)');
-        bodyGrad.addColorStop(1, 'rgba(10, 16, 30, 0.92)');
-        cCtx.fillStyle = bodyGrad;
-        cCtx.fillRect(tx, topY, tW, tH);
-
-        // Borde arquitectónico de luz lateral
-        cCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-        cCtx.lineWidth = 1.2 * dpr;
-        cCtx.strokeRect(tx, topY, tW, tH);
-
-        // Remates arquitectónicos
-        if (t.crown === 'antenna') {
-          const antX = tx + tW / 2;
-          const antH = 85 * dpr;
-          cCtx.strokeStyle = 'rgba(148, 163, 184, 0.65)';
-          cCtx.lineWidth = 2 * dpr;
-          cCtx.beginPath();
-          cCtx.moveTo(antX, topY);
-          cCtx.lineTo(antX, topY - antH);
-          cCtx.stroke();
-
-          // Faro de antena esmeralda
-          cCtx.fillStyle = '#10b981';
-          cCtx.beginPath();
-          cCtx.arc(antX, topY - antH, 3.5 * dpr, 0, Math.PI * 2);
-          cCtx.fill();
-        } else if (t.crown === 'spire') {
-          cCtx.fillStyle = 'rgba(20, 32, 58, 0.85)';
-          cCtx.beginPath();
-          cCtx.moveTo(tx, topY);
-          cCtx.lineTo(tx + tW / 2, topY - 45 * dpr);
-          cCtx.lineTo(tx + tW, topY);
-          cCtx.closePath();
-          cCtx.fill();
-        } else if (t.crown === 'angled') {
-          cCtx.fillStyle = 'rgba(22, 35, 64, 0.85)';
-          cCtx.beginPath();
-          cCtx.moveTo(tx, topY);
-          cCtx.lineTo(tx + tW, topY - 32 * dpr);
-          cCtx.lineTo(tx + tW, topY);
-          cCtx.closePath();
-          cCtx.fill();
+        // Difusión suave hacia la izquierda
+        farCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = farCtx.createLinearGradient(canvasW * 0.32, 0, canvasW * 0.52, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          farCtx.fillStyle = fadeGrad;
+          farCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = farCtx.createLinearGradient(0, canvasH * 0.50, 0, canvasH * 0.70);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          farCtx.fillStyle = fadeGrad;
+          farCtx.fillRect(0, 0, canvasW, canvasH);
         }
-      });
+        farCtx.globalCompositeOperation = 'source-over';
+      }
 
-      // 3. Bokeh Discs de Luces de Ciudad (Orbes desenfocados orgánicos)
-      // Simula auténticas luces nocturnas captadas por un lente luminoso de cine
-      const bokehPoints = 75;
-      for (let i = 0; i < bokehPoints; i++) {
-        const bx = (startX + rand() * (canvasW - startX + 40 * dpr));
-        const by = horizonY - (25 + rand() * 460) * dpr;
-        const bRadius = (3.5 + rand() * 14) * dpr;
-        const colorType = rand();
+      // =========================================================================
+      // 2. CAPA CERCANA (Near Skyline: Grandes Rascacielos Modernos con Ventanas Vivas)
+      // =========================================================================
+      nearSkylineCanvas.width = canvasW;
+      nearSkylineCanvas.height = canvasH;
+      const nearCtx = nearSkylineCanvas.getContext('2d');
+      if (nearCtx) {
+        nearCtx.clearRect(0, 0, canvasW, canvasH);
+        
+        // Torres corporativas modernas bien proporcionadas
+        const towers = isMobile ? [
+          { xPct: 0.20, w: 110, h: 290, crown: 'spire', litProb: 0.35, seed: 101 },
+          { xPct: 0.44, w: 130, h: 350, crown: 'angled', litProb: 0.40, seed: 202 },
+          { xPct: 0.68, w: 155, h: 390, crown: 'antenna', litProb: 0.45, seed: 303 },
+          { xPct: 0.88, w: 125, h: 320, crown: 'stepped', litProb: 0.36, seed: 404 },
+        ] : [
+          { xPct: 0.44, w: 145, h: 430, crown: 'stepped', litProb: 0.34, seed: 501 },
+          { xPct: 0.56, w: 185, h: 520, crown: 'angled', litProb: 0.42, seed: 502 },
+          { xPct: 0.69, w: 225, h: 600, crown: 'antenna', litProb: 0.48, seed: 503 }, // Torre insignia
+          { xPct: 0.81, w: 180, h: 490, crown: 'spire', litProb: 0.38, seed: 504 },
+          { xPct: 0.93, w: 160, h: 430, crown: 'angled', litProb: 0.32, seed: 505 },
+        ];
 
-        let bColor = 'rgba(254, 243, 199, 0.35)'; // Marfil cálido (luces de oficina)
-        if (colorType < 0.40) {
-          bColor = 'rgba(56, 189, 248, 0.30)'; // Azul cian moderno
-        } else if (colorType < 0.65) {
-          bColor = 'rgba(16, 185, 129, 0.40)'; // Verde esmeralda de la fotografía
-        } else if (colorType < 0.85) {
-          bColor = 'rgba(251, 191, 36, 0.32)'; // Ámbar suave
+        towers.forEach(t => {
+          const tW = t.w * dpr;
+          const tH = t.h * dpr;
+          const tx = Math.floor(canvasW * t.xPct - tW / 2);
+          const topY = horizonY - tH;
+          const rand = createPrng(t.seed);
+
+          // Fachada arquitectónica con gradiente de vidrio oscuro
+          const facadeGrad = nearCtx.createLinearGradient(tx, 0, tx + tW, 0);
+          facadeGrad.addColorStop(0, '#0c1322');
+          facadeGrad.addColorStop(0.5, '#121c32');
+          facadeGrad.addColorStop(1, '#090f1c');
+          nearCtx.fillStyle = facadeGrad;
+          nearCtx.fillRect(tx, topY, tW, tH);
+
+          // Marco estructural fino
+          nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.55)';
+          nearCtx.lineWidth = 1 * dpr;
+          nearCtx.strokeRect(tx, topY, tW, tH);
+
+          // Remates arquitectónicos según tipo
+          if (t.crown === 'antenna') {
+            const antX = tx + tW / 2;
+            const antH = 80 * dpr;
+            nearCtx.strokeStyle = 'rgba(148, 163, 184, 0.85)';
+            nearCtx.lineWidth = 2 * dpr;
+            nearCtx.beginPath();
+            nearCtx.moveTo(antX, topY);
+            nearCtx.lineTo(antX, topY - antH);
+            nearCtx.stroke();
+
+            // Baliza roja y verde de navegación aérea
+            nearCtx.fillStyle = '#ef4444';
+            nearCtx.beginPath();
+            nearCtx.arc(antX, topY - antH, 3.5 * dpr, 0, Math.PI * 2);
+            nearCtx.fill();
+
+            // Resplandor del faro
+            const bGlow = nearCtx.createRadialGradient(antX, topY - antH, 1, antX, topY - antH, 12 * dpr);
+            bGlow.addColorStop(0, 'rgba(239, 68, 68, 0.6)');
+            bGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            nearCtx.fillStyle = bGlow;
+            nearCtx.beginPath();
+            nearCtx.arc(antX, topY - antH, 12 * dpr, 0, Math.PI * 2);
+            nearCtx.fill();
+          } else if (t.crown === 'spire') {
+            nearCtx.fillStyle = '#101a2e';
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.65)';
+            nearCtx.lineWidth = 1 * dpr;
+            nearCtx.beginPath();
+            nearCtx.moveTo(tx, topY);
+            nearCtx.lineTo(tx + tW / 2, topY - 42 * dpr);
+            nearCtx.lineTo(tx + tW, topY);
+            nearCtx.closePath();
+            nearCtx.fill();
+            nearCtx.stroke();
+
+            // Faro esmeralda en la punta
+            nearCtx.fillStyle = '#10b981';
+            nearCtx.beginPath();
+            nearCtx.arc(tx + tW / 2, topY - 42 * dpr, 3 * dpr, 0, Math.PI * 2);
+            nearCtx.fill();
+          } else if (t.crown === 'angled') {
+            nearCtx.fillStyle = '#111b30';
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.65)';
+            nearCtx.lineWidth = 1 * dpr;
+            nearCtx.beginPath();
+            nearCtx.moveTo(tx, topY);
+            nearCtx.lineTo(tx + tW, topY - 30 * dpr);
+            nearCtx.lineTo(tx + tW, topY);
+            nearCtx.closePath();
+            nearCtx.fill();
+            nearCtx.stroke();
+          } else if (t.crown === 'stepped') {
+            nearCtx.fillStyle = '#0e1628';
+            nearCtx.fillRect(tx + 20 * dpr, topY - 24 * dpr, tW - 40 * dpr, 24 * dpr);
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.60)';
+            nearCtx.strokeRect(tx + 20 * dpr, topY - 24 * dpr, tW - 40 * dpr, 24 * dpr);
+          }
+
+          // Matriz de oficinas iluminadas (Ventanas nítidas)
+          const cols = Math.max(3, Math.floor((tW - 20 * dpr) / (14 * dpr)));
+          const rows = Math.max(5, Math.floor((tH - 35 * dpr) / (16 * dpr)));
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              if (rand() < t.litProb) {
+                const wx = tx + (10 + c * 14) * dpr;
+                const wy = topY + (16 + r * 16) * dpr;
+                if (wy < horizonY - 18 * dpr) {
+                  const colorSeed = rand();
+                  if (colorSeed < 0.28) {
+                    // Luz verde esmeralda nocturna
+                    nearCtx.fillStyle = `rgba(52, 211, 153, ${0.65 + rand() * 0.35})`;
+                  } else if (colorSeed < 0.55) {
+                    // Luz cálida marfil de oficina
+                    nearCtx.fillStyle = `rgba(254, 243, 199, ${0.70 + rand() * 0.30})`;
+                  } else {
+                    // Luz blanca/cian moderna
+                    nearCtx.fillStyle = `rgba(224, 242, 254, ${0.75 + rand() * 0.25})`;
+                  }
+                  nearCtx.fillRect(wx, wy, 4.5 * dpr, 5.5 * dpr);
+                }
+              }
+            }
+          }
+        });
+
+        // Difusión suave hacia la izquierda
+        nearCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = nearCtx.createLinearGradient(canvasW * 0.34, 0, canvasW * 0.54, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          nearCtx.fillStyle = fadeGrad;
+          nearCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = nearCtx.createLinearGradient(0, canvasH * 0.52, 0, canvasH * 0.72);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          nearCtx.fillStyle = fadeGrad;
+          nearCtx.fillRect(0, 0, canvasW, canvasH);
+        }
+        nearCtx.globalCompositeOperation = 'source-over';
+      }
+
+      // =========================================================================
+      // 3. CAPA PARQUE Y ÁRBOLES (Horizonte inferior que conecta con la foto)
+      // =========================================================================
+      parkCanvas.width = canvasW;
+      parkCanvas.height = canvasH;
+      const parkCtx = parkCanvas.getContext('2d');
+      if (parkCtx) {
+        parkCtx.clearRect(0, 0, canvasW, canvasH);
+        const rand = createPrng(99);
+        let treeX = Math.floor(canvasW * 0.40);
+        while (treeX < canvasW + 40 * dpr) {
+          const tW = (65 + rand() * 65) * dpr;
+          const tH = (50 + rand() * 45) * dpr;
+          const tY = horizonY - tH / 2;
+
+          parkCtx.fillStyle = '#060a12';
+          parkCtx.beginPath();
+          parkCtx.ellipse(treeX, tY, tW / 2, tH / 2, 0, 0, Math.PI * 2);
+          parkCtx.fill();
+          treeX += (35 + rand() * 30) * dpr;
         }
 
-        const bGrad = cCtx.createRadialGradient(bx, by, 0, bx, by, bRadius);
-        bGrad.addColorStop(0, bColor);
-        bGrad.addColorStop(0.7, bColor.replace(/[\d\.]+\)$/, '0.12)'));
-        bGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        parkCtx.fillStyle = '#070b14';
+        parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
 
-        cCtx.fillStyle = bGrad;
-        cCtx.beginPath();
-        cCtx.arc(bx, by, bRadius, 0, Math.PI * 2);
-        cCtx.fill();
+        // Difusión suave hacia la izquierda
+        parkCtx.globalCompositeOperation = 'destination-in';
+        if (!isMobile) {
+          const fadeGrad = parkCtx.createLinearGradient(canvasW * 0.34, 0, canvasW * 0.52, 0);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          parkCtx.fillStyle = fadeGrad;
+          parkCtx.fillRect(0, 0, canvasW, canvasH);
+        } else {
+          const fadeGrad = parkCtx.createLinearGradient(0, canvasH * 0.54, 0, canvasH * 0.74);
+          fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+          fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+          parkCtx.fillStyle = fadeGrad;
+          parkCtx.fillRect(0, 0, canvasW, canvasH);
+        }
+        parkCtx.globalCompositeOperation = 'source-over';
       }
-
-      // 4. Silueta de Parque y Árboles en el horizonte (base de la foto de referencia)
-      let treeX = startX + 20 * dpr;
-      while (treeX < canvasW + 40 * dpr) {
-        const tW = (70 + rand() * 70) * dpr;
-        const tH = (55 + rand() * 50) * dpr;
-        const tY = horizonY - tH / 2;
-
-        cCtx.fillStyle = 'rgba(8, 14, 22, 0.92)';
-        cCtx.beginPath();
-        cCtx.ellipse(treeX, tY, tW / 2, tH / 2, 0, 0, Math.PI * 2);
-        cCtx.fill();
-        treeX += (38 + rand() * 32) * dpr;
-      }
-
-      // Base del suelo
-      cCtx.fillStyle = '#070b14';
-      cCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
-
-      // 5. Máscara de Difusión Suave hacia la izquierda (Para proteger al 100% los textos)
-      cCtx.globalCompositeOperation = 'destination-in';
-      if (!isMobile) {
-        const fadeGrad = cCtx.createLinearGradient(canvasW * 0.28, 0, canvasW * 0.50, 0);
-        fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
-        cCtx.fillStyle = fadeGrad;
-        cCtx.fillRect(0, 0, canvasW, canvasH);
-      } else {
-        const fadeGrad = cCtx.createLinearGradient(0, canvasH * 0.50, 0, canvasH * 0.70);
-        fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-        fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
-        cCtx.fillStyle = fadeGrad;
-        cCtx.fillRect(0, 0, canvasW, canvasH);
-      }
-      cCtx.globalCompositeOperation = 'source-over';
 
       cityRendered = true;
     };
@@ -297,81 +380,79 @@ export const KineticBackgroundV2: React.FC = () => {
       mouseX = lerp(mouseX, targetMouseX, 0.05);
       mouseY = lerp(mouseY, targetMouseY, 0.05);
 
-      // 1. Bóveda Nocturna Profunda (#070b14)
+      // 1. Bóveda Azul Noche Profundo (#070b14)
       ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, width, height);
 
       const isMobile = width < 1024;
-      const mouseDx = (mouseX - 0.5) * 45;
-      const mouseDy = (mouseY - 0.5) * 20;
+      const mouseDx = (mouseX - 0.5) * 50;
+      const mouseDy = (mouseY - 0.5) * 22;
 
-      // Persistencia Atmosférica Continua: La ciudad siempre está presente en el fondo (como el logo 3D)
-      // En Hero: 0.38 de opacidad; durante el scroll por el resto de secciones: se mantiene suave en 0.26
-      const cityAmbientAlpha = 0.38 - Math.min(scrollProgress * 0.12, 0.12);
+      // Presencia nítida en el Hero (~0.85) que se atenúa suavemente a (~0.35) en scroll bajo
+      const cityAlpha = 0.85 - Math.min(scrollProgress * 0.45, 0.50);
 
       if (cityRendered) {
-        // 2. Halo Atmosférico Cian Nocturno (Cielo sobre la metrópolis)
+        // 2. Halo Atmosférico Cian Nocturno (Iluminación ambiental del cielo de la ciudad)
         const skyGlowX = isMobile ? width * 0.5 : width * 0.70 + mouseDx * 0.2;
-        const skyGlowY = height * 0.46 + mouseDy * 0.2;
-        const skyGlowR = Math.max(width * 0.55, 540);
+        const skyGlowY = height * 0.45 + mouseDy * 0.2;
+        const skyGlowR = Math.max(width * 0.55, 520);
         const skyGlow = ctx.createRadialGradient(
           skyGlowX, skyGlowY, 30,
           skyGlowX, skyGlowY, skyGlowR
         );
-        skyGlow.addColorStop(0, 'rgba(14, 116, 144, 0.11)');
-        skyGlow.addColorStop(0.48, 'rgba(10, 25, 47, 0.05)');
+        skyGlow.addColorStop(0, 'rgba(14, 116, 144, 0.16)');
+        skyGlow.addColorStop(0.50, 'rgba(10, 25, 47, 0.08)');
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
 
-        // 3. Pintado de la Ciudad con Desenfoque Cinematográfico Suave (Segundo Plano Total)
+        // 3. Pintado de Capa Lejana (Rascacielos tenues con paralaje suave)
         ctx.save();
-        try {
-          if (!isMobile && 'filter' in ctx) {
-            ctx.filter = 'blur(22px)';
-          }
-        } catch (_) {}
-
-        ctx.globalAlpha = cityAmbientAlpha;
-        // Paralaje vertical continuo a lo largo de toda la página
-        const parallaxY = mouseDy * 0.20 - (scrollProgress * 150);
-        ctx.drawImage(cityBokehCanvas, mouseDx * 0.30, parallaxY, width, height);
-
-        try {
-          if (!isMobile && 'filter' in ctx) {
-            ctx.filter = 'none';
-          }
-        } catch (_) {}
+        ctx.globalAlpha = 0.65 * cityAlpha;
+        ctx.drawImage(farSkylineCanvas, mouseDx * 0.20, mouseDy * 0.10 - (scrollProgress * 40), width, height);
         ctx.restore();
 
-        // 4. Resplandor de Césped Verde Esmeralda Nocturno (Base del horizonte inspirada en la foto)
-        const turfGlowX = isMobile ? width * 0.5 : width * 0.72 + mouseDx * 0.35;
-        const turfGlowY = height * 0.88 - (scrollProgress * 110);
+        // 4. Pintado de Capa Cercana (Rascacielos nítidos con oficinas y ventanas vivas)
+        ctx.save();
+        ctx.globalAlpha = 0.90 * cityAlpha;
+        ctx.drawImage(nearSkylineCanvas, mouseDx * 0.45, mouseDy * 0.25 - (scrollProgress * 75), width, height);
+        ctx.restore();
+
+        // 5. Silueta de Parque y Árboles
+        ctx.save();
+        ctx.globalAlpha = 0.95 * cityAlpha;
+        ctx.drawImage(parkCanvas, mouseDx * 0.70, mouseDy * 0.40 - (scrollProgress * 95), width, height);
+        ctx.restore();
+
+        // 6. Resplandor de Césped Verde Esmeralda en el horizonte (Luz del suelo de la fotografía)
+        const turfGlowX = isMobile ? width * 0.5 : width * 0.70 + mouseDx * 0.35;
+        const turfGlowY = height * 0.88 - (scrollProgress * 105);
         const turfGlowR = Math.max(width * 0.50, 480);
         const turfGlow = ctx.createRadialGradient(
           turfGlowX, turfGlowY, 20,
           turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.18)');
-        turfGlow.addColorStop(0.35, 'rgba(16, 185, 129, 0.07)');
-        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.02)');
+        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.24)');
+        turfGlow.addColorStop(0.35, 'rgba(16, 185, 129, 0.10)');
+        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.03)');
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 5. Scrim Editorial en la mitad izquierda para garantizar contraste absoluto en textos
+      // 7. Scrim y Difusión Editorial Exclusiva en la Zona del Texto (Izquierda)
+      // Garantiza que detrás de los titulares el fondo sea 100% terciopelo negro azulado (#070b14)
       if (!isMobile) {
         const textVignette = ctx.createLinearGradient(0, 0, width * 0.55, 0);
-        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.90)');
-        textVignette.addColorStop(0.65, 'rgba(7, 11, 20, 0.65)');
+        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.94)');
+        textVignette.addColorStop(0.65, 'rgba(7, 11, 20, 0.72)');
         textVignette.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = textVignette;
         ctx.fillRect(0, 0, width * 0.60, height);
       } else {
         const textVignette = ctx.createLinearGradient(0, 0, 0, height * 0.65);
-        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.88)');
-        textVignette.addColorStop(0.70, 'rgba(7, 11, 20, 0.50)');
+        textVignette.addColorStop(0, 'rgba(7, 11, 20, 0.92)');
+        textVignette.addColorStop(0.70, 'rgba(7, 11, 20, 0.55)');
         textVignette.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = textVignette;
         ctx.fillRect(0, 0, width, height * 0.70);
