@@ -388,11 +388,16 @@ export const KineticBackgroundV2: React.FC = () => {
       const mouseDx = (mouseX - 0.5) * 50;
       const mouseDy = (mouseY - 0.5) * 22;
 
-      // Presencia nítida en el Hero (~0.85) que se atenúa suavemente a (~0.35) en scroll bajo
-      const cityAlpha = 0.85 - Math.min(scrollProgress * 0.45, 0.50);
+      // Hero Minimalista y Silencioso: la ciudad nocturna y el color emergen SOLO al hacer scroll hacia el body
+      // En Hero (scroll < 100px): alpha = 0 (Negro obsidiana puro y minimalismo total para que el título sea el protagonista)
+      // En Body (scroll >= 100px): florece gradualmente de 0.0 a 0.85 a medida que entras a Diagnóstico y Servicios
+      const bodyScrollProgress = Math.min(Math.max((currentScrollY - 80) / 420, 0), 1);
+      const cityAlpha = bodyScrollProgress * 0.85;
 
-      if (cityRendered) {
-        // 2. Halo Atmosférico Cian Nocturno (Iluminación ambiental del cielo de la ciudad)
+      if (cityRendered && cityAlpha > 0.005) {
+        const glowFactor = cityAlpha / 0.85;
+
+        // 2. Halo Atmosférico Cian Nocturno (Iluminación ambiental que despierta al hacer scroll hacia el body)
         const skyGlowX = isMobile ? width * 0.5 : width * 0.70 + mouseDx * 0.2;
         const skyGlowY = height * 0.45 + mouseDy * 0.2;
         const skyGlowR = Math.max(width * 0.55, 520);
@@ -400,8 +405,8 @@ export const KineticBackgroundV2: React.FC = () => {
           skyGlowX, skyGlowY, 30,
           skyGlowX, skyGlowY, skyGlowR
         );
-        skyGlow.addColorStop(0, 'rgba(14, 116, 144, 0.16)');
-        skyGlow.addColorStop(0.50, 'rgba(10, 25, 47, 0.08)');
+        skyGlow.addColorStop(0, `rgba(14, 116, 144, ${0.16 * glowFactor})`);
+        skyGlow.addColorStop(0.50, `rgba(10, 25, 47, ${0.08 * glowFactor})`);
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
@@ -424,7 +429,7 @@ export const KineticBackgroundV2: React.FC = () => {
         ctx.drawImage(parkCanvas, mouseDx * 0.70, mouseDy * 0.40 - (scrollProgress * 95), width, height);
         ctx.restore();
 
-        // 6. Resplandor de Césped Verde Esmeralda en el horizonte (Luz del suelo de la fotografía)
+        // 6. Resplandor de Césped Verde Esmeralda en el horizonte (Luz del suelo que florece en el body)
         const turfGlowX = isMobile ? width * 0.5 : width * 0.70 + mouseDx * 0.35;
         const turfGlowY = height * 0.88 - (scrollProgress * 105);
         const turfGlowR = Math.max(width * 0.50, 480);
@@ -432,9 +437,9 @@ export const KineticBackgroundV2: React.FC = () => {
           turfGlowX, turfGlowY, 20,
           turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, 'rgba(16, 185, 129, 0.24)');
-        turfGlow.addColorStop(0.35, 'rgba(16, 185, 129, 0.10)');
-        turfGlow.addColorStop(0.70, 'rgba(14, 116, 144, 0.03)');
+        turfGlow.addColorStop(0, `rgba(16, 185, 129, ${0.24 * glowFactor})`);
+        turfGlow.addColorStop(0.35, `rgba(16, 185, 129, ${0.10 * glowFactor})`);
+        turfGlow.addColorStop(0.70, `rgba(14, 116, 144, ${0.03 * glowFactor})`);
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);
