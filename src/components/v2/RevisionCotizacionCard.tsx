@@ -7,7 +7,7 @@ export const RevisionCotizacionCard: React.FC = () => {
   )}`;
 
   return (
-    <div className="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-500/[0.05] via-white/[0.02] to-transparent border border-amber-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.4)] font-sans">
+    <div className="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-500/[0.05] via-white/[0.02] to-transparent border border-emerald-500/20 shadow-[0_4px_30px_rgba(0,0,0,0.4)] font-sans">
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-white/[0.08] pb-4">
           <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight">

@@ -250,7 +250,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                 disabled={isLoading}
                 className={`w-full px-4 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-base tracking-wide transition-all flex items-center justify-center gap-2 ${
                   isLoading
-                    ? 'bg-cyan-500/80 text-slate-950 cursor-wait opacity-95 shadow-[0_0_22px_rgba(16,185,129,0.35)]'
+                    ? 'bg-emerald-500/80 text-slate-950 cursor-wait opacity-95 shadow-[0_0_22px_rgba(16,185,129,0.35)]'
                     : 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_4px_18px_-2px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
                 }`}
               >
