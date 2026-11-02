@@ -4,9 +4,6 @@ import { HeaderV2 } from '../components/v2/HeaderV2';
 import { HeroV2 } from '../components/v2/HeroV2';
 import { TelemetryMetricsBar } from '../components/v2/TelemetryMetricsBar';
 import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
-import { PaletteComparisonSection } from '../components/v2/PaletteComparisonSection';
-import type { ThemePaletteOption } from '../components/v2/PaletteComparisonSection';
-import { PaletteFloatingSwitcher } from '../components/v2/PaletteFloatingSwitcher';
 
 // Importaciones dinámicas (Code Splitting) para componentes Below-the-Fold (Optimización TBT & LCP)
 const PainDiagnosisV2 = lazy(() =>
@@ -33,10 +30,6 @@ const FooterV2 = lazy(() =>
 
 export const V2HomePage: React.FC = () => {
   const [showBelowFold, setShowBelowFold] = useState(false);
-  const [activeOption, setActiveOption] = useState<ThemePaletteOption>('hybrid');
-
-  const logoPalette: 'cyan' | 'emerald' = activeOption === 'emerald' ? 'emerald' : 'cyan';
-  const accentPalette: 'cyan' | 'emerald' = activeOption === 'cyan' ? 'cyan' : 'emerald';
 
   useEffect(() => {
     // Si el usuario llega con ancla o ya scrolleó, montar inmediatamente
@@ -83,27 +76,21 @@ export const V2HomePage: React.FC = () => {
       {/* Fondo Cinético Vivo (Above the Fold) */}
       <KineticBackgroundV2 />
 
-      {/* Header Fijo con Paleta de Monograma Dinámica */}
-      <HeaderV2 logoPalette={logoPalette} />
+      {/* Header Fijo con Monograma Azul Oficial */}
+      <HeaderV2 logoPalette="cyan" />
 
       <main className="relative z-10 overflow-x-hidden">
-        {/* Bloque 1: Hero Section con Acentos Dinámicos */}
-        <HeroV2 accentPalette={accentPalette} />
-
-        {/* Sección de Comparación en Paralelo (Lado a Lado en la Misma Página) */}
-        <PaletteComparisonSection 
-          activeOption={activeOption} 
-          onSelectOption={setActiveOption} 
-        />
+        {/* Bloque 1: Hero Section Minimalista */}
+        <HeroV2 accentPalette="cyan" />
 
         {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
         {showBelowFold && (
           <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
             {/* Barra de Telemetría Arquitectónica */}
-            <TelemetryMetricsBar accentPalette={accentPalette} />
+            <TelemetryMetricsBar accentPalette="cyan" />
 
             {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
-            <PainDiagnosisV2 accentPalette={accentPalette} />
+            <PainDiagnosisV2 accentPalette="cyan" />
 
             {/* Divisor Minimalista */}
             <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
@@ -139,12 +126,6 @@ export const V2HomePage: React.FC = () => {
           </Suspense>
         )}
       </main>
-
-      {/* Selector Flotante Inferior de 1 Clic para Comparación Rápida */}
-      <PaletteFloatingSwitcher 
-        activeOption={activeOption} 
-        onSelectOption={setActiveOption} 
-      />
     </div>
   );
 };

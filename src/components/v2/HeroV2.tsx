@@ -5,7 +5,7 @@ export interface HeroV2Props {
   accentPalette?: 'cyan' | 'emerald';
 }
 
-export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'emerald' }) => {
+export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'cyan' }) => {
   useEffect(() => {
     (window as any).__heroLoaded = true;
     window.dispatchEvent(new Event('hero-loaded'));

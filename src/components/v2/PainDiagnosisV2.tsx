@@ -5,7 +5,7 @@ export interface PainDiagnosisV2Props {
   accentPalette?: 'cyan' | 'emerald';
 }
 
-export const PainDiagnosisV2: React.FC<PainDiagnosisV2Props> = ({ accentPalette = 'emerald' }) => {
+export const PainDiagnosisV2: React.FC<PainDiagnosisV2Props> = ({ accentPalette = 'cyan' }) => {
   const accentClass = accentPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400';
   const glow = accentPalette === 'cyan' ? 'cyan' : 'emerald';
   const btnHover = accentPalette === 'cyan' 

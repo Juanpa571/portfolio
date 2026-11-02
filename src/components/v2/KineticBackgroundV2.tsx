@@ -45,102 +45,190 @@ export const KineticBackgroundV2: React.FC = () => {
     const blurredParkCanvas = document.createElement('canvas');
     let cityRendered = false;
 
-    // Estructura y campo estelar determinista del cielo nocturno
+    // =========================================================================
+    // 1. SISTEMA CELESTIAL MULTI-CAPA: FIRMAMENTO NOCTURNO DE ALTA PRECISIÓN
+    // =========================================================================
     interface CelestialStar {
       xPct: number;
       yPct: number;
       radius: number;
       baseAlpha: number;
-      freq: number;
-      phase: number;
+      freq1: number;
+      freq2: number;
+      phase1: number;
+      phase2: number;
       color: string;
+      isBright?: boolean;
     }
     const celestialStars: CelestialStar[] = [];
+
     const initCelestialStars = () => {
       celestialStars.length = 0;
-      const rand = createPrng(777);
-      const starCount = 85;
-      for (let i = 0; i < starCount; i++) {
+      const rand = createPrng(4821);
+
+      // A) CAPA PROFUNDA (Microestrellas lejanas / Polvo estelar cósmico): ~130 puntos
+      const deepCount = 130;
+      for (let i = 0; i < deepCount; i++) {
         const xPct = rand();
-        const yPct = rand() * 0.62; // Bóveda celeste superior
-        const radius = 0.70 + rand() * 1.15; // Puntos finos y elegantes
-        const baseAlpha = 0.28 + rand() * 0.58;
-        const freq = 0.6 + rand() * 1.6;
-        const phase = rand() * Math.PI * 2;
+        const yPct = rand() * 0.72; // Distribución amplia por la bóveda
+        const radius = 0.45 + rand() * 0.35; // Puntos ultrafinos (0.45px - 0.80px)
+        const baseAlpha = 0.12 + rand() * 0.26;
+        const freq1 = 0.4 + rand() * 0.8;
+        const freq2 = 0.6 + rand() * 1.1;
+        const phase1 = rand() * Math.PI * 2;
+        const phase2 = rand() * Math.PI * 2;
         const cVal = rand();
         let color = 'rgba(255, 255, 255,';
-        if (cVal < 0.25) {
-          color = 'rgba(224, 242, 254,'; // Diamante cian tenue
-        } else if (cVal < 0.40) {
-          color = 'rgba(254, 243, 199,'; // Marfil estelar cálido
-        }
-        celestialStars.push({ xPct, yPct, radius, baseAlpha, freq, phase, color });
+        if (cVal < 0.20) color = 'rgba(224, 242, 254,'; // Cian hielo estelar
+        else if (cVal < 0.32) color = 'rgba(254, 243, 199,'; // Ámbar estelar
+        celestialStars.push({ xPct, yPct, radius, baseAlpha, freq1, freq2, phase1, phase2, color, isBright: false });
       }
+
+      // B) CAPA MEDIA (Estrellas nítidas con titileo multi-frecuencia): ~55 puntos
+      const midCount = 55;
+      for (let i = 0; i < midCount; i++) {
+        const xPct = rand();
+        const yPct = rand() * 0.62;
+        const radius = 0.85 + rand() * 0.45; // 0.85px - 1.30px
+        const baseAlpha = 0.35 + rand() * 0.35;
+        const freq1 = 0.8 + rand() * 1.4;
+        const freq2 = 1.3 + rand() * 1.8;
+        const phase1 = rand() * Math.PI * 2;
+        const phase2 = rand() * Math.PI * 2;
+        const cVal = rand();
+        let color = 'rgba(255, 255, 255,';
+        if (cVal < 0.25) color = 'rgba(186, 230, 253,'; // Azul cielo diamante
+        else if (cVal < 0.40) color = 'rgba(253, 230, 138,'; // Cálido suave
+        celestialStars.push({ xPct, yPct, radius, baseAlpha, freq1, freq2, phase1, phase2, color, isBright: false });
+      }
+
+      // C) CAPA PRINCIPAL (Estrellas de Navegación / Puntos de Luz de Alta Claridad): 11 estrellas
+      const brightCoords = [
+        { x: 0.12, y: 0.14 },
+        { x: 0.24, y: 0.08 },
+        { x: 0.38, y: 0.18 },
+        { x: 0.52, y: 0.11 },
+        { x: 0.67, y: 0.16 },
+        { x: 0.78, y: 0.07 },
+        { x: 0.86, y: 0.22 },
+        { x: 0.94, y: 0.12 },
+        { x: 0.18, y: 0.28 },
+        { x: 0.61, y: 0.29 },
+        { x: 0.82, y: 0.33 },
+      ];
+      brightCoords.forEach((pt, idx) => {
+        const radius = 1.45 + (idx % 3) * 0.25; // 1.45px - 1.95px
+        const baseAlpha = 0.65;
+        const freq1 = 0.9 + (idx * 0.2) % 1.2;
+        const freq2 = 1.7 + (idx * 0.3) % 1.5;
+        const phase1 = (idx * 1.1) % (Math.PI * 2);
+        const phase2 = (idx * 2.3) % (Math.PI * 2);
+        const color = idx % 2 === 0 ? 'rgba(224, 242, 254,' : 'rgba(255, 255, 255,';
+        celestialStars.push({ xPct: pt.x, yPct: pt.y, radius, baseAlpha, freq1, freq2, phase1, phase2, color, isBright: true });
+      });
     };
     initCelestialStars();
 
+    // =========================================================================
+    // 2. MOTOR DE ESTRELLAS FUGACES (SHOOTING STAR ENGINE)
+    // =========================================================================
+    interface ActiveShootingStar {
+      x: number;
+      y: number;
+      dx: number;
+      dy: number;
+      length: number;
+      alpha: number;
+      life: number;
+      maxLife: number;
+    }
+    const shootingStars: ActiveShootingStar[] = [];
+    let nextShootingStarTimestamp = performance.now() + 6000;
 
+    const spawnShootingStar = (w: number, h: number) => {
+      // Ángulo elegante de ~32 grados (descenso suave hacia la derecha)
+      const angle = (30 + Math.random() * 8) * (Math.PI / 180);
+      const speed = 12 + Math.random() * 6;
+      const startX = Math.random() * (w * 0.65);
+      const startY = Math.random() * (h * 0.28);
+      const length = 75 + Math.random() * 45;
+      const maxLife = 40 + Math.floor(Math.random() * 20);
+
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        dx: Math.cos(angle) * speed,
+        dy: Math.sin(angle) * speed,
+        length,
+        alpha: 0,
+        life: 0,
+        maxLife,
+      });
+    };
 
     /**
      * Pre-renderiza la arquitectura nocturna de rascacielos con NÍTIDEZ TOTAL:
-     * - Edificios reconocibles con cuadrículas de oficinas y ventanas iluminadas.
+     * - Edificios reconocibles con cuadrículas de oficinas y ventanas iluminadas en paleta azul y cálida.
      * - Remates arquitectónicos iluminados, antenas con faros y agujas modernas.
-     * - Desvanecimiento degradado hacia la izquierda para que el fondo detrás de las letras sea negro puro.
+     * - Horizonte bajo centrado: despeja encabezados y titulares del Hero.
      */
     const renderCityOffscreen = (w: number, h: number) => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const canvasW = Math.floor(w * dpr);
       const canvasH = Math.floor(h * dpr);
       const isMobile = w < 1024;
-      // Horizonte bajo centrado: sitúa la ciudad en la franja inferior para despejar textos y encabezados
+      // Horizonte bajo: sitúa la ciudad en la base de la pantalla
       const horizonY = isMobile ? Math.floor(canvasH * 0.90) : Math.floor(canvasH * 0.88);
 
       // =========================================================================
-      // 1. CAPA LEJANA (Far Skyline Centrado: panorama continuo de horizonte)
+      // 1. CAPA LEJANA (Far Skyline: Panorama continuo y denso de rascacielos)
       // =========================================================================
       farSkylineCanvas.width = canvasW;
       farSkylineCanvas.height = canvasH;
       const farCtx = farSkylineCanvas.getContext('2d');
       if (farCtx) {
         farCtx.clearRect(0, 0, canvasW, canvasH);
-        const rand = createPrng(42);
-        let curX = -10 * dpr;
+        const rand = createPrng(52);
+        let curX = -15 * dpr;
         while (curX < canvasW + 40 * dpr) {
           const bW = (45 + rand() * 55) * dpr;
-          const bH = (65 + rand() * 115) * dpr;
+          const bH = (70 + rand() * 125) * dpr;
           const topY = horizonY - bH;
 
           // Cuerpo del edificio
-          farCtx.fillStyle = '#0a101d';
+          farCtx.fillStyle = '#090f1b';
           farCtx.fillRect(curX, topY, bW, bH);
-          farCtx.strokeStyle = 'rgba(30, 48, 78, 0.35)';
+          farCtx.strokeStyle = 'rgba(30, 48, 78, 0.40)';
           farCtx.lineWidth = 1 * dpr;
           farCtx.strokeRect(curX, topY, bW, bH);
 
           // Ventanas tenues de fondo
-          const cols = Math.max(2, Math.floor(bW / (12 * dpr)));
-          const rows = Math.max(3, Math.floor(bH / (14 * dpr)));
+          const cols = Math.max(2, Math.floor(bW / (11 * dpr)));
+          const rows = Math.max(3, Math.floor(bH / (13 * dpr)));
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
-              if (rand() < 0.22) {
+              if (rand() < 0.24) {
                 const wx = curX + (5 + c * 10) * dpr;
                 const wy = topY + (8 + r * 12) * dpr;
                 if (wy < horizonY - 10 * dpr) {
-                  const alpha = 0.15 + rand() * 0.25;
-                  farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
+                  const alpha = 0.18 + rand() * 0.28;
+                  const cRand = rand();
+                  if (cRand < 0.45) {
+                    farCtx.fillStyle = `rgba(56, 189, 248, ${alpha})`; // Azul cian
+                  } else {
+                    farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`; // Blanco tenue
+                  }
                   farCtx.fillRect(wx, wy, 2.5 * dpr, 3.5 * dpr);
                 }
               }
             }
           }
-          curX += bW - (8 + rand() * 16) * dpr;
+          curX += bW - (8 + rand() * 14) * dpr;
         }
-
-// Capa lejana completa y continua en todo el ancho
       }
 
       // =========================================================================
-      // 2. CAPA CERCANA (Near Skyline: Grandes Rascacielos Modernos con Ventanas Vivas)
+      // 2. CAPA CERCANA (Near Skyline: Grandes Rascacielos con Acentos Azules)
       // =========================================================================
       nearSkylineCanvas.width = canvasW;
       nearSkylineCanvas.height = canvasH;
@@ -148,22 +236,22 @@ export const KineticBackgroundV2: React.FC = () => {
       if (nearCtx) {
         nearCtx.clearRect(0, 0, canvasW, canvasH);
         
-        // Torres corporativas proporcionadas: alturas calibradas para mantenerse en el horizonte bajo
+        // Torres corporativas proporcionadas: alturas calibradas para mantenerse en el tercio inferior
         const towers = isMobile ? [
-          { xPct: 0.12, w: 75, h: 170, crown: 'angled', litProb: 0.26, seed: 101 },
+          { xPct: 0.10, w: 75, h: 165, crown: 'angled', litProb: 0.26, seed: 101 },
           { xPct: 0.28, w: 90, h: 210, crown: 'antenna', litProb: 0.30, seed: 202 },
-          { xPct: 0.50, w: 115, h: 250, crown: 'spire', litProb: 0.35, seed: 303 }, // Aguja insignia central
+          { xPct: 0.50, w: 115, h: 245, crown: 'spire', litProb: 0.35, seed: 303 }, // Aguja central insignia
           { xPct: 0.72, w: 95, h: 215, crown: 'stepped', litProb: 0.30, seed: 404 },
-          { xPct: 0.88, w: 80, h: 175, crown: 'angled', litProb: 0.26, seed: 505 },
+          { xPct: 0.90, w: 80, h: 170, crown: 'angled', litProb: 0.26, seed: 505 },
         ] : [
-          { xPct: 0.08, w: 110, h: 220, crown: 'angled', litProb: 0.26, seed: 401 },
-          { xPct: 0.20, w: 130, h: 270, crown: 'stepped', litProb: 0.30, seed: 402 },
-          { xPct: 0.33, w: 150, h: 320, crown: 'antenna', litProb: 0.35, seed: 403 },
-          { xPct: 0.48, w: 175, h: 370, crown: 'spire', litProb: 0.38, seed: 404 },   // Torre insignia central
-          { xPct: 0.56, w: 140, h: 300, crown: 'angled', litProb: 0.32, seed: 405 },
-          { xPct: 0.68, w: 160, h: 340, crown: 'antenna', litProb: 0.36, seed: 406 }, // Torre gemela con faro
-          { xPct: 0.80, w: 135, h: 280, crown: 'stepped', litProb: 0.30, seed: 407 },
-          { xPct: 0.92, w: 115, h: 230, crown: 'angled', litProb: 0.26, seed: 408 },
+          { xPct: 0.08, w: 105, h: 220, crown: 'angled', litProb: 0.26, seed: 401 },
+          { xPct: 0.20, w: 125, h: 270, crown: 'stepped', litProb: 0.30, seed: 402 },
+          { xPct: 0.33, w: 145, h: 320, crown: 'antenna', litProb: 0.35, seed: 403 },
+          { xPct: 0.48, w: 165, h: 360, crown: 'spire', litProb: 0.38, seed: 404 },   // Torre insignia central
+          { xPct: 0.58, w: 140, h: 300, crown: 'angled', litProb: 0.32, seed: 405 },
+          { xPct: 0.69, w: 155, h: 335, crown: 'antenna', litProb: 0.36, seed: 406 }, // Torre con baliza roja
+          { xPct: 0.80, w: 130, h: 280, crown: 'stepped', litProb: 0.30, seed: 407 },
+          { xPct: 0.92, w: 110, h: 230, crown: 'angled', litProb: 0.26, seed: 408 },
         ];
 
         towers.forEach(t => {
@@ -173,11 +261,11 @@ export const KineticBackgroundV2: React.FC = () => {
           const topY = horizonY - tH;
           const rand = createPrng(t.seed);
 
-          // Fachada arquitectónica con gradiente de vidrio oscuro
+          // Fachada arquitectónica con gradiente de vidrio oscuro nocturno
           const facadeGrad = nearCtx.createLinearGradient(tx, 0, tx + tW, 0);
-          facadeGrad.addColorStop(0, '#0c1322');
-          facadeGrad.addColorStop(0.5, '#121c32');
-          facadeGrad.addColorStop(1, '#090f1c');
+          facadeGrad.addColorStop(0, '#0a1120');
+          facadeGrad.addColorStop(0.5, '#101a2e');
+          facadeGrad.addColorStop(1, '#080d19');
           nearCtx.fillStyle = facadeGrad;
           nearCtx.fillRect(tx, topY, tW, tH);
 
@@ -189,7 +277,7 @@ export const KineticBackgroundV2: React.FC = () => {
           // Remates arquitectónicos según tipo
           if (t.crown === 'antenna') {
             const antX = tx + tW / 2;
-            const antH = 45 * dpr;
+            const antH = 42 * dpr;
             nearCtx.strokeStyle = 'rgba(148, 163, 184, 0.85)';
             nearCtx.lineWidth = 2 * dpr;
             nearCtx.beginPath();
@@ -197,13 +285,13 @@ export const KineticBackgroundV2: React.FC = () => {
             nearCtx.lineTo(antX, topY - antH);
             nearCtx.stroke();
 
-            // Baliza roja y verde de navegación aérea
+            // Baliza de navegación aérea
             nearCtx.fillStyle = '#ef4444';
             nearCtx.beginPath();
             nearCtx.arc(antX, topY - antH, 3.5 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
 
-            // Resplandor del faro
+            // Resplandor de la baliza
             const bGlow = nearCtx.createRadialGradient(antX, topY - antH, 1, antX, topY - antH, 12 * dpr);
             bGlow.addColorStop(0, 'rgba(239, 68, 68, 0.6)');
             bGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
@@ -212,41 +300,49 @@ export const KineticBackgroundV2: React.FC = () => {
             nearCtx.arc(antX, topY - antH, 12 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
           } else if (t.crown === 'spire') {
-            nearCtx.fillStyle = '#101a2e';
-            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.50)';
+            nearCtx.fillStyle = '#0e1729';
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.55)';
             nearCtx.lineWidth = 1 * dpr;
             nearCtx.beginPath();
             nearCtx.moveTo(tx, topY);
-            nearCtx.lineTo(tx + tW / 2, topY - 26 * dpr);
+            nearCtx.lineTo(tx + tW / 2, topY - 28 * dpr);
             nearCtx.lineTo(tx + tW, topY);
             nearCtx.closePath();
             nearCtx.fill();
             nearCtx.stroke();
 
-            // Faro esmeralda en la punta
+            // Faro cian en la punta de la torre insignia
             nearCtx.fillStyle = '#38bdf8';
             nearCtx.beginPath();
-            nearCtx.arc(tx + tW / 2, topY - 26 * dpr, 2.5 * dpr, 0, Math.PI * 2);
+            nearCtx.arc(tx + tW / 2, topY - 28 * dpr, 3.0 * dpr, 0, Math.PI * 2);
+            nearCtx.fill();
+
+            const spGlow = nearCtx.createRadialGradient(tx + tW / 2, topY - 28 * dpr, 1, tx + tW / 2, topY - 28 * dpr, 14 * dpr);
+            spGlow.addColorStop(0, 'rgba(56, 189, 248, 0.7)');
+            spGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            nearCtx.fillStyle = spGlow;
+            nearCtx.beginPath();
+            nearCtx.arc(tx + tW / 2, topY - 28 * dpr, 14 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
           } else if (t.crown === 'angled') {
-            nearCtx.fillStyle = '#111b30';
-            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.65)';
+            nearCtx.fillStyle = '#0f182c';
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.60)';
             nearCtx.lineWidth = 1 * dpr;
             nearCtx.beginPath();
             nearCtx.moveTo(tx, topY);
-            nearCtx.lineTo(tx + tW, topY - 30 * dpr);
+            nearCtx.lineTo(tx + tW, topY - 28 * dpr);
             nearCtx.lineTo(tx + tW, topY);
             nearCtx.closePath();
             nearCtx.fill();
             nearCtx.stroke();
           } else if (t.crown === 'stepped') {
-            nearCtx.fillStyle = '#0e1628';
-            nearCtx.fillRect(tx + 20 * dpr, topY - 24 * dpr, tW - 40 * dpr, 24 * dpr);
+            nearCtx.fillStyle = '#0c1424';
+            nearCtx.fillRect(tx + 18 * dpr, topY - 22 * dpr, tW - 36 * dpr, 22 * dpr);
             nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.60)';
-            nearCtx.strokeRect(tx + 20 * dpr, topY - 24 * dpr, tW - 40 * dpr, 24 * dpr);
+            nearCtx.strokeRect(tx + 18 * dpr, topY - 22 * dpr, tW - 36 * dpr, 22 * dpr);
           }
 
-          // Matriz de oficinas iluminadas (Ventanas nítidas)
+          // Matriz de oficinas iluminadas (Ventanas nítidas en azul cian, blanco y ámbar)
           const cols = Math.max(3, Math.floor((tW - 20 * dpr) / (14 * dpr)));
           const rows = Math.max(5, Math.floor((tH - 35 * dpr) / (16 * dpr)));
           for (let r = 0; r < rows; r++) {
@@ -256,15 +352,15 @@ export const KineticBackgroundV2: React.FC = () => {
                 const wy = topY + (16 + r * 16) * dpr;
                 if (wy < horizonY - 18 * dpr) {
                   const colorSeed = rand();
-                  if (colorSeed < 0.28) {
-                    // Luz verde esmeralda nocturna suave
-                    nearCtx.fillStyle = `rgba(56, 189, 248, ${0.45 + rand() * 0.30})`;
-                  } else if (colorSeed < 0.55) {
-                    // Luz cálida marfil de oficina suave
-                    nearCtx.fillStyle = `rgba(254, 243, 199, ${0.48 + rand() * 0.26})`;
+                  if (colorSeed < 0.45) {
+                    // Luz azul cian eléctrico / zafiro
+                    nearCtx.fillStyle = `rgba(56, 189, 248, ${0.48 + rand() * 0.32})`;
+                  } else if (colorSeed < 0.70) {
+                    // Luz blanca/plata LED moderna
+                    nearCtx.fillStyle = `rgba(241, 245, 249, ${0.48 + rand() * 0.28})`;
                   } else {
-                    // Luz blanca/cian moderna suave
-                    nearCtx.fillStyle = `rgba(224, 242, 254, ${0.50 + rand() * 0.25})`;
+                    // Luz cálida marfil de oficina
+                    nearCtx.fillStyle = `rgba(254, 243, 199, ${0.45 + rand() * 0.25})`;
                   }
                   nearCtx.fillRect(wx, wy, 3.5 * dpr, 4.5 * dpr);
                 }
@@ -272,26 +368,24 @@ export const KineticBackgroundV2: React.FC = () => {
             }
           }
         });
-
-// Capa cercana completa y centrada en todo el panorama
       }
 
       // =========================================================================
-      // 3. CAPA PARQUE Y ÁRBOLES (Horizonte inferior que conecta con la foto)
+      // 3. CAPA PARQUE Y ÁRBOLES (Horizonte inferior que conecta con la silueta)
       // =========================================================================
       parkCanvas.width = canvasW;
       parkCanvas.height = canvasH;
       const parkCtx = parkCanvas.getContext('2d');
       if (parkCtx) {
         parkCtx.clearRect(0, 0, canvasW, canvasH);
-        const rand = createPrng(99);
+        const rand = createPrng(88);
         let treeX = -10 * dpr;
         while (treeX < canvasW + 40 * dpr) {
           const tW = (65 + rand() * 65) * dpr;
-          const tH = (50 + rand() * 45) * dpr;
+          const tH = (48 + rand() * 42) * dpr;
           const tY = horizonY - tH / 2;
 
-          parkCtx.fillStyle = '#060a12';
+          parkCtx.fillStyle = '#050911';
           parkCtx.beginPath();
           parkCtx.ellipse(treeX, tY, tW / 2, tH / 2, 0, 0, Math.PI * 2);
           parkCtx.fill();
@@ -302,13 +396,15 @@ export const KineticBackgroundV2: React.FC = () => {
         parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
       }
 
-      // Pre-computar desenfoque óptico refinado (Bokeh de 4px para que no compita con la lectura de textos)
+      // =========================================================================
+      // 4. PRE-COMPUTACIÓN DEL DESENFOQUE BOKEH (3.5px para legibilidad perfecta)
+      // =========================================================================
       blurredFarCanvas.width = canvasW;
       blurredFarCanvas.height = canvasH;
       const bFarCtx = blurredFarCanvas.getContext('2d');
       if (bFarCtx) {
         bFarCtx.clearRect(0, 0, canvasW, canvasH);
-        bFarCtx.filter = 'blur(6px)';
+        bFarCtx.filter = 'blur(5.5px)';
         bFarCtx.drawImage(farSkylineCanvas, 0, 0);
         bFarCtx.filter = 'none';
       }
@@ -318,7 +414,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const bNearCtx = blurredNearCanvas.getContext('2d');
       if (bNearCtx) {
         bNearCtx.clearRect(0, 0, canvasW, canvasH);
-        bNearCtx.filter = 'blur(4px)';
+        bNearCtx.filter = 'blur(3.5px)';
         bNearCtx.drawImage(nearSkylineCanvas, 0, 0);
         bNearCtx.filter = 'none';
       }
@@ -407,51 +503,130 @@ export const KineticBackgroundV2: React.FC = () => {
       mouseX = lerp(mouseX, targetMouseX, 0.05);
       mouseY = lerp(mouseY, targetMouseY, 0.05);
 
+      const now = performance.now();
+      const starTime = now * 0.001;
+
       // 1. Bóveda Azul Noche Profundo (#070b14)
       ctx.fillStyle = '#070b14';
       ctx.fillRect(0, 0, width, height);
 
-      const mouseDx = (mouseX - 0.5) * 50;
-      const mouseDy = (mouseY - 0.5) * 22;
+      const mouseDx = (mouseX - 0.5) * 45;
+      const mouseDy = (mouseY - 0.5) * 20;
 
-      // 1.1 Bóveda Estelar (Estrellas finas que titilan suavemente en el cielo)
-      const starTime = performance.now() * 0.001;
-      const starParallaxX = mouseDx * 0.08;
-      const starParallaxY = mouseDy * 0.08 - (scrollProgress * 45);
+      // 1.1 Resplandor de la Vía Láctea / Polvo Cósmico Sutil (Nebulosa tenue en la bóveda superior derecha)
+      const cosmicNebula = ctx.createRadialGradient(
+        width * 0.75, height * 0.18, 20,
+        width * 0.75, height * 0.18, Math.max(width * 0.50, 420)
+      );
+      cosmicNebula.addColorStop(0, 'rgba(30, 58, 138, 0.06)');
+      cosmicNebula.addColorStop(0.5, 'rgba(14, 165, 233, 0.025)');
+      cosmicNebula.addColorStop(1, 'rgba(7, 11, 20, 0)');
+      ctx.fillStyle = cosmicNebula;
+      ctx.fillRect(0, 0, width, height * 0.65);
+
+      // 1.2 Bóveda Estelar Multi-Capa con Titileo Orgánico
+      const starParallaxX = mouseDx * 0.06;
+      const starParallaxY = mouseDy * 0.06 - (scrollProgress * 40);
 
       for (let i = 0; i < celestialStars.length; i++) {
         const star = celestialStars[i];
         const sx = star.xPct * width + starParallaxX;
         const sy = star.yPct * height + starParallaxY;
 
-        // Titileo armónico suave y orgánico
-        const twinkle = 0.45 + 0.55 * Math.sin(starTime * star.freq + star.phase);
-        const alpha = Math.max(0.1, star.baseAlpha * twinkle);
+        // Scintillation atmosférico multi-frecuencia (evita el parpadeo artificial de una sola onda)
+        const wave1 = Math.sin(starTime * star.freq1 + star.phase1);
+        const wave2 = Math.sin(starTime * star.freq2 + star.phase2);
+        const twinkle = 0.40 + 0.38 * wave1 + 0.22 * wave2;
+        const alpha = Math.max(0.08, star.baseAlpha * twinkle);
 
         ctx.fillStyle = `${star.color} ${alpha})`;
         ctx.beginPath();
         ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
         ctx.fill();
 
-        // Destello sutil para estrellas mayores
-        if (star.radius > 1.4) {
-          ctx.fillStyle = `${star.color} ${alpha * 0.25})`;
+        // Destello y difracción en cruz para estrellas principales de navegación
+        if (star.isBright) {
+          // Halo estelar suave
+          ctx.fillStyle = `${star.color} ${alpha * 0.22})`;
           ctx.beginPath();
-          ctx.arc(sx, sy, star.radius * 2.5, 0, Math.PI * 2);
+          ctx.arc(sx, sy, star.radius * 2.8, 0, Math.PI * 2);
           ctx.fill();
+
+          // Puntas de difracción astronómica en diamante cuando titila alto
+          if (twinkle > 0.68) {
+            const spikeIntensity = (twinkle - 0.68) / 0.32;
+            const spikeLen = star.radius * (4.0 + spikeIntensity * 4.5);
+            ctx.strokeStyle = `rgba(224, 242, 254, ${alpha * 0.40 * spikeIntensity})`;
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(sx - spikeLen, sy);
+            ctx.lineTo(sx + spikeLen, sy);
+            ctx.moveTo(sx, sy - spikeLen);
+            ctx.lineTo(sx, sy + spikeLen);
+            ctx.stroke();
+          }
         }
       }
 
-      // Hero Minimalista y Silencioso: la ciudad nocturna y el color emergen SOLO al hacer scroll hacia el body
-      // En Hero (scroll < 100px): alpha = 0 (Negro obsidiana puro y minimalismo total para que el título sea el protagonista)
-      // En Body (scroll >= 100px): florece gradualmente de 0.0 a 0.85 a medida que entras a Diagnóstico y Servicios
-      const bodyScrollProgress = Math.min(Math.max((currentScrollY - 80) / 420, 0), 1);
+      // 1.3 Estrellas Fugaces Ocasionales (Shooting Stars)
+      if (now > nextShootingStarTimestamp) {
+        spawnShootingStar(width, height);
+        nextShootingStarTimestamp = now + 9000 + Math.random() * 8000;
+      }
+
+      for (let sIdx = shootingStars.length - 1; sIdx >= 0; sIdx--) {
+        const s = shootingStars[sIdx];
+        s.life++;
+        s.x += s.dx;
+        s.y += s.dy;
+
+        // Curva de opacidad suave (fade-in en los primeros 12 frames, fade-out hasta el final)
+        if (s.life < 12) {
+          s.alpha = (s.life / 12) * 0.75;
+        } else {
+          s.alpha = Math.max(0, (1 - (s.life - 12) / (s.maxLife - 12)) * 0.75);
+        }
+
+        if (s.life >= s.maxLife || s.x > width + 100 || s.y > height + 100) {
+          shootingStars.splice(sIdx, 1);
+          continue;
+        }
+
+        // Trazado de la estela con gradiente luminoso cian a transparente
+        const tailX = s.x - (s.dx / Math.hypot(s.dx, s.dy)) * s.length;
+        const tailY = s.y - (s.dy / Math.hypot(s.dx, s.dy)) * s.length;
+
+        const streakGrad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+        streakGrad.addColorStop(0, `rgba(255, 255, 255, ${s.alpha})`);
+        streakGrad.addColorStop(0.35, `rgba(56, 189, 248, ${s.alpha * 0.75})`);
+        streakGrad.addColorStop(1, 'rgba(14, 165, 233, 0)');
+
+        ctx.strokeStyle = streakGrad;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.stroke();
+
+        // Cabeza brillante
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * 0.9})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // =========================================================================
+      // 2. APARICIÓN DE LA CIUDAD NOCTURNA Y EL COLOR EN EL BODY
+      // =========================================================================
+      // En Hero (scroll < 70px): la ciudad duerme en silencio (minimalismo puro).
+      // En Body (scroll >= 70px): la ciudad florece suavemente de 0.0 a 0.85.
+      const bodyScrollProgress = Math.min(Math.max((currentScrollY - 70) / 380, 0), 1);
       const cityAlpha = bodyScrollProgress * 0.85;
 
       if (cityRendered && cityAlpha > 0.005) {
         const glowFactor = cityAlpha / 0.85;
 
-        // 2. Halo Atmosférico Cian Nocturno Centrado y Calibrado
+        // 2.1 Halo Atmosférico Cian Nocturno Centrado y Calibrado
         const skyGlowX = width * 0.50 + mouseDx * 0.12;
         const skyGlowY = height * 0.65 + mouseDy * 0.10;
         const skyGlowR = Math.max(width * 0.60, 520);
@@ -459,31 +634,31 @@ export const KineticBackgroundV2: React.FC = () => {
           skyGlowX, skyGlowY, 30,
           skyGlowX, skyGlowY, skyGlowR
         );
-        skyGlow.addColorStop(0, `rgba(56, 189, 248, ${0.16 * glowFactor})`);
-        skyGlow.addColorStop(0.50, `rgba(30, 58, 138, ${0.08 * glowFactor})`);
+        skyGlow.addColorStop(0, `rgba(14, 165, 233, ${0.16 * glowFactor})`);
+        skyGlow.addColorStop(0.45, `rgba(37, 99, 235, ${0.08 * glowFactor})`);
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
 
-        // 3. Pintado de Capa Lejana Difuminada (Bokeh atmosférico)
+        // 2.2 Pintado de Capa Lejana Difuminada (Bokeh atmosférico suave)
         ctx.save();
         ctx.globalAlpha = 0.55 * cityAlpha;
         ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 - (scrollProgress * 15), width, height);
         ctx.restore();
 
-        // 4. Pintado de Capa Cercana Difuminada (Bokeh óptico de 4px que no interfiere con la lectura)
+        // 2.3 Pintado de Capa Cercana Difuminada (Bokeh óptico de 3.5px que no interfiere con la lectura)
         ctx.save();
         ctx.globalAlpha = 0.75 * cityAlpha;
-        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 25), width, height);
+        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 26), width, height);
         ctx.restore();
 
-        // 5. Silueta de Parque y Árboles Difuminada
+        // 2.4 Silueta de Parque y Árboles Difuminada
         ctx.save();
         ctx.globalAlpha = 0.85 * cityAlpha;
-        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 35), width, height);
+        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 36), width, height);
         ctx.restore();
 
-        // 6. Resplandor de Césped Verde Esmeralda en la base del horizonte
+        // 2.5 Resplandor de Horizonte Urbano Azul Profundo en la base
         const turfGlowX = width * 0.50 + mouseDx * 0.15;
         const turfGlowY = height * 0.91 - (scrollProgress * 40);
         const turfGlowR = Math.max(width * 0.55, 480);
@@ -491,15 +666,15 @@ export const KineticBackgroundV2: React.FC = () => {
           turfGlowX, turfGlowY, 20,
           turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, `rgba(14, 165, 233, ${0.22 * glowFactor})`);
-        turfGlow.addColorStop(0.35, `rgba(37, 99, 235, ${0.10 * glowFactor})`);
-        turfGlow.addColorStop(0.70, `rgba(30, 58, 138, ${0.03 * glowFactor})`);
+        turfGlow.addColorStop(0, `rgba(14, 165, 233, ${0.18 * glowFactor})`);
+        turfGlow.addColorStop(0.40, `rgba(37, 99, 235, ${0.08 * glowFactor})`);
+        turfGlow.addColorStop(0.75, `rgba(30, 58, 138, ${0.02 * glowFactor})`);
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 7. Viñeta Cenital Suave (Preserva la pureza del firmamento estrellado en la bóveda superior)
+      // 3. Viñeta Cenital Suave (Preserva la pureza del firmamento estrellado en la bóveda superior)
       const zenithVignette = ctx.createLinearGradient(0, 0, 0, height * 0.38);
       zenithVignette.addColorStop(0, 'rgba(7, 11, 20, 0.85)');
       zenithVignette.addColorStop(0.60, 'rgba(7, 11, 20, 0.35)');
@@ -507,7 +682,7 @@ export const KineticBackgroundV2: React.FC = () => {
       ctx.fillStyle = zenithVignette;
       ctx.fillRect(0, 0, width, height * 0.38);
 
-      // Bucle de animación continuo para el titileo estelar orgánico (se suspende automáticamente al cambiar de pestaña)
+      // Bucle de animación continuo para el titileo estelar orgánico
       if (!document.hidden) {
         animationFrameId = requestAnimationFrame(render);
       } else {

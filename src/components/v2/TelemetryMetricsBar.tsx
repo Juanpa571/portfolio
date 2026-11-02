@@ -4,7 +4,7 @@ export interface TelemetryMetricsBarProps {
   accentPalette?: 'cyan' | 'emerald';
 }
 
-export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accentPalette = 'emerald' }) => {
+export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accentPalette = 'cyan' }) => {
   const accentClass = accentPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400';
 
   return (
