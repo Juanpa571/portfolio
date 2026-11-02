@@ -25,15 +25,15 @@ export const VideoAuditoriaCta: React.FC = () => {
         {/* Bullets de Valor del Video en Geist Sans puro */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-300 font-sans font-normal">
           <div className="flex items-start gap-2">
-            <span className="text-emerald-400 font-bold shrink-0">✓</span>
+            <span className="text-cyan-400 font-bold shrink-0">✓</span>
             <span>Test real de velocidad 4G en tu web</span>
           </div>
           <div className="flex items-start gap-2">
-            <span className="text-emerald-400 font-bold shrink-0">✓</span>
+            <span className="text-cyan-400 font-bold shrink-0">✓</span>
             <span>Revisión de indexación en Google Maps</span>
           </div>
           <div className="flex items-start gap-2">
-            <span className="text-emerald-400 font-bold shrink-0">✓</span>
+            <span className="text-cyan-400 font-bold shrink-0">✓</span>
             <span>Rutas de contacto y fricción móvil</span>
           </div>
         </div>

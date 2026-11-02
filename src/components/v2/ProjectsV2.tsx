@@ -61,7 +61,7 @@ export const ProjectsV2: React.FC = () => {
   return (
     <section 
       id="proyectos" 
-      data-ambient-theme="emerald"
+      data-ambient-theme="cyan"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -72,7 +72,7 @@ export const ProjectsV2: React.FC = () => {
         <div id="proyectos-header" className="max-w-3xl mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Casos de estudio donde la técnica{' '}
-            <span className="text-emerald-400">genera ventas.</span>
+            <span className="text-cyan-400">genera ventas.</span>
           </h2>
 
           <p className="mt-6 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
@@ -109,7 +109,7 @@ export const ProjectsV2: React.FC = () => {
                           onClick={() => setActiveTab('reto')}
                           className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'reto'
-                              ? 'text-white font-bold border-b-2 border-emerald-400'
+                              ? 'text-white font-bold border-b-2 border-cyan-400'
                               : 'text-slate-400 hover:text-slate-200'
                           }`}
                         >
@@ -120,7 +120,7 @@ export const ProjectsV2: React.FC = () => {
                           onClick={() => setActiveTab('ingenieria')}
                           className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'ingenieria'
-                              ? 'text-white font-bold border-b-2 border-emerald-400'
+                              ? 'text-white font-bold border-b-2 border-cyan-400'
                               : 'text-slate-400 hover:text-slate-200'
                           }`}
                         >
@@ -131,7 +131,7 @@ export const ProjectsV2: React.FC = () => {
                           onClick={() => setActiveTab('impacto')}
                           className={`pb-2.5 transition-all text-left font-medium ${
                             activeTab === 'impacto'
-                              ? 'text-white font-bold border-b-2 border-emerald-400'
+                              ? 'text-white font-bold border-b-2 border-cyan-400'
                               : 'text-slate-400 hover:text-slate-200'
                           }`}
                         >
@@ -183,7 +183,7 @@ export const ProjectsV2: React.FC = () => {
                       <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
                         VELOCIDAD
                       </div>
-                      <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-sans tracking-tight text-emerald-400">
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-extrabold font-sans tracking-tight text-cyan-400">
                         &lt; 1.5s
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1 leading-snug">
@@ -207,7 +207,7 @@ export const ProjectsV2: React.FC = () => {
                       <div className="text-[10px] sm:text-xs font-sans font-medium text-slate-400 mb-1 uppercase tracking-wider">
                         GOOGLE
                       </div>
-                      <div className="text-lg sm:text-xl lg:text-2xl font-extrabold font-sans tracking-tight text-emerald-400">
+                      <div className="text-lg sm:text-xl lg:text-2xl font-extrabold font-sans tracking-tight text-cyan-400">
                         #1 en Cali
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1 leading-snug">
@@ -323,7 +323,7 @@ export const ProjectsV2: React.FC = () => {
           {/* ======================================================= */}
           {/* EL ESTÁNDAR DE INGENIERÍA: GARANTÍAS DE ENTREGA         */}
           {/* ======================================================= */}
-          <GlowingEdgeCard mode="dark" glowColor="emerald" className="overflow-hidden">
+          <GlowingEdgeCard mode="dark" glowColor="cyan" className="overflow-hidden">
             <div className="p-8 sm:p-10 lg:p-12 relative">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 

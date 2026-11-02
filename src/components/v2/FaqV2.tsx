@@ -53,7 +53,7 @@ export const FaqV2: React.FC = () => {
           </ul>
           <div className="text-xs sm:text-sm text-slate-400 pt-2 border-t border-white/[0.06] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <span>Antes de iniciar recibes una propuesta técnica formal con alcance exacto y garantía de cumplimiento en 14 a 21 días.</span>
-            <a href="/cuanto-cuesta-una-pagina-web-en-colombia" className="text-emerald-400 hover:underline font-mono text-xs inline-flex items-center gap-1 shrink-0">
+            <a href="/cuanto-cuesta-una-pagina-web-en-colombia" className="text-cyan-400 hover:underline font-mono text-xs inline-flex items-center gap-1 shrink-0">
               <span>Ver desglose completo de precios 2026</span>
               <span>↗</span>
             </a>
@@ -71,7 +71,7 @@ export const FaqV2: React.FC = () => {
             En Colombia, el registro anual de un dominio comercial (<code className="text-slate-200 font-mono text-xs px-1.5 py-0.5 rounded bg-white/[0.05]">.com</code> o <code className="text-slate-200 font-mono text-xs px-1.5 py-0.5 rounded bg-white/[0.05]">.com.co</code>) cuesta entre <strong className="text-white font-semibold">$60.000 y $120.000 COP al año</strong>, y lo pagas directamente a registradores oficiales a tu propio nombre.
           </p>
           <p>
-            En JP Studios alojo tu página web en <strong className="text-white font-semibold">servidores de máxima velocidad y seguridad</strong> con certificado SSL incluido. <strong className="text-emerald-400 font-semibold">No cobro mensualidades obligatorias de mantenimiento ni alquiler de código.</strong>
+            En JP Studios alojo tu página web en <strong className="text-white font-semibold">servidores de máxima velocidad y seguridad</strong> con certificado SSL incluido. <strong className="text-cyan-400 font-semibold">No cobro mensualidades obligatorias de mantenimiento ni alquiler de código.</strong>
           </p>
           <p className="text-xs sm:text-sm text-slate-400 pt-2 border-t border-white/[0.06]">
             Los archivos de tu web, los accesos del servidor y la propiedad del dominio son 100% tuyos desde el día de la entrega. Sin letras pequeñas ni contratos de retención.
@@ -171,7 +171,7 @@ export const FaqV2: React.FC = () => {
   return (
     <section 
       id="faq" 
-      data-ambient-theme="emerald"
+      data-ambient-theme="cyan"
       itemScope
       itemType="https://schema.org/FAQPage"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
@@ -184,7 +184,7 @@ export const FaqV2: React.FC = () => {
         <div id="faq-header" className="max-w-3xl mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Precios, tiempos{' '}
-            <span className="text-emerald-400">
+            <span className="text-cyan-400">
               y funcionamiento.
             </span>
           </h2>

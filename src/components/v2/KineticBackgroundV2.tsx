@@ -224,7 +224,7 @@ export const KineticBackgroundV2: React.FC = () => {
             nearCtx.stroke();
 
             // Faro esmeralda en la punta
-            nearCtx.fillStyle = '#10b981';
+            nearCtx.fillStyle = '#38bdf8';
             nearCtx.beginPath();
             nearCtx.arc(tx + tW / 2, topY - 26 * dpr, 2.5 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
@@ -258,7 +258,7 @@ export const KineticBackgroundV2: React.FC = () => {
                   const colorSeed = rand();
                   if (colorSeed < 0.28) {
                     // Luz verde esmeralda nocturna suave
-                    nearCtx.fillStyle = `rgba(52, 211, 153, ${0.45 + rand() * 0.30})`;
+                    nearCtx.fillStyle = `rgba(56, 189, 248, ${0.45 + rand() * 0.30})`;
                   } else if (colorSeed < 0.55) {
                     // Luz cálida marfil de oficina suave
                     nearCtx.fillStyle = `rgba(254, 243, 199, ${0.48 + rand() * 0.26})`;
@@ -459,8 +459,8 @@ export const KineticBackgroundV2: React.FC = () => {
           skyGlowX, skyGlowY, 30,
           skyGlowX, skyGlowY, skyGlowR
         );
-        skyGlow.addColorStop(0, `rgba(14, 116, 144, ${0.14 * glowFactor})`);
-        skyGlow.addColorStop(0.50, `rgba(10, 25, 47, ${0.07 * glowFactor})`);
+        skyGlow.addColorStop(0, `rgba(56, 189, 248, ${0.16 * glowFactor})`);
+        skyGlow.addColorStop(0.50, `rgba(30, 58, 138, ${0.08 * glowFactor})`);
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
@@ -491,9 +491,9 @@ export const KineticBackgroundV2: React.FC = () => {
           turfGlowX, turfGlowY, 20,
           turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, `rgba(16, 185, 129, ${0.20 * glowFactor})`);
-        turfGlow.addColorStop(0.35, `rgba(16, 185, 129, ${0.08 * glowFactor})`);
-        turfGlow.addColorStop(0.70, `rgba(14, 116, 144, ${0.02 * glowFactor})`);
+        turfGlow.addColorStop(0, `rgba(14, 165, 233, ${0.22 * glowFactor})`);
+        turfGlow.addColorStop(0.35, `rgba(37, 99, 235, ${0.10 * glowFactor})`);
+        turfGlow.addColorStop(0.70, `rgba(30, 58, 138, ${0.03 * glowFactor})`);
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);

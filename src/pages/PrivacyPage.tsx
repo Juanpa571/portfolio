@@ -13,7 +13,7 @@ interface PrivacyPageProps {
 
 export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between">
       <MetaTags
         title="Política de Privacidad | JP Studios — Juan Pablo Chacón"
         description="Política de privacidad y tratamiento de datos personales de JP Studios conforme a la Ley 1581 de 2012 de Colombia. Transparencia, seguridad y cero comercialización de datos."
@@ -42,7 +42,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
               Inicio
             </a>
             <span className="text-slate-600" aria-hidden="true">/</span>
-            <span className="text-emerald-400 font-semibold" aria-current="page">
+            <span className="text-cyan-400 font-semibold" aria-current="page">
               Política de Privacidad
             </span>
           </nav>
@@ -56,7 +56,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
           className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 pb-10 border-b border-white/[0.08]"
         >
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em] text-slate-400 mb-3">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <ShieldCheck className="w-4 h-4 text-cyan-400" />
             <span>Habeas Data • Ley 1581 de 2012</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.12] mb-4">
@@ -82,7 +82,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </h2>
             <p>
               El responsable del tratamiento de los datos personales recopilados a través del sitio web{' '}
-              <a href="https://jpchacon.com" className="font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
+              <a href="https://jpchacon.com" className="font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
                 https://jpchacon.com
               </a>{' '}
               es:
@@ -92,7 +92,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
               <p><strong className="text-white font-semibold">Marca comercial:</strong> JP Studios (Estudio de Diseño y Desarrollo Web)</p>
               <p><strong className="text-white font-semibold">Ubicación y domicilio:</strong> Cali, Valle del Cauca, Colombia</p>
               <p><strong className="text-white font-semibold">Correo electrónico oficial:</strong>{' '}
-                <a href="mailto:hola@jpchacon.com" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2">hola@jpchacon.com</a>
+                <a href="mailto:hola@jpchacon.com" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">hola@jpchacon.com</a>
               </p>
               <p><strong className="text-white font-semibold">Línea de contacto oficial / WhatsApp:</strong> +57 317 737 1301</p>
             </div>
@@ -125,7 +125,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Cotización y Diagnóstico Web</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -135,7 +135,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
 
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Gestión del Proyecto</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -145,7 +145,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
 
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <Lock className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Lock className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Cero Spam y Cero Reventa</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -155,7 +155,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
 
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <Eye className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Eye className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Telemetría y Rendimiento</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -182,7 +182,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </ol>
             <p className="pt-2">
               Para ejercer cualquiera de estos derechos, basta con enviar una solicitud indicando tu nombre completo y requerimiento al correo electrónico{' '}
-              <a href="mailto:hola@jpchacon.com" className="font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
+              <a href="mailto:hola@jpchacon.com" className="font-semibold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
                 hola@jpchacon.com
               </a>. Atenderemos tu petición en un plazo máximo de cinco (5) días hábiles.
             </p>
@@ -231,7 +231,7 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onNavigateHome }) => {
             </h2>
             <p>
               JP Studios se reserva el derecho de modificar esta política en cualquier momento para adaptarla a modificaciones legislativas o mejoras técnicas en la plataforma. La versión vigente siempre estará accesible públicamente a través de esta dirección web ({' '}
-              <a href="https://jpchacon.com/privacidad" className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
+              <a href="https://jpchacon.com/privacidad" className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
                 https://jpchacon.com/privacidad
               </a>
               ).

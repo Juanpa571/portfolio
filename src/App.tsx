@@ -64,7 +64,7 @@ export const App: React.FC = () => {
     <ErrorBoundary>
       <div 
         id="top" 
-        className="min-h-screen bg-[#070b14] text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans antialiased relative"
+        className="min-h-screen bg-[#070b14] text-slate-100 selection:bg-cyan-500 selection:text-slate-950 font-sans antialiased relative"
       >
         {isNotFound ? (
           <Suspense fallback={<div className="min-h-screen bg-[#070b14]" />}>

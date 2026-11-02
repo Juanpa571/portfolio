@@ -487,7 +487,7 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
                 className="text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-slate-200 transition-colors py-3 px-3.5 -mx-3.5 rounded-xl flex items-center justify-between border-b border-white/[0.06]"
               >
                 <span>Auditoría en Google</span>
-                <span className="text-xs font-mono text-emerald-400">Herramienta ↗</span>
+                <span className="text-xs font-mono text-cyan-400">Herramienta ↗</span>
               </a>
             </nav>
           </div>

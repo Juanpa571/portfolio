@@ -128,7 +128,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('landing')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'landing'
-                  ? 'border-emerald-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -141,7 +141,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('corporativa')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'corporativa'
-                  ? 'border-emerald-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -154,7 +154,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('ecommerce')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'ecommerce'
-                  ? 'border-emerald-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -176,7 +176,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setStartingState('desde-cero')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   startingState === 'desde-cero'
-                    ? 'border-emerald-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -187,7 +187,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setStartingState('rediseno')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   startingState === 'rediseno'
-                    ? 'border-emerald-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -206,7 +206,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setConversionGoal('whatsapp')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   conversionGoal === 'whatsapp'
-                    ? 'border-emerald-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -217,7 +217,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setConversionGoal('pasarela')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   conversionGoal === 'pasarela'
-                    ? 'border-emerald-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -234,21 +234,21 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               <span className="text-xs font-sans text-slate-400 block mb-1">
                 Presupuesto justo de mercado en Colombia:
               </span>
-              <div className="text-2xl sm:text-3xl font-extrabold font-sans text-emerald-400 tracking-tight">
+              <div className="text-2xl sm:text-3xl font-extrabold font-sans text-cyan-400 tracking-tight">
                 {calc.priceRange}
               </div>
             </div>
 
             <div className="text-left sm:text-right space-y-0.5 text-xs font-sans text-slate-400">
               <div>Plazo de entrega: <span className="text-white font-medium">{calc.timeEstimate}</span></div>
-              <div>Hospedaje: <span className="text-emerald-400 font-medium">{calc.hostingEstimate}</span></div>
+              <div>Hospedaje: <span className="text-cyan-400 font-medium">{calc.hostingEstimate}</span></div>
             </div>
           </div>
 
           <div className="space-y-1.5 pt-2 border-t border-white/[0.06] text-xs font-sans text-slate-300 font-normal">
             {calc.includedHighlights.map((item, idx) => (
               <div key={idx} className="flex items-center gap-2">
-                <span className="text-emerald-400 font-bold shrink-0">✓</span>
+                <span className="text-cyan-400 font-bold shrink-0">✓</span>
                 <span>{item}</span>
               </div>
             ))}

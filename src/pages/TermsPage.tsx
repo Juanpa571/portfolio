@@ -13,7 +13,7 @@ interface TermsPageProps {
 
 export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
   return (
-    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#070b14] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 flex flex-col justify-between">
       <MetaTags
         title="Términos del Servicio | JP Studios — Juan Pablo Chacón"
         description="Términos y condiciones de contratación y uso de los servicios de diseño web, desarrollo en React 19 y posicionamiento SEO de JP Studios. Acuerdos claros sin letra pequeña."
@@ -42,7 +42,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
               Inicio
             </a>
             <span className="text-slate-600" aria-hidden="true">/</span>
-            <span className="text-emerald-400 font-semibold" aria-current="page">
+            <span className="text-cyan-400 font-semibold" aria-current="page">
               Términos del Servicio
             </span>
           </nav>
@@ -56,7 +56,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
           className="max-w-[1040px] mx-auto px-6 sm:px-10 lg:px-12 pb-10 border-b border-white/[0.08]"
         >
           <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.08em] text-slate-400 mb-3">
-            <Award className="w-4 h-4 text-emerald-400" />
+            <Award className="w-4 h-4 text-cyan-400" />
             <span>Transparencia Contractual • Sin Letra Pequeña</span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.12] mb-4">
@@ -82,7 +82,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
             </h2>
             <p>
               Los presentes Términos regulan el acceso a{' '}
-              <a href="https://jpchacon.com" className="font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4">
+              <a href="https://jpchacon.com" className="font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
                 https://jpchacon.com
               </a>{' '}
               y la prestación de servicios profesionales de desarrollo web y consultoría digital por parte de JP Studios (liderado por Juan Pablo Chacón), con domicilio en Cali, Colombia.
@@ -105,7 +105,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
             </h2>
             <div className="bg-white/[0.025] rounded-2xl p-6 border border-white/[0.08] shadow-sm space-y-3 font-sans">
               <div className="flex items-center gap-2 text-white font-semibold text-base">
-                <FileCode className="w-5 h-5 text-emerald-400 shrink-0" />
+                <FileCode className="w-5 h-5 text-cyan-400 shrink-0" />
                 <span>Cero Dependencias Cautivas</span>
               </div>
               <p className="text-sm text-slate-300">
@@ -128,7 +128,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <DollarSign className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <DollarSign className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Precios Transparentes</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -138,7 +138,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
 
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Esquema 50 / 50</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -148,7 +148,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
 
               <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2">
                 <div className="flex items-center gap-2 text-white font-medium">
-                  <Clock className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Clock className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Entrega en 14 Días</span>
                 </div>
                 <p className="text-xs text-slate-400">
@@ -201,7 +201,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
             </h2>
             <div className="p-5 rounded-2xl bg-white/[0.025] border border-white/[0.08] space-y-2 text-xs sm:text-sm text-slate-300">
               <div className="flex items-center gap-2 text-slate-200 font-semibold">
-                <ShieldAlert className="w-4 h-4 text-emerald-400 shrink-0" />
+                <ShieldAlert className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>Servicios y Proveedores de Terceros</span>
               </div>
               <p className="text-slate-400">
@@ -220,7 +220,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigateHome }) => {
             </p>
             <p className="pt-2">
               Para cualquier consulta sobre estos términos o aclaraciones contractuales, puedes contactarme en cualquier momento a{' '}
-              <a href="mailto:hola@jpchacon.com" className="font-semibold text-emerald-400 hover:text-emerald-300 underline underline-offset-2">
+              <a href="mailto:hola@jpchacon.com" className="font-semibold text-cyan-400 hover:text-cyan-300 underline underline-offset-2">
                 hola@jpchacon.com
               </a>{' '}
               o contactar directamente por WhatsApp al <strong className="text-white">+57 317 737 1301</strong>.

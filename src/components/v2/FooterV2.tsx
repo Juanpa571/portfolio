@@ -66,7 +66,7 @@ export const FooterV2: React.FC<FooterV2Props> = ({ onNavigateHome }) => {
 
             {/* Estado de disponibilidad técnica */}
             <div className="pt-2 flex items-center gap-2 text-xs font-['Geist',sans-serif] text-slate-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
               <span>Disponible para nuevos proyectos en Colombia y el exterior</span>
             </div>
 

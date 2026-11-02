@@ -6,7 +6,7 @@ export const TelemetryMetricsBar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10">
           <div>
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight font-sans">
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight font-sans">
               24/7
             </div>
             <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">
@@ -18,7 +18,7 @@ export const TelemetryMetricsBar: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight font-sans">
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight font-sans">
               1 Clic
             </div>
             <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">
@@ -30,7 +30,7 @@ export const TelemetryMetricsBar: React.FC = () => {
           </div>
 
           <div>
-            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-emerald-400 tracking-tight font-sans">
+            <div className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-cyan-400 tracking-tight font-sans">
               &lt; 2.5s
             </div>
             <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1">

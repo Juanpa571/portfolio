@@ -72,7 +72,7 @@
   --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-surface: #fafaf8;
   --color-obsidian: #070b14;
-  --color-accent: #10b981;
+  --color-accent: #06b6d4;
 }
 
 @layer base {
@@ -97,7 +97,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #10b981;
+    outline: 2px solid #06b6d4;
     outline-offset: 3px;
   }
 
@@ -126,7 +126,7 @@
   }
 
   ::selection {
-    background-color: #10b981;
+    background-color: #06b6d4;
     color: #070b14;
   }
 }

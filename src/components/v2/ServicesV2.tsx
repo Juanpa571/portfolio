@@ -9,7 +9,7 @@ interface MetricHighlightProps {
 
 const MetricHighlight: React.FC<MetricHighlightProps> = ({
   value,
-  colorClass = 'text-emerald-400',
+  colorClass = 'text-cyan-400',
   ariaLabel,
 }) => {
   return (
@@ -32,7 +32,7 @@ export const ServicesV2: React.FC = () => {
   return (
     <section 
       id="servicios" 
-      data-ambient-theme="emerald"
+      data-ambient-theme="cyan"
       className="relative py-28 sm:py-36 lg:py-44 xl:py-48 bg-transparent text-slate-100"
     >
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,7 +43,7 @@ export const ServicesV2: React.FC = () => {
         <div id="servicios-header" className="max-w-3xl mb-16 sm:mb-20">
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-[-0.03em] text-white leading-[1.08]">
             Desarrollo web a la medida{' '}
-            <span className="text-emerald-400">
+            <span className="text-cyan-400">
               para captar clientes.
             </span>
           </h2>
@@ -61,7 +61,7 @@ export const ServicesV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           {/* FILA 01: VELOCIDAD Y RENDIMIENTO TÉCNICO                */}
           {/* ------------------------------------------------------- */}
-          <GlowingEdgeCard mode="dark" glowColor="emerald">
+          <GlowingEdgeCard mode="dark" glowColor="cyan">
             <div className="p-6 sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
@@ -69,7 +69,7 @@ export const ServicesV2: React.FC = () => {
                 <div className="lg:col-span-3">
                   <MetricHighlight
                     value="< 1.5s"
-                    colorClass="text-emerald-400"
+                    colorClass="text-cyan-400"
                     ariaLabel="Tiempo de carga en celulares garantizado en menos de 1.5 segundos"
                   />
                   <div className="text-sm font-bold text-white mt-2 leading-snug">
@@ -132,7 +132,7 @@ export const ServicesV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           {/* FILA 02: VISIBILIDAD LOCAL Y MOTORES DE BÚSQUEDA       */}
           {/* ------------------------------------------------------- */}
-          <GlowingEdgeCard mode="dark" glowColor="emerald">
+          <GlowingEdgeCard mode="dark" glowColor="cyan">
             <div className="p-6 sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
@@ -140,7 +140,7 @@ export const ServicesV2: React.FC = () => {
                 <div className="lg:col-span-3">
                   <MetricHighlight
                     value="92%"
-                    colorClass="text-emerald-400"
+                    colorClass="text-cyan-400"
                     ariaLabel="92% de clientes potenciales buscan en Google antes de contratar en su ciudad"
                   />
                   <div className="text-sm font-bold text-white mt-2 leading-snug">
@@ -201,7 +201,7 @@ export const ServicesV2: React.FC = () => {
           {/* ------------------------------------------------------- */}
           {/* FILA 03: CATÁLOGO Y CONVERSIÓN COMERCIAL                */}
           {/* ------------------------------------------------------- */}
-          <GlowingEdgeCard mode="dark" glowColor="emerald">
+          <GlowingEdgeCard mode="dark" glowColor="cyan">
             <div className="p-6 sm:p-10 lg:p-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                 
@@ -209,7 +209,7 @@ export const ServicesV2: React.FC = () => {
                 <div className="lg:col-span-3">
                   <MetricHighlight
                     value="3x"
-                    colorClass="text-emerald-400"
+                    colorClass="text-cyan-400"
                     ariaLabel="Hasta 3 veces más solicitudes comerciales directas al eliminar fricción"
                   />
                   <div className="text-sm font-bold text-white mt-2 leading-snug">
@@ -272,7 +272,7 @@ export const ServicesV2: React.FC = () => {
         {/* ========================================================= */}
         {/* FRANJA DE PROTOCOLO Y AUDITORÍA: QA, GEO, SEO & SPEED     */}
         {/* ========================================================= */}
-        <GlowingEdgeCard mode="dark" glowColor="emerald" className="mt-8 sm:mt-16">
+        <GlowingEdgeCard mode="dark" glowColor="cyan" className="mt-8 sm:mt-16">
           <div className="p-5 sm:p-8 lg:p-9">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-6 pb-4 sm:pb-6 border-b border-white/[0.08]">
               <div className="max-w-2xl">
@@ -289,7 +289,7 @@ export const ServicesV2: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 pt-4 sm:pt-6">
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">01</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">01</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Control de Calidad en Celulares</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
@@ -299,7 +299,7 @@ export const ServicesV2: React.FC = () => {
 
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">02</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">02</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Presencia en Google Maps</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
@@ -309,7 +309,7 @@ export const ServicesV2: React.FC = () => {
 
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">03</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">03</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Posicionamiento en Google & IA</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
@@ -319,7 +319,7 @@ export const ServicesV2: React.FC = () => {
 
               <div className="group space-y-1 sm:space-y-2 p-3 sm:p-3.5 -m-1 sm:-m-1.5 rounded-xl border border-transparent hover:border-white/[0.08] hover:bg-white/[0.03] transition-all duration-200">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-sans text-slate-400 group-hover:text-emerald-400 font-bold transition-colors">04</span>
+                  <span className="text-xs font-sans text-slate-400 group-hover:text-cyan-400 font-bold transition-colors">04</span>
                   <span className="text-xs sm:text-sm font-bold text-white tracking-tight">Prueba Oficial de Velocidad</span>
                 </div>
                 <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">

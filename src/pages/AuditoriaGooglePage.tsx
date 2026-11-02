@@ -133,7 +133,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
   };
 
   return (
-    <div className="min-h-screen bg-[#060709] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 relative">
+    <div className="min-h-screen bg-[#060709] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative">
       <MetaTags
         title="Auditor de Visibilidad en Google | Diagnóstico de Posicionamiento — JP Studios"
         description="Herramienta de auditoría empírica para comprobar si tu página web está indexada en Google, figura en los primeros resultados locales o es invisible para tus clientes."
@@ -152,7 +152,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
         {/* Cabecera Editorial */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
-            ¿Tu página web existe en Google o es <span className="text-emerald-400">100% invisible</span>?
+            ¿Tu página web existe en Google o es <span className="text-cyan-400">100% invisible</span>?
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
@@ -174,10 +174,10 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                 <div className="sm:col-span-2">
                   <div className="flex items-center justify-between mb-2">
                     <label className="block text-xs font-mono uppercase tracking-wider text-slate-400">
-                      1. Dirección de tu página web (Dominio) <span className="text-emerald-400">*</span>
+                      1. Dirección de tu página web (Dominio) <span className="text-cyan-400">*</span>
                     </label>
                     {isDomainValid && domain && (
-                      <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
+                      <span className="text-xs font-mono text-cyan-400 flex items-center gap-1">
                         ✓ Dominio válido
                       </span>
                     )}
@@ -203,7 +203,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                       className={`w-full pl-20 pr-4 py-3.5 rounded-xl bg-white/[0.03] border text-white placeholder-slate-600 text-sm focus:outline-none transition-all font-mono ${
                         domainError
                           ? 'border-rose-500/80 focus:border-rose-400 focus:ring-1 focus:ring-rose-400/40'
-                          : 'border-white/10 focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400'
+                          : 'border-white/10 focus:border-cyan-400 focus:ring-1 focus:ring-emerald-400'
                       }`}
                     />
                   </div>
@@ -225,7 +225,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                     value={keyword}
                     onChange={(e) => setKeyword(e.target.value)}
                     placeholder="ej. papelería al por mayor, diseño estructural"
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-emerald-400 transition-all"
                   />
                 </div>
 
@@ -239,7 +239,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="ej. Cali, Bogotá, Medellín"
-                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-emerald-400 focus:ring-1 focus:ring-emerald-400 transition-all"
+                    className="w-full px-4 py-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-emerald-400 transition-all"
                   />
                 </div>
 
@@ -250,8 +250,8 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                 disabled={isLoading}
                 className={`w-full px-4 py-3.5 sm:py-4 rounded-xl font-bold text-xs sm:text-base tracking-wide transition-all flex items-center justify-center gap-2 ${
                   isLoading
-                    ? 'bg-emerald-500/80 text-slate-950 cursor-wait opacity-95 shadow-[0_0_22px_rgba(16,185,129,0.35)]'
-                    : 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_4px_18px_-2px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
+                    ? 'bg-cyan-500/80 text-slate-950 cursor-wait opacity-95 shadow-[0_0_22px_rgba(16,185,129,0.35)]'
+                    : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_4px_18px_-2px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer'
                 }`}
               >
                 {isLoading ? (
@@ -300,8 +300,8 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
               </p>
             </div>
             {hasSearched && (
-              <span className="text-xs font-mono text-emerald-400 font-semibold flex items-center gap-1.5">
-                <span className="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span className="text-xs font-mono text-cyan-400 font-semibold flex items-center gap-1.5">
+                <span className="inline-block w-2 h-2 rounded-full bg-cyan-400"></span>
                 <span>Filtros aplicados para: <strong className="text-white">{cleanDomain || 'General'}</strong></span>
               </span>
             )}
@@ -354,8 +354,8 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono text-slate-400 font-medium">PRUEBA 02 / ADQUISICIÓN</span>
-                    <span className="text-xs font-mono text-emerald-400 font-semibold flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span className="text-xs font-mono text-cyan-400 font-semibold flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
                       <span>Captura de Clientes & Ventas</span>
                     </span>
                   </div>
@@ -363,7 +363,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                     2. Quién lidera las búsquedas en tu sector
                   </h3>
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Abre la página de resultados donde tus clientes buscan contratar. Comprueba si tu empresa aparece en los <strong className="text-emerald-400 font-semibold">primeros 3 lugares de Google y Google Maps</strong> o si tu competencia se está quedando con los contratos y la facturación.
+                    Abre la página de resultados donde tus clientes buscan contratar. Comprueba si tu empresa aparece en los <strong className="text-cyan-400 font-semibold">primeros 3 lugares de Google y Google Maps</strong> o si tu competencia se está quedando con los contratos y la facturación.
                   </p>
                 </div>
 
@@ -371,10 +371,10 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                   href={googleMarketQuery}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl bg-emerald-500/[0.08] hover:bg-emerald-500/[0.16] text-white border border-emerald-500/25 hover:border-emerald-500/50 text-xs font-mono font-semibold flex items-center justify-between group/link transition-all"
+                  className="w-full py-3 px-4 rounded-xl bg-cyan-500/[0.08] hover:bg-cyan-500/[0.16] text-white border border-cyan-500/25 hover:border-cyan-500/50 text-xs font-mono font-semibold flex items-center justify-between group/link transition-all"
                 >
                   <span>Ver competencia en Google & Maps</span>
-                  <span className="text-emerald-400 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">↗</span>
+                  <span className="text-cyan-400 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform">↗</span>
                 </a>
               </div>
             </GlowingEdgeCard>
@@ -466,7 +466,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                 href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20hice%20el%20diagn%C3%B3stico%20de%20mi%20p%C3%A1gina%20web%20y%20quiero%20cotizar%20un%20redise%C3%B1o%20de%20alto%20rendimiento"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-7 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_4px_18px_-2px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
+                className="px-7 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm tracking-wide transition-all shadow-[inset_0_1px_0_0_rgba(255,255,255,0.6),0_4px_18px_-2px_rgba(6,182,212,0.4)] hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current" />
                 <span>Solicitar diagnóstico y propuesta formal</span>
