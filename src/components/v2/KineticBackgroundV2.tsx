@@ -1,5 +1,15 @@
 import React, { useEffect, useRef } from 'react';
 
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
+const createPrng = (seed: number) => {
+  let s = seed;
+  return () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+};
+
 export const KineticBackgroundV2: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -64,15 +74,7 @@ export const KineticBackgroundV2: React.FC = () => {
     };
     initCelestialStars();
 
-    const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-    const createPrng = (seed: number) => {
-      let s = seed;
-      return () => {
-        s = (s * 9301 + 49297) % 233280;
-        return s / 233280;
-      };
-    };
 
     /**
      * Pre-renderiza la arquitectura nocturna de rascacielos con NÍTIDEZ TOTAL:
