@@ -4,6 +4,9 @@ import { HeaderV2 } from '../components/v2/HeaderV2';
 import { HeroV2 } from '../components/v2/HeroV2';
 import { TelemetryMetricsBar } from '../components/v2/TelemetryMetricsBar';
 import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
+import { PaletteComparisonSection } from '../components/v2/PaletteComparisonSection';
+import type { ThemePaletteOption } from '../components/v2/PaletteComparisonSection';
+import { PaletteFloatingSwitcher } from '../components/v2/PaletteFloatingSwitcher';
 
 // Importaciones dinámicas (Code Splitting) para componentes Below-the-Fold (Optimización TBT & LCP)
 const PainDiagnosisV2 = lazy(() =>
@@ -30,6 +33,10 @@ const FooterV2 = lazy(() =>
 
 export const V2HomePage: React.FC = () => {
   const [showBelowFold, setShowBelowFold] = useState(false);
+  const [activeOption, setActiveOption] = useState<ThemePaletteOption>('hybrid');
+
+  const logoPalette: 'cyan' | 'emerald' = activeOption === 'emerald' ? 'emerald' : 'cyan';
+  const accentPalette: 'cyan' | 'emerald' = activeOption === 'cyan' ? 'cyan' : 'emerald';
 
   useEffect(() => {
     // Si el usuario llega con ancla o ya scrolleó, montar inmediatamente
@@ -76,56 +83,68 @@ export const V2HomePage: React.FC = () => {
       {/* Fondo Cinético Vivo (Above the Fold) */}
       <KineticBackgroundV2 />
 
-      {/* Header Fijo (Above the Fold) */}
-      <HeaderV2 />
+      {/* Header Fijo con Paleta de Monograma Dinámica */}
+      <HeaderV2 logoPalette={logoPalette} />
 
       <main className="relative z-10 overflow-x-hidden">
-        {/* Bloque 1: Hero Section (Above the Fold - Carga estática síncrona para LCP inmediato) */}
-        <HeroV2 />
+        {/* Bloque 1: Hero Section con Acentos Dinámicos */}
+        <HeroV2 accentPalette={accentPalette} />
+
+        {/* Sección de Comparación en Paralelo (Lado a Lado en la Misma Página) */}
+        <PaletteComparisonSection 
+          activeOption={activeOption} 
+          onSelectOption={setActiveOption} 
+        />
 
         {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
         {showBelowFold && (
           <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
-          {/* Barra de Telemetría Arquitectónica (Puente de Entrada al Body) */}
-          <TelemetryMetricsBar />
+            {/* Barra de Telemetría Arquitectónica */}
+            <TelemetryMetricsBar accentPalette={accentPalette} />
 
-          {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
-          <PainDiagnosisV2 />
+            {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
+            <PainDiagnosisV2 accentPalette={accentPalette} />
 
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-          {/* Bloque 3: Solución y Pilares del Servicio */}
-          <ServicesV2 />
+            {/* Bloque 3: Solución y Pilares del Servicio */}
+            <ServicesV2 />
 
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-          {/* Bloque 4: Casos de Estudio & Prueba Empírica */}
-          <ProjectsV2 />
+            {/* Bloque 4: Casos de Estudio & Prueba Empírica */}
+            <ProjectsV2 />
 
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-          {/* Bloque 5: Metodología y Plazos de Entrega */}
-          <ProcessV2 />
+            {/* Bloque 5: Metodología y Plazos de Entrega */}
+            <ProcessV2 />
 
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-          {/* Bloque 6: Preguntas Frecuentes, Inversión & AEO */}
-          <FaqV2 />
+            {/* Bloque 6: Preguntas Frecuentes, Inversión & AEO */}
+            <FaqV2 />
 
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-          {/* Bloque 7: Cotizador Interactivo de Cero Fricción & Cierre */}
-          <ContactV2 />
+            {/* Bloque 7: Cotizador Interactivo de Cero Fricción & Cierre */}
+            <ContactV2 />
 
-          <FooterV2 />
-        </Suspense>
+            <FooterV2 />
+          </Suspense>
         )}
       </main>
+
+      {/* Selector Flotante Inferior de 1 Clic para Comparación Rápida */}
+      <PaletteFloatingSwitcher 
+        activeOption={activeOption} 
+        onSelectOption={setActiveOption} 
+      />
     </div>
   );
 };

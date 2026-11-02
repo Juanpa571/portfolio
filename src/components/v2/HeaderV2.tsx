@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
+import { JpBrandEmblem } from './JpBrandEmblem';
 
 export interface HeaderNavLink {
   href: string;
@@ -14,6 +15,7 @@ export interface HeaderV2Props {
   maxWidth?: '7xl' | '5xl';
   ctaText?: string;
   ctaHref?: string;
+  logoPalette?: 'cyan' | 'emerald' | 'titanium';
 }
 
 interface SectionTheme {
@@ -54,7 +56,8 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
   navLinks: customNavLinks,
   maxWidth = '7xl',
   ctaText = 'Hablemos',
-  ctaHref = 'https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio'
+  ctaHref = 'https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio',
+  logoPalette = 'cyan'
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -231,18 +234,12 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
             className="group flex items-center transition-transform duration-200 hover:scale-[1.02]"
             aria-label="JP Studios Inicio"
           >
-            <picture>
-              <source type="image/webp" srcSet="/logo-horizontal-white.webp" />
-              <img 
-                src="/logo-horizontal-white.webp"
-                alt="JP Studios"
-                width="134"
-                height="28"
-                className="h-7 sm:h-8 w-auto object-contain filter drop-shadow-[0_2px_12px_rgba(255,255,255,0.08)] transition-all"
-                loading="eager"
-                decoding="async"
-              />
-            </picture>
+            <div className="flex items-center gap-2.5">
+              <JpBrandEmblem size={26} palette={logoPalette} />
+              <span className="font-sans font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center select-none">
+                JP Studios<span className={logoPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400'}>.</span>
+              </span>
+            </div>
           </a>
 
           {/* Minimal Adaptive Navigation (Desktop) con animación dinámica Framer Motion */}
@@ -376,18 +373,12 @@ export const HeaderV2: React.FC<HeaderV2Props> = ({
               className="flex items-center"
               aria-label="JP Studios Inicio"
             >
-              <picture>
-                <source type="image/webp" srcSet="/logo-horizontal-white.webp" />
-                <img 
-                  src="/logo-horizontal-white.webp"
-                  alt="JP Studios"
-                  width="134"
-                  height="28"
-                  className="h-7 w-auto object-contain filter drop-shadow-[0_2px_12px_rgba(255,255,255,0.08)]"
-                  loading="eager"
-                  decoding="async"
-                />
-              </picture>
+              <div className="flex items-center gap-2.5">
+                <JpBrandEmblem size={24} palette={logoPalette} />
+                <span className="font-sans font-extrabold text-lg tracking-tight text-white flex items-center select-none">
+                  JP Studios<span className={logoPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400'}>.</span>
+                </span>
+              </div>
             </a>
             
             <button

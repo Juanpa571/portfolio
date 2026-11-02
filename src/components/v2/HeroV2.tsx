@@ -1,14 +1,18 @@
 import React, { useEffect } from 'react';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
-export const HeroV2: React.FC = () => {
+export interface HeroV2Props {
+  accentPalette?: 'cyan' | 'emerald';
+}
+
+export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'emerald' }) => {
   useEffect(() => {
     (window as any).__heroLoaded = true;
     window.dispatchEvent(new Event('hero-loaded'));
   }, []);
 
   return (
-    <section id="hero" data-ambient-theme="cyan" className="relative min-h-[88vh] lg:min-h-screen pt-36 pb-20 lg:pt-44 lg:pb-32 bg-transparent text-slate-100 flex flex-col justify-center">
+    <section id="hero" data-ambient-theme={accentPalette} className="relative min-h-[88vh] lg:min-h-screen pt-36 pb-20 lg:pt-44 lg:pb-32 bg-transparent text-slate-100 flex flex-col justify-center">
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto">
         
@@ -19,7 +23,7 @@ export const HeroV2: React.FC = () => {
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[5.85rem] font-extrabold tracking-[-0.045em] text-white leading-[1.02]">
             Diseño de páginas web en Cali{' '}
             <br className="hidden sm:inline" />
-            <span className="text-cyan-400 font-bold inline-block">
+            <span className={`${accentPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400'} font-bold inline-block`}>
               para vender más.
             </span>
           </h1>
