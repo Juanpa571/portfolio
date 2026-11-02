@@ -1,6 +1,7 @@
 import React from 'react';
 import { Mail, ArrowUp } from 'lucide-react';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
+import { JpBrandEmblem } from './JpBrandEmblem';
 
 interface FooterV2Props {
   onNavigateHome?: () => void;
@@ -49,15 +50,12 @@ export const FooterV2: React.FC<FooterV2Props> = ({ onNavigateHome }) => {
               className="inline-block transition-transform hover:scale-[1.02]"
               aria-label="JP Studios Inicio"
             >
-              <img 
-                src="/logo-horizontal-white.webp"
-                alt="JP Studios"
-                width="134"
-                height="28"
-                className="h-7 w-auto object-contain filter drop-shadow-[0_2px_10px_rgba(255,255,255,0.08)]"
-                loading="lazy"
-                decoding="async"
-              />
+              <div className="flex items-center gap-2.5">
+                <JpBrandEmblem size={26} palette="cyan" />
+                <span className="font-sans font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center select-none">
+                  JP Studios<span className="text-cyan-400">.</span>
+                </span>
+              </div>
             </a>
 
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">

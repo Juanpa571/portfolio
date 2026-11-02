@@ -26,10 +26,10 @@ interface SectionTheme {
 }
 
 const UNIFIED_NOCTURNAL_THEME: SectionTheme = {
-  accentColor: '#10b981', // Emerald 500
-  glowColor: 'rgba(16, 185, 129, 0.45)',
-  badgeBg: 'rgba(16, 185, 129, 0.1)',
-  headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.35) 50%, transparent 100%)',
+  accentColor: '#00F0FF', // Cyan eléctrico oficial
+  glowColor: 'rgba(6, 182, 212, 0.45)',
+  badgeBg: 'rgba(6, 182, 212, 0.1)',
+  headerBorder: 'linear-gradient(90deg, transparent 0%, rgba(6, 182, 212, 0.35) 50%, transparent 100%)',
 };
 
 const SECTION_THEMES: Record<string, SectionTheme> = {
