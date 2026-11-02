@@ -30,6 +30,40 @@ export const KineticBackgroundV2: React.FC = () => {
     const parkCanvas = document.createElement('canvas');
     let cityRendered = false;
 
+    // Estructura y campo estelar determinista del cielo nocturno
+    interface CelestialStar {
+      xPct: number;
+      yPct: number;
+      radius: number;
+      baseAlpha: number;
+      freq: number;
+      phase: number;
+      color: string;
+    }
+    const celestialStars: CelestialStar[] = [];
+    const initCelestialStars = () => {
+      celestialStars.length = 0;
+      const rand = createPrng(777);
+      const starCount = 85;
+      for (let i = 0; i < starCount; i++) {
+        const xPct = rand();
+        const yPct = rand() * 0.62; // Bóveda celeste superior
+        const radius = 0.70 + rand() * 1.15; // Puntos finos y elegantes
+        const baseAlpha = 0.28 + rand() * 0.58;
+        const freq = 0.6 + rand() * 1.6;
+        const phase = rand() * Math.PI * 2;
+        const cVal = rand();
+        let color = 'rgba(255, 255, 255,';
+        if (cVal < 0.25) {
+          color = 'rgba(224, 242, 254,'; // Diamante cian tenue
+        } else if (cVal < 0.40) {
+          color = 'rgba(254, 243, 199,'; // Marfil estelar cálido
+        }
+        celestialStars.push({ xPct, yPct, radius, baseAlpha, freq, phase, color });
+      }
+    };
+    initCelestialStars();
+
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const createPrng = (seed: number) => {
@@ -388,6 +422,34 @@ export const KineticBackgroundV2: React.FC = () => {
       const mouseDx = (mouseX - 0.5) * 50;
       const mouseDy = (mouseY - 0.5) * 22;
 
+      // 1.1 Bóveda Estelar (Estrellas finas que titilan suavemente en el cielo)
+      const starTime = performance.now() * 0.001;
+      const starParallaxX = mouseDx * 0.08;
+      const starParallaxY = mouseDy * 0.08 - (scrollProgress * 45);
+
+      for (let i = 0; i < celestialStars.length; i++) {
+        const star = celestialStars[i];
+        const sx = star.xPct * width + starParallaxX;
+        const sy = star.yPct * height + starParallaxY;
+
+        // Titileo armónico suave y orgánico
+        const twinkle = 0.45 + 0.55 * Math.sin(starTime * star.freq + star.phase);
+        const alpha = Math.max(0.1, star.baseAlpha * twinkle);
+
+        ctx.fillStyle = `${star.color} ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Destello sutil para estrellas mayores
+        if (star.radius > 1.4) {
+          ctx.fillStyle = `${star.color} ${alpha * 0.25})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, star.radius * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
       // Hero Minimalista y Silencioso: la ciudad nocturna y el color emergen SOLO al hacer scroll hacia el body
       // En Hero (scroll < 100px): alpha = 0 (Negro obsidiana puro y minimalismo total para que el título sea el protagonista)
       // En Body (scroll >= 100px): florece gradualmente de 0.0 a 0.85 a medida que entras a Diagnóstico y Servicios
@@ -463,16 +525,10 @@ export const KineticBackgroundV2: React.FC = () => {
         ctx.fillRect(0, 0, width, height * 0.70);
       }
 
-      // Verificación de convergencia
-      const scrollDelta = Math.abs(scrollProgress - targetScrollProgress);
-      const mouseDelta = Math.abs(mouseX - targetMouseX) + Math.abs(mouseY - targetMouseY);
-                       
-      if (scrollDelta > 0.0005 || mouseDelta > 0.001) {
+      // Bucle de animación continuo para el titileo estelar orgánico (se suspende automáticamente al cambiar de pestaña)
+      if (!document.hidden) {
         animationFrameId = requestAnimationFrame(render);
       } else {
-        scrollProgress = targetScrollProgress;
-        mouseX = targetMouseX;
-        mouseY = targetMouseY;
         isRunning = false;
       }
     }

@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { MetaTags } from '../components/seo/MetaTags';
 import { HeaderV2 } from '../components/v2/HeaderV2';
 import { HeroV2 } from '../components/v2/HeroV2';
+import { TelemetryMetricsBar } from '../components/v2/TelemetryMetricsBar';
 import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
 
 // Importaciones dinámicas (Code Splitting) para componentes Below-the-Fold (Optimización TBT & LCP)
@@ -85,8 +86,8 @@ export const V2HomePage: React.FC = () => {
         {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
         {showBelowFold && (
           <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
-          {/* Divisor Minimalista */}
-          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Barra de Telemetría Arquitectónica (Puente de Entrada al Body) */}
+          <TelemetryMetricsBar />
 
           {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
           <PainDiagnosisV2 />
