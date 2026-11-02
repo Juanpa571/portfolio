@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { MetaTags } from '../components/seo/MetaTags';
 import { HeaderV2 } from '../components/v2/HeaderV2';
 import { FooterV2 } from '../components/v2/FooterV2';
-import { AuditoriaBackground } from '../components/v2/AuditoriaBackground';
+import { motion, AnimatePresence } from 'framer-motion';
+import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
+import { GlowingEdgeCard } from '../components/ui/GlowingEdgeCard';
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 import { WhatsAppIcon } from '../components/ui/WhatsAppIcon';
 import { PresupuestoRapidoCalculator } from '../components/v2/PresupuestoRapidoCalculator';
 import { RevisionCotizacionCard } from '../components/v2/RevisionCotizacionCard';
@@ -114,8 +118,8 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
         ctaHref="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20le%C3%AD%20tu%20gu%C3%ADa%20de%20precios%20y%20quiero%20cotizar%20un%20sitio%20web%20para%20mi%20negocio"
       />
 
-      <main className="relative min-h-screen bg-[#070b14] text-slate-100 overflow-hidden font-sans">
-        <AuditoriaBackground variant="platinum" />
+      <main className="relative min-h-screen bg-transparent text-slate-100 overflow-hidden font-sans selection:bg-cyan-500 selection:text-slate-950">
+        <KineticBackgroundV2 />
 
         {/* ========================================================= */}
         {/* MASTHEAD EDITORIAL / CABECERA DEL ARTÍCULO                */}
@@ -629,132 +633,177 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             
-            {/* Plan 1 */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/[0.08] flex flex-col justify-between">
-              <div>
-                <div className="text-xl font-bold text-white mb-2">Landing Page</div>
-                <div className="text-2xl font-extrabold font-sans text-white mb-4">
-                  $1.500.000 <span className="text-xs text-slate-400 font-normal">COP</span>
+            {/* Plan 1: Landing Page */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, ease: EASE_OUT }}
+              className="flex flex-col h-full"
+            >
+              <GlowingEdgeCard
+                mode="dark"
+                glowColor="slate"
+                className="flex-1 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+              >
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="text-xl font-bold text-white mb-2">Landing Page</div>
+                    <div className="text-2xl font-extrabold font-sans text-white mb-4">
+                      $1.500.000 <span className="text-xs text-slate-400 font-normal">COP</span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
+                      Ideal para campañas de pauta en Meta o Google Ads, venta rápida de un producto o servicio específico y contacto directo a WhatsApp.
+                    </p>
+                    <ul className="space-y-2 text-xs text-slate-300 font-normal">
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Carga en menos de 2 segundos en celulares</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Estructura orientada a la conversión CRO</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Entrega en 10 a 14 días</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Hospedaje Cloudflare $0/mes</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/[0.08]">
+                    <a
+                      href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20una%20Landing%20Page%20para%20mi%20negocio"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs font-sans transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                    >
+                      <span>Cotizar Landing Page</span>
+                      <span>→</span>
+                    </a>
+                  </div>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
-                  Ideal para campañas de pauta en Meta o Google Ads, venta rápida de un producto o servicio específico y contacto directo a WhatsApp.
-                </p>
-                <ul className="space-y-2 text-xs text-slate-300 font-normal">
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Carga en menos de 2 segundos en celulares</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Estructura orientada a la conversión CRO</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Entrega en 10 a 14 días</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Hospedaje Cloudflare $0/mes</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-6 mt-6 border-t border-white/[0.08]">
-                <a
-                  href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20una%20Landing%20Page%20para%20mi%20negocio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs font-sans transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
-                >
-                  <span>Cotizar Landing Page</span>
-                  <span>→</span>
-                </a>
-              </div>
-            </div>
+              </GlowingEdgeCard>
+            </motion.div>
 
-            {/* Plan 2: Principal */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white/[0.035] border border-white/25 shadow-[0_0_35px_rgba(255,255,255,0.03)] flex flex-col justify-between">
-              <div>
-                <div className="text-xl font-bold text-white mb-2">Web Corporativa &amp; Catálogo</div>
-                <div className="text-2xl font-extrabold font-sans text-white mb-4">
-                  $2.500.000 <span className="text-xs text-slate-400 font-normal">a $3.500.000 COP</span>
+            {/* Plan 2: Principal (Web Corporativa) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+              className="flex flex-col h-full"
+            >
+              <GlowingEdgeCard
+                mode="dark"
+                glowColor="cyan"
+                className="flex-1 flex flex-col justify-between ring-1 ring-cyan-500/30 transition-transform duration-200 hover:-translate-y-1 shadow-[0_0_35px_rgba(6,182,212,0.12)]"
+              >
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between bg-gradient-to-b from-cyan-950/20 to-transparent">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="text-xl font-bold text-white">Web Corporativa &amp; Catálogo</div>
+                      <span className="text-[11px] font-mono text-cyan-400 font-semibold tracking-wider uppercase">Recomendado</span>
+                    </div>
+                    <div className="text-2xl font-extrabold font-sans text-cyan-400 mb-4">
+                      $2.500.000 <span className="text-xs text-slate-400 font-normal">a $3.500.000 COP</span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
+                      Para empresas que buscan liderar búsquedas en Google, aparecer con ficha destacada en Google Maps y motores de IA (ChatGPT, Gemini).
+                    </p>
+                    <ul className="space-y-2 text-xs text-slate-300 font-normal">
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Inicio, Servicios, Casos de Éxito y FAQ</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Marcado Schema.org LocalBusiness</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Catálogo interactivo de servicios o productos</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Entrega garantizada en 14 a 21 días</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/[0.08]">
+                    <a
+                      href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20una%20Web%20Corporativa%20para%20mi%20empresa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs font-sans tracking-wide transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
+                      <span>Hablar con Juan Pablo</span>
+                      <span>↗</span>
+                    </a>
+                  </div>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
-                  Para empresas que buscan liderar búsquedas en Google, aparecer con ficha destacada en Google Maps y motores de IA (ChatGPT, Gemini).
-                </p>
-                <ul className="space-y-2 text-xs text-slate-300 font-normal">
-                  <li className="flex items-start gap-2">
-                    <span className="text-white font-bold shrink-0">✓</span>
-                    <span>Inicio, Servicios, Casos de Éxito y FAQ</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-white font-bold shrink-0">✓</span>
-                    <span>Marcado Schema.org LocalBusiness</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-white font-bold shrink-0">✓</span>
-                    <span>Catálogo interactivo de servicios o productos</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-white font-bold shrink-0">✓</span>
-                    <span>Entrega garantizada en 14 a 21 días</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-6 mt-6 border-t border-white/[0.08]">
-                <a
-                  href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20una%20Web%20Corporativa%20para%20mi%20empresa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-white hover:bg-slate-200 text-slate-950 font-bold text-xs font-sans tracking-wide transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
-                >
-                  <WhatsAppIcon className="w-3.5 h-3.5 fill-slate-950 shrink-0" />
-                  <span>Hablar con Juan Pablo</span>
-                  <span>↗</span>
-                </a>
-              </div>
-            </div>
+              </GlowingEdgeCard>
+            </motion.div>
 
-            {/* Plan 3 */}
-            <div className="p-6 sm:p-7 rounded-2xl bg-white/[0.02] border border-white/[0.08] flex flex-col justify-between">
-              <div>
-                <div className="text-xl font-bold text-white mb-2">Plataforma a Medida</div>
-                <div className="text-2xl font-extrabold font-sans text-white mb-4">
-                  Desde $4.000.000 <span className="text-xs text-slate-400 font-normal">COP</span>
+            {/* Plan 3: Plataforma a Medida */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
+              className="flex flex-col h-full"
+            >
+              <GlowingEdgeCard
+                mode="dark"
+                glowColor="slate"
+                className="flex-1 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+              >
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="text-xl font-bold text-white mb-2">Plataforma a Medida</div>
+                    <div className="text-2xl font-extrabold font-sans text-white mb-4">
+                      Desde $4.000.000 <span className="text-xs text-slate-400 font-normal">COP</span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
+                      Para modelos con cotizadores dinámicos, pasarelas de pago colombianas (Wompi, Bold), múltiples sedes o integración con ERP.
+                    </p>
+                    <ul className="space-y-2 text-xs text-slate-300 font-normal">
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Arquitectura de software personalizada</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Integración con pasarelas de pago locales</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Optimización técnica para cientos de URLs</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <span className="text-cyan-400 font-bold shrink-0">✓</span>
+                        <span>Soporte de ingeniería prioritario</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-white/[0.08]">
+                    <a
+                      href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20tengo%20un%20proyecto%20a%20medida%20complejo%20y%20quiero%20asesorarme"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs font-sans transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+                    >
+                      <span>Consultar Viabilidad</span>
+                      <span>→</span>
+                    </a>
+                  </div>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed mb-6">
-                  Para modelos con cotizadores dinámicos, pasarelas de pago colombianas (Wompi, Bold), múltiples sedes o integración con ERP.
-                </p>
-                <ul className="space-y-2 text-xs text-slate-300">
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Arquitectura de software personalizada</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Integración con pasarelas de pago locales</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Optimización técnica para cientos de URLs</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-slate-300 font-bold shrink-0">✓</span>
-                    <span>Soporte de ingeniería prioritario</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="pt-6 mt-6 border-t border-white/[0.08]">
-                <a
-                  href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20tengo%20un%20proyecto%20a%20medida%20complejo%20y%20quiero%20asesorarme"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs font-mono transition-all flex items-center justify-center gap-2"
-                >
-                  <span>Consultar Viabilidad</span>
-                  <span>→</span>
-                </a>
-              </div>
-            </div>
+              </GlowingEdgeCard>
+            </motion.div>
 
           </div>
 
@@ -782,7 +831,7 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
                   key={faq.question}
                   className={`rounded-2xl transition-all duration-200 border overflow-hidden ${
                     isOpen
-                      ? 'bg-white/[0.04] border-white/20'
+                      ? 'bg-white/[0.04] border-cyan-500/30 shadow-[0_0_20px_rgba(6,182,212,0.08)]'
                       : 'bg-white/[0.015] border-white/[0.08] hover:border-white/15'
                   }`}
                 >
@@ -795,15 +844,25 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
                     <h3 className={`text-sm sm:text-base font-bold transition-colors ${isOpen ? 'text-white' : 'text-slate-200 hover:text-white'}`}>
                       {faq.question}
                     </h3>
-                    <span className="text-sm font-mono text-slate-300 shrink-0 font-bold">
+                    <span className={`text-sm font-mono shrink-0 font-bold transition-transform duration-200 ${isOpen ? 'text-cyan-400 rotate-90' : 'text-slate-400'}`}>
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.04] pt-4">
-                      {faq.answer}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: EASE_OUT }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 pb-6 sm:px-6 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/[0.04] pt-4">
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

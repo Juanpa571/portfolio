@@ -1,3 +1,4 @@
+import { GlowingEdgeCard } from '../ui/GlowingEdgeCard';
 import React, { useState } from 'react';
 import { WhatsAppIcon } from '../ui/WhatsAppIcon';
 
@@ -104,7 +105,8 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
   };
 
   return (
-    <div className="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-b from-white/[0.04] to-white/[0.015] border border-white/15 shadow-[0_4px_30px_rgba(0,0,0,0.5)] font-sans">
+    <GlowingEdgeCard mode="dark" glowColor="cyan" className="my-10 font-sans">
+      <div className="p-6 sm:p-8">
       {/* Encabezado del Widget */}
       <div className="border-b border-white/[0.08] pb-5 mb-6">
         <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
@@ -128,7 +130,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('landing')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'landing'
-                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400 bg-cyan-950/40 text-white shadow-[0_0_16px_rgba(6,182,212,0.22)] ring-1 ring-cyan-400/50'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -141,7 +143,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('corporativa')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'corporativa'
-                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400 bg-cyan-950/40 text-white shadow-[0_0_16px_rgba(6,182,212,0.22)] ring-1 ring-cyan-400/50'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -154,7 +156,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
               onClick={() => setProjectType('ecommerce')}
               className={`p-3.5 text-left rounded-xl border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                 projectType === 'ecommerce'
-                  ? 'border-cyan-400/70 bg-emerald-950/30 text-white shadow-[0_0_15px_rgba(16,185,129,0.15)] ring-1 ring-emerald-400/40'
+                  ? 'border-cyan-400 bg-cyan-950/40 text-white shadow-[0_0_16px_rgba(6,182,212,0.22)] ring-1 ring-cyan-400/50'
                   : 'border-white/10 bg-white/[0.02] text-slate-300 hover:border-white/20 hover:bg-white/[0.04]'
               }`}
             >
@@ -176,7 +178,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setStartingState('desde-cero')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   startingState === 'desde-cero'
-                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/70 bg-cyan-950/30 text-white font-semibold shadow-[0_0_12px_rgba(6,182,212,0.18)]'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -187,7 +189,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setStartingState('rediseno')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   startingState === 'rediseno'
-                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/70 bg-cyan-950/30 text-white font-semibold shadow-[0_0_12px_rgba(6,182,212,0.18)]'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -206,7 +208,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setConversionGoal('whatsapp')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   conversionGoal === 'whatsapp'
-                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/70 bg-cyan-950/30 text-white font-semibold shadow-[0_0_12px_rgba(6,182,212,0.18)]'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -217,7 +219,7 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
                 onClick={() => setConversionGoal('pasarela')}
                 className={`py-2.5 px-3 rounded-lg border text-xs font-sans transition-all duration-150 active:scale-[0.98] cursor-pointer ${
                   conversionGoal === 'pasarela'
-                    ? 'border-cyan-400/60 bg-emerald-950/20 text-white font-semibold'
+                    ? 'border-cyan-400/70 bg-cyan-950/30 text-white font-semibold shadow-[0_0_12px_rgba(6,182,212,0.18)]'
                     : 'border-white/10 bg-white/[0.02] text-slate-400 hover:border-white/20'
                 }`}
               >
@@ -272,5 +274,6 @@ export const PresupuestoRapidoCalculator: React.FC = () => {
         </div>
       </div>
     </div>
-  );
+  </GlowingEdgeCard>
+);
 };
