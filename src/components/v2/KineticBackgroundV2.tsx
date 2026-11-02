@@ -38,6 +38,11 @@ export const KineticBackgroundV2: React.FC = () => {
     const farSkylineCanvas = document.createElement('canvas');
     const nearSkylineCanvas = document.createElement('canvas');
     const parkCanvas = document.createElement('canvas');
+
+    // Canvases con desenfoque óptico pre-renderizado (Bokeh refinado para lectura sin interferencia)
+    const blurredFarCanvas = document.createElement('canvas');
+    const blurredNearCanvas = document.createElement('canvas');
+    const blurredParkCanvas = document.createElement('canvas');
     let cityRendered = false;
 
     // Estructura y campo estelar determinista del cielo nocturno
@@ -87,7 +92,8 @@ export const KineticBackgroundV2: React.FC = () => {
       const canvasW = Math.floor(w * dpr);
       const canvasH = Math.floor(h * dpr);
       const isMobile = w < 1024;
-      const horizonY = isMobile ? Math.floor(canvasH * 0.80) : Math.floor(canvasH * 0.74);
+      // Horizonte bajo centrado: sitúa la ciudad en la franja inferior para despejar textos y encabezados
+      const horizonY = isMobile ? Math.floor(canvasH * 0.90) : Math.floor(canvasH * 0.88);
 
       // =========================================================================
       // 1. CAPA LEJANA (Far Skyline Centrado: panorama continuo de horizonte)
@@ -100,29 +106,29 @@ export const KineticBackgroundV2: React.FC = () => {
         const rand = createPrng(42);
         let curX = -10 * dpr;
         while (curX < canvasW + 40 * dpr) {
-          const bW = (50 + rand() * 70) * dpr;
-          const bH = (170 + rand() * 280) * dpr;
+          const bW = (45 + rand() * 55) * dpr;
+          const bH = (65 + rand() * 115) * dpr;
           const topY = horizonY - bH;
 
           // Cuerpo del edificio
           farCtx.fillStyle = '#0a101d';
           farCtx.fillRect(curX, topY, bW, bH);
-          farCtx.strokeStyle = 'rgba(30, 48, 78, 0.45)';
+          farCtx.strokeStyle = 'rgba(30, 48, 78, 0.35)';
           farCtx.lineWidth = 1 * dpr;
           farCtx.strokeRect(curX, topY, bW, bH);
 
           // Ventanas tenues de fondo
-          const cols = Math.max(2, Math.floor(bW / (13 * dpr)));
-          const rows = Math.max(4, Math.floor(bH / (15 * dpr)));
+          const cols = Math.max(2, Math.floor(bW / (12 * dpr)));
+          const rows = Math.max(3, Math.floor(bH / (14 * dpr)));
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
-              if (rand() < 0.24) {
-                const wx = curX + (6 + c * 11) * dpr;
-                const wy = topY + (10 + r * 13) * dpr;
-                if (wy < horizonY - 14 * dpr) {
-                  const alpha = 0.20 + rand() * 0.35;
+              if (rand() < 0.22) {
+                const wx = curX + (5 + c * 10) * dpr;
+                const wy = topY + (8 + r * 12) * dpr;
+                if (wy < horizonY - 10 * dpr) {
+                  const alpha = 0.15 + rand() * 0.25;
                   farCtx.fillStyle = `rgba(226, 232, 240, ${alpha})`;
-                  farCtx.fillRect(wx, wy, 3 * dpr, 4 * dpr);
+                  farCtx.fillRect(wx, wy, 2.5 * dpr, 3.5 * dpr);
                 }
               }
             }
@@ -142,22 +148,22 @@ export const KineticBackgroundV2: React.FC = () => {
       if (nearCtx) {
         nearCtx.clearRect(0, 0, canvasW, canvasH);
         
-        // Torres corporativas modernas equilibradas y centradas en todo el ancho
+        // Torres corporativas proporcionadas: alturas calibradas para mantenerse en el horizonte bajo
         const towers = isMobile ? [
-          { xPct: 0.12, w: 95, h: 280, crown: 'angled', litProb: 0.34, seed: 101 },
-          { xPct: 0.28, w: 120, h: 360, crown: 'antenna', litProb: 0.42, seed: 202 },
-          { xPct: 0.50, w: 155, h: 440, crown: 'spire', litProb: 0.48, seed: 303 }, // Aguja insignia central
-          { xPct: 0.72, w: 130, h: 380, crown: 'stepped', litProb: 0.40, seed: 404 },
-          { xPct: 0.88, w: 105, h: 300, crown: 'angled', litProb: 0.34, seed: 505 },
+          { xPct: 0.12, w: 75, h: 170, crown: 'angled', litProb: 0.26, seed: 101 },
+          { xPct: 0.28, w: 90, h: 210, crown: 'antenna', litProb: 0.30, seed: 202 },
+          { xPct: 0.50, w: 115, h: 250, crown: 'spire', litProb: 0.35, seed: 303 }, // Aguja insignia central
+          { xPct: 0.72, w: 95, h: 215, crown: 'stepped', litProb: 0.30, seed: 404 },
+          { xPct: 0.88, w: 80, h: 175, crown: 'angled', litProb: 0.26, seed: 505 },
         ] : [
-          { xPct: 0.08, w: 135, h: 410, crown: 'angled', litProb: 0.32, seed: 401 },
-          { xPct: 0.20, w: 165, h: 480, crown: 'stepped', litProb: 0.38, seed: 402 },
-          { xPct: 0.33, w: 195, h: 540, crown: 'antenna', litProb: 0.44, seed: 403 },
-          { xPct: 0.48, w: 225, h: 630, crown: 'spire', litProb: 0.50, seed: 404 },   // Torre insignia central
-          { xPct: 0.56, w: 175, h: 510, crown: 'angled', litProb: 0.40, seed: 405 },
-          { xPct: 0.68, w: 210, h: 580, crown: 'antenna', litProb: 0.46, seed: 406 }, // Torre gemela con faro
-          { xPct: 0.80, w: 175, h: 490, crown: 'stepped', litProb: 0.38, seed: 407 },
-          { xPct: 0.92, w: 140, h: 420, crown: 'angled', litProb: 0.34, seed: 408 },
+          { xPct: 0.08, w: 110, h: 220, crown: 'angled', litProb: 0.26, seed: 401 },
+          { xPct: 0.20, w: 130, h: 270, crown: 'stepped', litProb: 0.30, seed: 402 },
+          { xPct: 0.33, w: 150, h: 320, crown: 'antenna', litProb: 0.35, seed: 403 },
+          { xPct: 0.48, w: 175, h: 370, crown: 'spire', litProb: 0.38, seed: 404 },   // Torre insignia central
+          { xPct: 0.56, w: 140, h: 300, crown: 'angled', litProb: 0.32, seed: 405 },
+          { xPct: 0.68, w: 160, h: 340, crown: 'antenna', litProb: 0.36, seed: 406 }, // Torre gemela con faro
+          { xPct: 0.80, w: 135, h: 280, crown: 'stepped', litProb: 0.30, seed: 407 },
+          { xPct: 0.92, w: 115, h: 230, crown: 'angled', litProb: 0.26, seed: 408 },
         ];
 
         towers.forEach(t => {
@@ -183,7 +189,7 @@ export const KineticBackgroundV2: React.FC = () => {
           // Remates arquitectónicos según tipo
           if (t.crown === 'antenna') {
             const antX = tx + tW / 2;
-            const antH = 80 * dpr;
+            const antH = 45 * dpr;
             nearCtx.strokeStyle = 'rgba(148, 163, 184, 0.85)';
             nearCtx.lineWidth = 2 * dpr;
             nearCtx.beginPath();
@@ -207,11 +213,11 @@ export const KineticBackgroundV2: React.FC = () => {
             nearCtx.fill();
           } else if (t.crown === 'spire') {
             nearCtx.fillStyle = '#101a2e';
-            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.65)';
+            nearCtx.strokeStyle = 'rgba(56, 88, 130, 0.50)';
             nearCtx.lineWidth = 1 * dpr;
             nearCtx.beginPath();
             nearCtx.moveTo(tx, topY);
-            nearCtx.lineTo(tx + tW / 2, topY - 42 * dpr);
+            nearCtx.lineTo(tx + tW / 2, topY - 26 * dpr);
             nearCtx.lineTo(tx + tW, topY);
             nearCtx.closePath();
             nearCtx.fill();
@@ -220,7 +226,7 @@ export const KineticBackgroundV2: React.FC = () => {
             // Faro esmeralda en la punta
             nearCtx.fillStyle = '#10b981';
             nearCtx.beginPath();
-            nearCtx.arc(tx + tW / 2, topY - 42 * dpr, 3 * dpr, 0, Math.PI * 2);
+            nearCtx.arc(tx + tW / 2, topY - 26 * dpr, 2.5 * dpr, 0, Math.PI * 2);
             nearCtx.fill();
           } else if (t.crown === 'angled') {
             nearCtx.fillStyle = '#111b30';
@@ -251,16 +257,16 @@ export const KineticBackgroundV2: React.FC = () => {
                 if (wy < horizonY - 18 * dpr) {
                   const colorSeed = rand();
                   if (colorSeed < 0.28) {
-                    // Luz verde esmeralda nocturna
-                    nearCtx.fillStyle = `rgba(52, 211, 153, ${0.65 + rand() * 0.35})`;
+                    // Luz verde esmeralda nocturna suave
+                    nearCtx.fillStyle = `rgba(52, 211, 153, ${0.45 + rand() * 0.30})`;
                   } else if (colorSeed < 0.55) {
-                    // Luz cálida marfil de oficina
-                    nearCtx.fillStyle = `rgba(254, 243, 199, ${0.70 + rand() * 0.30})`;
+                    // Luz cálida marfil de oficina suave
+                    nearCtx.fillStyle = `rgba(254, 243, 199, ${0.48 + rand() * 0.26})`;
                   } else {
-                    // Luz blanca/cian moderna
-                    nearCtx.fillStyle = `rgba(224, 242, 254, ${0.75 + rand() * 0.25})`;
+                    // Luz blanca/cian moderna suave
+                    nearCtx.fillStyle = `rgba(224, 242, 254, ${0.50 + rand() * 0.25})`;
                   }
-                  nearCtx.fillRect(wx, wy, 4.5 * dpr, 5.5 * dpr);
+                  nearCtx.fillRect(wx, wy, 3.5 * dpr, 4.5 * dpr);
                 }
               }
             }
@@ -294,6 +300,37 @@ export const KineticBackgroundV2: React.FC = () => {
 
         parkCtx.fillStyle = '#070b14';
         parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
+      }
+
+      // Pre-computar desenfoque óptico refinado (Bokeh de 4px para que no compita con la lectura de textos)
+      blurredFarCanvas.width = canvasW;
+      blurredFarCanvas.height = canvasH;
+      const bFarCtx = blurredFarCanvas.getContext('2d');
+      if (bFarCtx) {
+        bFarCtx.clearRect(0, 0, canvasW, canvasH);
+        bFarCtx.filter = 'blur(6px)';
+        bFarCtx.drawImage(farSkylineCanvas, 0, 0);
+        bFarCtx.filter = 'none';
+      }
+
+      blurredNearCanvas.width = canvasW;
+      blurredNearCanvas.height = canvasH;
+      const bNearCtx = blurredNearCanvas.getContext('2d');
+      if (bNearCtx) {
+        bNearCtx.clearRect(0, 0, canvasW, canvasH);
+        bNearCtx.filter = 'blur(4px)';
+        bNearCtx.drawImage(nearSkylineCanvas, 0, 0);
+        bNearCtx.filter = 'none';
+      }
+
+      blurredParkCanvas.width = canvasW;
+      blurredParkCanvas.height = canvasH;
+      const bParkCtx = blurredParkCanvas.getContext('2d');
+      if (bParkCtx) {
+        bParkCtx.clearRect(0, 0, canvasW, canvasH);
+        bParkCtx.filter = 'blur(3.5px)';
+        bParkCtx.drawImage(parkCanvas, 0, 0);
+        bParkCtx.filter = 'none';
       }
 
       cityRendered = true;
@@ -414,49 +451,49 @@ export const KineticBackgroundV2: React.FC = () => {
       if (cityRendered && cityAlpha > 0.005) {
         const glowFactor = cityAlpha / 0.85;
 
-        // 2. Halo Atmosférico Cian Nocturno Centrado (Iluminación ambiental panorámica)
-        const skyGlowX = width * 0.50 + mouseDx * 0.15;
-        const skyGlowY = height * 0.50 + mouseDy * 0.15;
-        const skyGlowR = Math.max(width * 0.65, 600);
+        // 2. Halo Atmosférico Cian Nocturno Centrado y Calibrado
+        const skyGlowX = width * 0.50 + mouseDx * 0.12;
+        const skyGlowY = height * 0.65 + mouseDy * 0.10;
+        const skyGlowR = Math.max(width * 0.60, 520);
         const skyGlow = ctx.createRadialGradient(
           skyGlowX, skyGlowY, 30,
           skyGlowX, skyGlowY, skyGlowR
         );
-        skyGlow.addColorStop(0, `rgba(14, 116, 144, ${0.16 * glowFactor})`);
-        skyGlow.addColorStop(0.50, `rgba(10, 25, 47, ${0.08 * glowFactor})`);
+        skyGlow.addColorStop(0, `rgba(14, 116, 144, ${0.14 * glowFactor})`);
+        skyGlow.addColorStop(0.50, `rgba(10, 25, 47, ${0.07 * glowFactor})`);
         skyGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = skyGlow;
         ctx.fillRect(0, 0, width, height);
 
-        // 3. Pintado de Capa Lejana (Rascacielos tenues con paralaje suave)
+        // 3. Pintado de Capa Lejana Difuminada (Bokeh atmosférico)
         ctx.save();
-        ctx.globalAlpha = 0.65 * cityAlpha;
-        ctx.drawImage(farSkylineCanvas, mouseDx * 0.15, mouseDy * 0.08 - (scrollProgress * 35), width, height);
+        ctx.globalAlpha = 0.55 * cityAlpha;
+        ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 - (scrollProgress * 15), width, height);
         ctx.restore();
 
-        // 4. Pintado de Capa Cercana (Rascacielos nítidos con oficinas y ventanas vivas)
+        // 4. Pintado de Capa Cercana Difuminada (Bokeh óptico de 4px que no interfiere con la lectura)
         ctx.save();
-        ctx.globalAlpha = 0.90 * cityAlpha;
-        ctx.drawImage(nearSkylineCanvas, mouseDx * 0.35, mouseDy * 0.18 - (scrollProgress * 65), width, height);
+        ctx.globalAlpha = 0.75 * cityAlpha;
+        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 25), width, height);
         ctx.restore();
 
-        // 5. Silueta de Parque y Árboles
+        // 5. Silueta de Parque y Árboles Difuminada
         ctx.save();
-        ctx.globalAlpha = 0.95 * cityAlpha;
-        ctx.drawImage(parkCanvas, mouseDx * 0.55, mouseDy * 0.28 - (scrollProgress * 85), width, height);
+        ctx.globalAlpha = 0.85 * cityAlpha;
+        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 35), width, height);
         ctx.restore();
 
-        // 6. Resplandor de Césped Verde Esmeralda Centrado en el horizonte
-        const turfGlowX = width * 0.50 + mouseDx * 0.20;
-        const turfGlowY = height * 0.88 - (scrollProgress * 90);
-        const turfGlowR = Math.max(width * 0.60, 550);
+        // 6. Resplandor de Césped Verde Esmeralda en la base del horizonte
+        const turfGlowX = width * 0.50 + mouseDx * 0.15;
+        const turfGlowY = height * 0.91 - (scrollProgress * 40);
+        const turfGlowR = Math.max(width * 0.55, 480);
         const turfGlow = ctx.createRadialGradient(
           turfGlowX, turfGlowY, 20,
           turfGlowX, turfGlowY, turfGlowR
         );
-        turfGlow.addColorStop(0, `rgba(16, 185, 129, ${0.24 * glowFactor})`);
-        turfGlow.addColorStop(0.35, `rgba(16, 185, 129, ${0.10 * glowFactor})`);
-        turfGlow.addColorStop(0.70, `rgba(14, 116, 144, ${0.03 * glowFactor})`);
+        turfGlow.addColorStop(0, `rgba(16, 185, 129, ${0.20 * glowFactor})`);
+        turfGlow.addColorStop(0.35, `rgba(16, 185, 129, ${0.08 * glowFactor})`);
+        turfGlow.addColorStop(0.70, `rgba(14, 116, 144, ${0.02 * glowFactor})`);
         turfGlow.addColorStop(1, 'rgba(7, 11, 20, 0)');
         ctx.fillStyle = turfGlow;
         ctx.fillRect(0, 0, width, height);

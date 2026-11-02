@@ -173,7 +173,7 @@ export const GlowingEdgeCard: React.FC<GlowingEdgeCardProps> = ({
       )}
       
       {/* 2. Contenedor Interior: Superficie sólida oscura pura con borde base transparente/sutil */}
-      <div className="relative z-10 w-full flex-1 flex flex-col rounded-[inherit] bg-white/[0.02] border border-white/[0.08] backdrop-blur-sm">
+      <div className="relative z-10 w-full flex-1 flex flex-col rounded-[inherit] bg-[#070b14]/75 border border-white/[0.08] backdrop-blur-md">
         {children}
       </div>
     </div>
