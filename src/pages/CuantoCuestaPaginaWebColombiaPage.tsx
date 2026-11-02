@@ -148,6 +148,8 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
                 alt="Juan Pablo Chacón"
                 width={36}
                 height={36}
+                loading="lazy"
+                decoding="async"
                 className="w-9 h-9 rounded-full object-cover border border-white/20 shrink-0"
               />
               <div>

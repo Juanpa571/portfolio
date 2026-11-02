@@ -324,146 +324,49 @@ const pages = [
     ],
     h1: '¿Cuánto cuesta una página web en Colombia? Precios reales y guía completa 2026.',
     mainHtml: `
-      <article class="max-w-4xl mx-auto px-6 py-16 sm:py-24 text-left font-sans">
-        <header class="mb-12 border-b border-black/10 pb-8">
-          <a href="/" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-black/60 hover:text-black mb-6">
-            ← Volver al inicio
-          </a>
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-black leading-tight mb-4">
+      <main class="relative min-h-screen bg-transparent text-slate-100 overflow-hidden font-sans selection:bg-cyan-500 selection:text-slate-950">
+        <header class="relative z-10 pt-32 pb-12 sm:pt-40 sm:pb-16 max-w-[680px] mx-auto px-4 sm:px-6">
+          <nav aria-label="Miga de pan" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-sans text-slate-400">
+            <a href="/" class="hover:text-white transition-colors">Inicio</a>
+            <span class="text-slate-600">/</span>
+            <span class="text-slate-200 font-semibold">Precios Web Colombia 2026</span>
+          </nav>
+          <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-[-0.035em] text-white leading-[1.12] mb-6">
             ¿Cuánto cuesta una página web en Colombia? Precios reales y guía completa 2026.
           </h1>
-          <p class="text-base sm:text-lg text-black/75 leading-relaxed">
-            Guía financiera y técnica actualizada para empresarios y profesionales independientes. Analizamos tarifas de mercado, costos de infraestructura y cómo evitar sobrecostos recurrentes al contratar desarrollo web.
-          </p>
-          <div class="mt-4 pt-4 border-t border-black/10 text-xs font-mono text-black/60 flex flex-wrap gap-4">
-            <span>Por Juan Pablo Chacón</span>
-            <span>•</span>
-            <span>Actualizado: 2026</span>
-            <span>•</span>
-            <span>Lectura técnica: 8 min</span>
+          <div class="pt-4 pb-6 border-y border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-sans text-slate-400">
+            <div class="flex items-center gap-3">
+              <img src="/juan-pablo-chacon.jpg" alt="Juan Pablo Chacón" width="36" height="36" loading="lazy" decoding="async" class="w-9 h-9 rounded-full object-cover border border-white/20 shrink-0" />
+              <div>
+                <div class="text-white font-medium text-xs">Por Juan Pablo Chacón</div>
+                <div class="text-xs text-slate-400">Fundador &amp; Diseñador Web en JP Studios</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 text-slate-400 text-xs">
+              <span>Actualizado: 2026</span>
+              <span class="text-slate-600">•</span>
+              <span>8 min de lectura</span>
+            </div>
+          </div>
+          <div class="pt-8 space-y-5 text-base sm:text-lg text-slate-300 leading-relaxed font-normal max-w-prose">
+            <p>
+              Si estás buscando crear una página web para tu empresa en Colombia, es muy probable que te hayas encontrado con un panorama confuso: mientras un diseñador independiente te ofrece una web por $400.000 COP en tres días, una agencia de publicidad te cotiza la misma solicitud en $8.000.000 COP con un plazo de dos meses.
+            </p>
+            <p>
+              ¿A qué se debe semejante disparidad de precios? ¿Por qué los presupuestos varían tanto y qué estás pagando realmente en cada caso?
+            </p>
+            <p>
+              La respuesta corta es que en el mercado digital no existe un único producto llamado &ldquo;página web&rdquo;. Comprar una plantilla prefabricada que tarda 5 segundos en abrir en celulares y que nadie encuentra en Google no es lo mismo que encargar una herramienta de ventas a la medida, diseñada para posicionar de primero en tu ciudad y recibir contactos directos en WhatsApp todos los días.
+            </p>
+            <div class="my-6 pl-5 border-l-2 border-slate-600 text-slate-200 text-sm sm:text-base italic leading-relaxed">
+              &ldquo;Para el 90% de las empresas y profesionales en Colombia, pagar más de $4.000.000 COP por un sitio informativo es un sobrecosto innecesario, pero pagar menos de $1.000.000 COP suele ser una pérdida de dinero en un folleto digital invisible que nadie encontrará.&rdquo;
+            </div>
+            <p>
+              En esta guía práctica analizamos componente por componente cuánto vale realmente el dominio, el hosting, el diseño y el mantenimiento técnico para 2026, con tarifas transparentes y sin sorpresas de última hora.
+            </p>
           </div>
         </header>
-
-        <section class="space-y-12 text-sm sm:text-base text-black/80 leading-relaxed">
-          <div>
-            <h2 class="text-2xl font-bold text-black mb-4">¿Qué factores determinan el costo de una página web?</h2>
-            <p class="mb-4">
-              El presupuesto de un sitio web profesional no se define al azar ni por metros cuadrados digitales; responde a cinco componentes técnicos esenciales que determinan la velocidad de carga, la seguridad de las transacciones y la visibilidad orgánica en buscadores:
-            </p>
-            <div class="space-y-4">
-              <h3 class="text-lg font-semibold text-black">1. Nombre de dominio (.com o .co)</h3>
-              <p>La dirección exclusiva de tu empresa en internet. Un dominio comercial internacional (.com) o territorial (.co) tiene una inversión estándar de $60.000 a $120.000 COP anuales. Es fundamental que el registro quede siempre a nombre del titular de la empresa y no de la agencia intermediaria.</p>
-
-              <h3 class="text-lg font-semibold text-black">2. Servidor de alojamiento (Hosting)</h3>
-              <p>La infraestructura física donde residen los archivos. Mientras un hosting compartido tradicional en cPanel oscila entre $250.000 y $700.000 COP al año y suele saturarse ante picos de tráfico, las arquitecturas serverless modernas alojadas en redes perimetrales globales permiten servir sitios ultrarrápidos con costo de hospedaje mensual de $0 COP.</p>
-
-              <h3 class="text-lg font-semibold text-black">3. Certificado de seguridad SSL (HTTPS)</h3>
-              <p>Protocolo indispensable para encriptar los datos transmitidos entre el navegador del visitante y el servidor. Garantiza el candado de seguridad obligatorio para no ser penalizado por los navegadores modernos y proteger la privacidad de los formularios.</p>
-
-              <h3 class="text-lg font-semibold text-black">4. Diseño de interfaz (UI/UX) y Programación</h3>
-              <p>El núcleo del desarrollo. La diferencia entre adaptar una plantilla prefabricada con decenas de scripts innecesarios y programar código limpio a medida en React 19 optimizado para cumplir con los estándares de rendimiento establecidos por <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer" class="underline text-black font-medium">Google PageSpeed Insights</a>.</p>
-            </div>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold text-black mb-4">Precios del mercado por tipo de página web (2026)</h2>
-            <p class="mb-4">
-              En el mercado actual existen rangos tarifarios claramente diferenciados según el propósito comercial y la tecnología empleada:
-            </p>
-            <div class="overflow-x-auto my-6 border border-black/10 rounded-xl">
-              <table class="w-full text-left text-sm">
-                <thead class="bg-black/5 font-semibold text-black border-b border-black/10">
-                  <tr>
-                    <th class="p-3">Tipo de Sitio Web</th>
-                    <th class="p-3">Rango de Inversión</th>
-                    <th class="p-3">Tiempo de Entrega</th>
-                    <th class="p-3">Perfil Recomendado</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-black/10">
-                  <tr>
-                    <td class="p-3 font-medium">Plantilla básica WordPress / Creadores</td>
-                    <td class="p-3">$400.000 – $900.000 COP</td>
-                    <td class="p-3">5 a 10 días</td>
-                    <td class="p-3">Proyectos personales con presupuesto muy limitado.</td>
-                  </tr>
-                  <tr>
-                    <td class="p-3 font-medium">Landing Page One-Page de Alta Conversión</td>
-                    <td class="p-3">$1.200.000 – $1.800.000 COP</td>
-                    <td class="p-3">10 a 14 días</td>
-                    <td class="p-3">Campañas publicitarias, servicios específicos y venta directa.</td>
-                  </tr>
-                  <tr>
-                    <td class="p-3 font-medium">Sitio Web Corporativo Multi-Página</td>
-                    <td class="p-3">$2.200.000 – $3.800.000 COP</td>
-                    <td class="p-3">14 a 21 días</td>
-                    <td class="p-3">Empresas consolidadas que requieren posicionamiento local en Google.</td>
-                  </tr>
-                  <tr>
-                    <td class="p-3 font-medium">Catálogo Interactivo / Plataforma a Medida</td>
-                    <td class="p-3">$4.000.000 a más de $8.000.000 COP</td>
-                    <td class="p-3">21 a 45 días</td>
-                    <td class="p-3">Empresas con amplio inventario o integraciones complejas.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold text-black mb-4">Costos recurrentes que debes prever en tu presupuesto anual</h2>
-            <p class="mb-4">
-              Un error frecuente al contratar desarrollo web es evaluar únicamente el costo inicial de lanzamiento sin proyectar los gastos de mantenimiento técnico que exige la operación en el tiempo:
-            </p>
-            <div class="space-y-3">
-              <p><strong>• Renovación de Dominio y Hospedaje:</strong> Entre $60.000 y $800.000 COP anuales según el proveedor y el tipo de servidor contratado.</p>
-              <p><strong>• Soporte Preventivo y Seguridad:</strong> Actualización periódica de dependencias, copias de seguridad de respaldo y monitoreo de disponibilidad.</p>
-              <p><strong>• Licenciamiento de Herramientas:</strong> Constructores visuales y plugins comerciales que cobran suscripciones anuales en dólares para mantener sus parches de seguridad activos.</p>
-            </div>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold text-black mb-4">Checklist: 5 preguntas clave antes de contratar un diseñador o agencia</h2>
-            <p class="mb-4">Antes de realizar cualquier anticipo o firmar un contrato comercial, valida estos cinco criterios indispensables de transparencia:</p>
-            <ol class="list-decimal pl-5 space-y-2">
-              <li><strong>¿El dominio y el hosting quedarán registrados a nombre de mi empresa?</strong> Exige ser el titular legal exclusivo de tus credenciales de acceso.</li>
-              <li><strong>¿Cuánto tardará la página web en cargar en celulares con conexión móvil 4G?</strong> Debe certificar tiempos inferiores a 2.5 segundos según métricas Core Web Vitals.</li>
-              <li><strong>¿El proyecto incluye marcado estructurado Schema.org para Google Maps?</strong> Clave para aparecer en el paquete local y ser citado por motores de IA.</li>
-              <li><strong>¿Existen mensualidades obligatorias forzadas para que la web siga activa?</strong> Asegúrate de no quedar atrapado en contratos de permanencia no deseados.</li>
-              <li><strong>¿Me entregarán el código fuente completo al finalizar el desarrollo?</strong> El activo digital debe pertenecer 100% a tu negocio desde el día de entrega.</li>
-            </ol>
-          </div>
-
-          <div>
-            <h2 class="text-2xl font-bold text-black mb-4">Tarifas y planes claros en JP Studios</h2>
-            <p class="mb-4">
-              En JP Studios trabajamos bajo un esquema de presupuesto cerrado llave en mano, garantizando entrega en 14 a 21 días sin mensualidades forzadas:
-            </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-              <div class="p-5 border border-black/10 rounded-xl bg-black/[0.02]">
-                <h3 class="font-bold text-black text-lg mb-1">Web One-Page Pro</h3>
-                <div class="text-2xl font-extrabold text-black mb-2">$ 1.500.000 <span class="text-xs font-normal">COP</span></div>
-                <p class="text-xs text-black/70">Diseño directo para captar clientes en celulares con alta velocidad de conversión.</p>
-              </div>
-              <div class="p-5 border border-black/20 rounded-xl bg-black/[0.04]">
-                <h3 class="font-bold text-black text-lg mb-1">Web Corporativa SEO</h3>
-                <div class="text-2xl font-extrabold text-black mb-2">$ 2.500.000 <span class="text-xs font-normal">COP</span></div>
-                <p class="text-xs text-black/70">Múltiples secciones, marcado Schema.org local y optimización para liderar en Google.</p>
-              </div>
-              <div class="p-5 border border-black/10 rounded-xl bg-black/[0.02]">
-                <h3 class="font-bold text-black text-lg mb-1">Catálogo Comercial</h3>
-                <div class="text-2xl font-extrabold text-black mb-2">$ 3.500.000 <span class="text-xs font-normal">COP</span></div>
-                <p class="text-xs text-black/70">Filtro instantáneo de productos y rutas de cotización directa por WhatsApp y correo.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer class="mt-16 pt-8 border-t border-black/10 text-xs text-black/60 flex flex-col sm:flex-row justify-between gap-4">
-          <span>JP Studios · Juan Pablo Chacón · Santiago de Cali</span>
-          <span>hola@jpchacon.com · WhatsApp: +57 317 737 1301</span>
-        </footer>
-      </article>
+      </main>
     `,
   },
 ];
@@ -519,8 +422,12 @@ for (const page of pages) {
 
   // Inject or replace dedicated semantic static content for this subpage
   if (page.mainHtml) {
-    if (html.includes('<main>')) {
-      html = html.replace(/<main>[\s\S]*?<\/main>/i, `<main>${page.mainHtml}</main>`);
+    if (page.route === 'cuanto-cuesta-una-pagina-web-en-colombia') {
+      // Do not inject modulepreload for chunk to keep initial 500kbps bandwidth 100% focused on critical CSS
+      // Replace main hero with nocturnal masthead and content
+      html = html.replace(/<main class="relative z-10 overflow-x-hidden">[\s\S]*?<\/main>/i, page.mainHtml);
+    } else if (html.includes('<main class="relative z-10 overflow-x-hidden">')) {
+      html = html.replace(/<main class="relative z-10 overflow-x-hidden">[\s\S]*?<\/main>/i, `<main>${page.mainHtml}</main>`);
     } else {
       html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root"><main>${page.mainHtml}</main></div>`);
     }
