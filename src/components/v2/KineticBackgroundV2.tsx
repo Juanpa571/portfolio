@@ -66,11 +66,11 @@ export const KineticBackgroundV2: React.FC = () => {
       celestialStars.length = 0;
       const rand = createPrng(4821);
 
-      // A) CAPA PROFUNDA (Microestrellas lejanas / Polvo estelar cósmico): ~130 puntos
-      const deepCount = 130;
+      // A) CAPA PROFUNDA (Microestrellas lejanas / Polvo estelar cósmico): ~160 puntos
+      const deepCount = 160;
       for (let i = 0; i < deepCount; i++) {
         const xPct = rand();
-        const yPct = rand() * 0.78; // Distribución amplia por toda la bóveda
+        const yPct = rand() * 0.96; // Distribución amplia por todo el firmamento (cero franjas vacías)
         const radius = 0.45 + rand() * 0.35; // Puntos ultrafinos (0.45px - 0.80px)
         const baseAlpha = 0.12 + rand() * 0.26;
         const freq1 = 0.4 + rand() * 0.8;
@@ -84,11 +84,11 @@ export const KineticBackgroundV2: React.FC = () => {
         celestialStars.push({ xPct, yPct, radius, baseAlpha, freq1, freq2, phase1, phase2, color, isBright: false });
       }
 
-      // B) CAPA MEDIA (Estrellas nítidas con titileo multi-frecuencia): ~55 puntos
-      const midCount = 55;
+      // B) CAPA MEDIA (Estrellas nítidas con titileo multi-frecuencia): ~65 puntos
+      const midCount = 65;
       for (let i = 0; i < midCount; i++) {
         const xPct = rand();
-        const yPct = rand() * 0.70;
+        const yPct = rand() * 0.94;
         const radius = 0.85 + rand() * 0.45; // 0.85px - 1.30px
         const baseAlpha = 0.35 + rand() * 0.35;
         const freq1 = 0.8 + rand() * 1.4;
@@ -102,7 +102,7 @@ export const KineticBackgroundV2: React.FC = () => {
         celestialStars.push({ xPct, yPct, radius, baseAlpha, freq1, freq2, phase1, phase2, color, isBright: false });
       }
 
-      // C) CAPA PRINCIPAL (Estrellas de Navegación / Puntos de Luz de Alta Claridad): 11 estrellas
+      // C) CAPA PRINCIPAL (Estrellas de Navegación / Puntos de Luz de Alta Claridad): 15 estrellas
       const brightCoords = [
         { x: 0.12, y: 0.14 },
         { x: 0.24, y: 0.08 },
@@ -115,6 +115,10 @@ export const KineticBackgroundV2: React.FC = () => {
         { x: 0.18, y: 0.28 },
         { x: 0.61, y: 0.29 },
         { x: 0.82, y: 0.33 },
+        { x: 0.28, y: 0.58 },
+        { x: 0.45, y: 0.68 },
+        { x: 0.72, y: 0.62 },
+        { x: 0.88, y: 0.74 },
       ];
       brightCoords.forEach((pt, idx) => {
         const radius = 1.45 + (idx % 3) * 0.25; // 1.45px - 1.95px
@@ -150,7 +154,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const angle = (30 + Math.random() * 8) * (Math.PI / 180);
       const speed = 12 + Math.random() * 6;
       const startX = Math.random() * (w * 0.65);
-      const startY = Math.random() * (h * 0.28);
+      const startY = Math.random() * (h * 0.38);
       const length = 75 + Math.random() * 45;
       const maxLife = 40 + Math.floor(Math.random() * 20);
 
@@ -513,15 +517,26 @@ export const KineticBackgroundV2: React.FC = () => {
       const mouseDx = (mouseX - 0.5) * 45;
       const mouseDy = (mouseY - 0.5) * 20;
 
-      // 1.1 Resplandor de la Vía Láctea / Polvo Cósmico Sutil (Nebulosa tenue en la bóveda superior derecha)
+      // 1.1 Resplandor de la Vía Láctea / Polvo Cósmico Sutil (Nebulosa tenue en la bóveda)
       const cosmicNebula = ctx.createRadialGradient(
-        width * 0.75, height * 0.18, 20,
-        width * 0.75, height * 0.18, Math.max(width * 0.50, 420)
+        width * 0.70, height * 0.28, 30,
+        width * 0.70, height * 0.28, Math.max(width * 0.70, 550)
       );
-      cosmicNebula.addColorStop(0, 'rgba(30, 58, 138, 0.06)');
-      cosmicNebula.addColorStop(0.5, 'rgba(14, 165, 233, 0.025)');
+      cosmicNebula.addColorStop(0, 'rgba(30, 58, 138, 0.07)');
+      cosmicNebula.addColorStop(0.5, 'rgba(14, 165, 233, 0.028)');
       cosmicNebula.addColorStop(1, 'rgba(7, 11, 20, 0)');
       ctx.fillStyle = cosmicNebula;
+      ctx.fillRect(0, 0, width, height);
+
+      // Resplandor celestial secundario suave en el cuadrante inferior izquierdo
+      const ambientNightSky = ctx.createRadialGradient(
+        width * 0.25, height * 0.70, 30,
+        width * 0.25, height * 0.70, Math.max(width * 0.65, 520)
+      );
+      ambientNightSky.addColorStop(0, 'rgba(14, 165, 233, 0.035)');
+      ambientNightSky.addColorStop(0.5, 'rgba(30, 58, 138, 0.015)');
+      ambientNightSky.addColorStop(1, 'rgba(7, 11, 20, 0)');
+      ctx.fillStyle = ambientNightSky;
       ctx.fillRect(0, 0, width, height);
 
       // 1.2 Bóveda Estelar Multi-Capa con Titileo Orgánico
@@ -616,13 +631,19 @@ export const KineticBackgroundV2: React.FC = () => {
       }
 
       // =========================================================================
-      // 2. CIUDAD NOCTURNA CENTRADA Y FIRMAMENTO ESTELAR CONTINUO (CERO FRANJAS)
+      // 2. TRANSICIÓN SEDOSA: HERO = NOCHE ESTRELLADA PURA -> SCROLL = CIUDAD
       // =========================================================================
-      // La ciudad reposa con sutileza y bokeh óptico desde el primer instante en el Hero,
-      // eliminando vacíos o franjas oscuras y ganando profundidad con el scroll.
-      const scrollFactor = Math.min(currentScrollY / 350, 1);
-      const cityAlpha = 0.72 + scrollFactor * 0.15; // 0.72 en reposo heroico, 0.87 en scroll
-      const glowFactor = 0.80 + scrollFactor * 0.20;
+      // En Hero (scroll <= 25px): Solo firmamento estrellado cósmico (cityAlpha = 0).
+      // En Scroll (scroll > 25px): La ciudad nocturna emerge suavemente con curva smoothstep.
+      const scrollThreshold = 25;
+      const scrollRange = 340;
+      const rawScrollProgress = Math.min(Math.max((currentScrollY - scrollThreshold) / scrollRange, 0), 1);
+      // Curva smoothstep cúbica (3x^2 - 2x^3) para una revelación cinematográfica sin cortes
+      const smoothProgress = rawScrollProgress * rawScrollProgress * (3 - 2 * rawScrollProgress);
+      const cityAlpha = smoothProgress * 0.85;
+      const glowFactor = smoothProgress;
+      // Parallax vertical: la ciudad se eleva sutilmente (35px) desde el horizonte conforme avanza el scroll
+      const cityRiseY = (1 - smoothProgress) * 35;
 
       if (cityRendered && cityAlpha > 0.005) {
 
@@ -643,19 +664,19 @@ export const KineticBackgroundV2: React.FC = () => {
         // 2.2 Pintado de Capa Lejana Difuminada (Bokeh atmosférico suave)
         ctx.save();
         ctx.globalAlpha = 0.55 * cityAlpha;
-        ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 - (scrollProgress * 15), width, height + 60);
+        ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 + cityRiseY - (scrollProgress * 15), width, height + 60);
         ctx.restore();
 
         // 2.3 Pintado de Capa Cercana Difuminada (Bokeh óptico de 3.5px que no interfiere con la lectura)
         ctx.save();
         ctx.globalAlpha = 0.75 * cityAlpha;
-        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 26), width, height + 60);
+        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 + cityRiseY - (scrollProgress * 26), width, height + 60);
         ctx.restore();
 
         // 2.4 Silueta de Parque y Árboles Difuminada
         ctx.save();
         ctx.globalAlpha = 0.85 * cityAlpha;
-        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 36), width, height + 80);
+        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 + cityRiseY - (scrollProgress * 36), width, height + 80);
         ctx.restore();
 
         // 2.5 Resplandor de Horizonte Urbano Azul Profundo en la base
