@@ -33,7 +33,7 @@ export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'cyan' }) => {
             Ingeniería web de alto rendimiento para negocios que compiten por los primeros lugares en Google.
           </p>
 
-          {/* Acciones de conversión destiladas: 1 Botón Rey + 1 Enlace Sutil */}
+          {/* Acciones de conversión destiladas con respuesta háptica (:active scale-97) */}
           <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-3">
             <a
               href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo,%20quiero%20cotizar%20el%20dise%C3%B1o%20y%20desarrollo%20web%20para%20mi%20negocio"
@@ -55,10 +55,10 @@ export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'cyan' }) => {
 
             <a
               href="/cuanto-cuesta-una-pagina-web-en-colombia"
-              className="px-4 py-4 text-slate-300 hover:text-white text-sm sm:text-base font-medium transition-colors duration-150 flex items-center gap-1.5 group"
+              className="px-5 py-4 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent hover:border-white/10 active:scale-[0.97] active:translate-y-0 text-sm sm:text-base font-medium transition-all duration-150 flex items-center gap-1.5 group cursor-pointer"
             >
               <span>Precios 2026</span>
-              <span className="text-slate-400 group-hover:text-white transition-colors">↗</span>
+              <span className="text-slate-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150">↗</span>
             </a>
           </div>
 
