@@ -70,7 +70,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const deepCount = 130;
       for (let i = 0; i < deepCount; i++) {
         const xPct = rand();
-        const yPct = rand() * 0.72; // Distribución amplia por la bóveda
+        const yPct = rand() * 0.78; // Distribución amplia por toda la bóveda
         const radius = 0.45 + rand() * 0.35; // Puntos ultrafinos (0.45px - 0.80px)
         const baseAlpha = 0.12 + rand() * 0.26;
         const freq1 = 0.4 + rand() * 0.8;
@@ -88,7 +88,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const midCount = 55;
       for (let i = 0; i < midCount; i++) {
         const xPct = rand();
-        const yPct = rand() * 0.62;
+        const yPct = rand() * 0.70;
         const radius = 0.85 + rand() * 0.45; // 0.85px - 1.30px
         const baseAlpha = 0.35 + rand() * 0.35;
         const freq1 = 0.8 + rand() * 1.4;
@@ -178,7 +178,7 @@ export const KineticBackgroundV2: React.FC = () => {
       const canvasH = Math.floor(h * dpr);
       const isMobile = w < 1024;
       // Horizonte bajo: sitúa la ciudad en la base de la pantalla
-      const horizonY = isMobile ? Math.floor(canvasH * 0.90) : Math.floor(canvasH * 0.88);
+      const horizonY = isMobile ? Math.floor(canvasH * 0.92) : Math.floor(canvasH * 0.91);
 
       // =========================================================================
       // 1. CAPA LEJANA (Far Skyline: Panorama continuo y denso de rascacielos)
@@ -393,7 +393,7 @@ export const KineticBackgroundV2: React.FC = () => {
         }
 
         parkCtx.fillStyle = '#070b14';
-        parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 2 * dpr);
+        parkCtx.fillRect(0, horizonY - 2 * dpr, canvasW, canvasH - horizonY + 120 * dpr);
       }
 
       // =========================================================================
@@ -522,7 +522,7 @@ export const KineticBackgroundV2: React.FC = () => {
       cosmicNebula.addColorStop(0.5, 'rgba(14, 165, 233, 0.025)');
       cosmicNebula.addColorStop(1, 'rgba(7, 11, 20, 0)');
       ctx.fillStyle = cosmicNebula;
-      ctx.fillRect(0, 0, width, height * 0.65);
+      ctx.fillRect(0, 0, width, height);
 
       // 1.2 Bóveda Estelar Multi-Capa con Titileo Orgánico
       const starParallaxX = mouseDx * 0.06;
@@ -616,15 +616,15 @@ export const KineticBackgroundV2: React.FC = () => {
       }
 
       // =========================================================================
-      // 2. APARICIÓN DE LA CIUDAD NOCTURNA Y EL COLOR EN EL BODY
+      // 2. CIUDAD NOCTURNA CENTRADA Y FIRMAMENTO ESTELAR CONTINUO (CERO FRANJAS)
       // =========================================================================
-      // En Hero (scroll < 70px): la ciudad duerme en silencio (minimalismo puro).
-      // En Body (scroll >= 70px): la ciudad florece suavemente de 0.0 a 0.85.
-      const bodyScrollProgress = Math.min(Math.max((currentScrollY - 70) / 380, 0), 1);
-      const cityAlpha = bodyScrollProgress * 0.85;
+      // La ciudad reposa con sutileza y bokeh óptico desde el primer instante en el Hero,
+      // eliminando vacíos o franjas oscuras y ganando profundidad con el scroll.
+      const scrollFactor = Math.min(currentScrollY / 350, 1);
+      const cityAlpha = 0.72 + scrollFactor * 0.15; // 0.72 en reposo heroico, 0.87 en scroll
+      const glowFactor = 0.80 + scrollFactor * 0.20;
 
       if (cityRendered && cityAlpha > 0.005) {
-        const glowFactor = cityAlpha / 0.85;
 
         // 2.1 Halo Atmosférico Cian Nocturno Centrado y Calibrado
         const skyGlowX = width * 0.50 + mouseDx * 0.12;
@@ -643,19 +643,19 @@ export const KineticBackgroundV2: React.FC = () => {
         // 2.2 Pintado de Capa Lejana Difuminada (Bokeh atmosférico suave)
         ctx.save();
         ctx.globalAlpha = 0.55 * cityAlpha;
-        ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 - (scrollProgress * 15), width, height);
+        ctx.drawImage(blurredFarCanvas, mouseDx * 0.10, mouseDy * 0.05 - (scrollProgress * 15), width, height + 60);
         ctx.restore();
 
         // 2.3 Pintado de Capa Cercana Difuminada (Bokeh óptico de 3.5px que no interfiere con la lectura)
         ctx.save();
         ctx.globalAlpha = 0.75 * cityAlpha;
-        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 26), width, height);
+        ctx.drawImage(blurredNearCanvas, mouseDx * 0.22, mouseDy * 0.10 - (scrollProgress * 26), width, height + 60);
         ctx.restore();
 
         // 2.4 Silueta de Parque y Árboles Difuminada
         ctx.save();
         ctx.globalAlpha = 0.85 * cityAlpha;
-        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 36), width, height);
+        ctx.drawImage(blurredParkCanvas, mouseDx * 0.35, mouseDy * 0.15 - (scrollProgress * 36), width, height + 80);
         ctx.restore();
 
         // 2.5 Resplandor de Horizonte Urbano Azul Profundo en la base
@@ -680,7 +680,7 @@ export const KineticBackgroundV2: React.FC = () => {
       zenithVignette.addColorStop(0.60, 'rgba(7, 11, 20, 0.35)');
       zenithVignette.addColorStop(1, 'rgba(7, 11, 20, 0)');
       ctx.fillStyle = zenithVignette;
-      ctx.fillRect(0, 0, width, height * 0.38);
+      ctx.fillRect(0, 0, width, height);
 
       // Bucle de animación continuo para el titileo estelar orgánico
       if (!document.hidden) {
