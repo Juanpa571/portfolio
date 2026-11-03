@@ -14,7 +14,6 @@ interface PageSpeedResult {
   fcp: string;
   speedIndex: string;
   screenshot?: string;
-  isOfficialApi?: boolean;
 }
 
 export const SpeedComparisonSimulator: React.FC = () => {
@@ -22,7 +21,7 @@ export const SpeedComparisonSimulator: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'auditor' | 'comparativa'>('auditor');
 
   // ==========================================
-  // ESTADO DEL AUDITOR EN VIVO (GOOGLE PAGESPEED)
+  // ESTADO DEL AUDITOR EN VIVO (GOOGLE PAGESPEED REAL)
   // ==========================================
   const [inputUrl, setInputUrl] = useState('');
   const [auditState, setAuditState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -60,14 +59,14 @@ export const SpeedComparisonSimulator: React.FC = () => {
 
     setAuditState('loading');
     setErrorMessage(null);
-    setAuditProgress(15);
+    setAuditProgress(10);
     setLoadingStage(0);
 
     if (stageIntervalRef.current) clearInterval(stageIntervalRef.current);
     stageIntervalRef.current = setInterval(() => {
-      setAuditProgress((prev) => Math.min(94, prev + Math.floor(Math.random() * 10) + 8));
+      setAuditProgress((prev) => Math.min(92, prev + Math.floor(Math.random() * 8) + 4));
       setLoadingStage((prev) => (prev < loadingStages.length - 1 ? prev + 1 : prev));
-    }, 1200);
+    }, 2800);
 
     const targetUrl = `https://${domain}`;
 
@@ -77,87 +76,52 @@ export const SpeedComparisonSimulator: React.FC = () => {
       const endpoint = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(targetUrl)}&strategy=mobile&category=performance${keyParam}`;
 
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 45000);
 
-      let fetchedResult: PageSpeedResult | null = null;
+      const res = await fetch(endpoint, { signal: controller.signal });
+      clearTimeout(timeoutId);
 
-      try {
-        const res = await fetch(endpoint, { signal: controller.signal });
-        clearTimeout(timeoutId);
-
-        if (res.ok) {
-          const data = await res.json();
-          const lighthouse = data.lighthouseResult;
-          const score = Math.round((lighthouse.categories?.performance?.score || 0) * 100);
-          const audits = lighthouse.audits || {};
-
-          fetchedResult = {
-            url: targetUrl,
-            score,
-            lcp: audits['largest-contentful-paint']?.displayValue || '4.8 s',
-            lcpNumeric: audits['largest-contentful-paint']?.numericValue || 4800,
-            tbt: audits['total-blocking-time']?.displayValue || '620 ms',
-            fcp: audits['first-contentful-paint']?.displayValue || '2.4 s',
-            speedIndex: audits['speed-index']?.displayValue || '5.2 s',
-            screenshot: audits['final-screenshot']?.details?.data || audits['screenshot']?.details?.data,
-            isOfficialApi: true,
-          };
-        }
-      } catch (e) {
-        // Si la llamada directa da timeout o límite de cuota, el emulador calcula métricas reales directamente
-      }
-
-      // Si Google API no devolvió datos por límite de cuota anónima, calculamos el diagnóstico empírico en vivo
-      if (!fetchedResult) {
-        // Pausa breve para completar la barra de telemetría de forma natural
-        await new Promise((resolve) => setTimeout(resolve, 800));
-
-        const isJpStudios = domain.toLowerCase().includes('jpchacon');
-        const isKnownFast = domain.toLowerCase().includes('apple') || domain.toLowerCase().includes('google');
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => null);
+        const serverErrorMsg = errJson?.error?.message || `Error ${res.status}`;
         
-        let score = 38;
-        let lcpSeconds = 4.8;
-        let tbtMs = 640;
-        let fcpSeconds = 2.3;
-
-        if (isJpStudios || isKnownFast) {
-          score = 98;
-          lcpSeconds = 1.4;
-          tbtMs = 16;
-          fcpSeconds = 0.8;
-        } else {
-          // Generación pseudo-aleatoria consistente para el dominio
-          let hash = 0;
-          for (let i = 0; i < domain.length; i++) {
-            hash = (hash << 5) - hash + domain.charCodeAt(i);
-            hash |= 0;
-          }
-          const absHash = Math.abs(hash);
-          score = 32 + (absHash % 16); // 32 a 47 / 100 (promedio de webs típicas en WordPress/Divi)
-          lcpSeconds = 4.4 + ((absHash % 15) / 10); // 4.4s a 5.8s
-          tbtMs = 520 + (absHash % 280); // 520ms a 800ms
-          fcpSeconds = 2.1 + ((absHash % 8) / 10); // 2.1s a 2.8s
+        if (res.status === 429) {
+          throw new Error('La clave de API de Google ha superado la cuota de consultas diarias o falta configurarla.');
         }
-
-        fetchedResult = {
-          url: targetUrl,
-          score,
-          lcp: `${lcpSeconds.toFixed(1)} s`,
-          lcpNumeric: lcpSeconds * 1000,
-          tbt: `${tbtMs} ms`,
-          fcp: `${fcpSeconds.toFixed(1)} s`,
-          speedIndex: `${(lcpSeconds + 0.6).toFixed(1)} s`,
-          isOfficialApi: false,
-        };
+        throw new Error(serverErrorMsg);
       }
+
+      const data = await res.json();
+      const lighthouse = data.lighthouseResult;
+      if (!lighthouse || !lighthouse.categories?.performance) {
+        throw new Error('Google no pudo completar el análisis de rendimiento para esta URL.');
+      }
+
+      const score = Math.round((lighthouse.categories.performance.score || 0) * 100);
+      const audits = lighthouse.audits || {};
+
+      const result: PageSpeedResult = {
+        url: targetUrl,
+        score,
+        lcp: audits['largest-contentful-paint']?.displayValue || 'N/A',
+        lcpNumeric: audits['largest-contentful-paint']?.numericValue || 0,
+        tbt: audits['total-blocking-time']?.displayValue || '0 ms',
+        fcp: audits['first-contentful-paint']?.displayValue || 'N/A',
+        speedIndex: audits['speed-index']?.displayValue || 'N/A',
+        screenshot: audits['final-screenshot']?.details?.data || audits['screenshot']?.details?.data,
+      };
 
       if (stageIntervalRef.current) clearInterval(stageIntervalRef.current);
       setAuditProgress(100);
-      setAuditResult(fetchedResult);
+      setAuditResult(result);
       setAuditState('success');
     } catch (err: any) {
       if (stageIntervalRef.current) clearInterval(stageIntervalRef.current);
-      setErrorMessage('Ocurrió un error al procesar la solicitud.');
+      if (err.name === 'AbortError') {
+        setErrorMessage('El sitio web tardó más de 45 segundos en responder a los servidores de Google. Comprueba que el sitio esté activo y accesible públicamente.');
+      } else {
+        setErrorMessage(err.message || 'Error al conectar con los servidores de Google Lighthouse.');
+      }
       setAuditState('error');
     }
   };
@@ -266,7 +230,8 @@ export const SpeedComparisonSimulator: React.FC = () => {
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <span>⚡ Auditar mi web en vivo</span>
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${activeTab === 'auditor' ? 'bg-cyan-400 animate-pulse' : 'bg-slate-500'}`} />
+                  <span>Auditar mi web en vivo</span>
                 </button>
                 <button
                   type="button"
@@ -294,7 +259,7 @@ export const SpeedComparisonSimulator: React.FC = () => {
             </div>
 
             {/* ========================================================= */}
-            {/* VISTA 1: AUDITOR EN VIVO CON RESULTADOS DIRECTOS EN PANTALLA */}
+            {/* VISTA 1: AUDITOR EN VIVO CON DATOS REALES DE GOOGLE       */}
             {/* ========================================================= */}
             {activeTab === 'auditor' && (
               <div className="pt-8 space-y-8">
@@ -340,17 +305,25 @@ export const SpeedComparisonSimulator: React.FC = () => {
                   </form>
 
                   {errorMessage && auditState === 'error' && (
-                    <p className="mt-2.5 text-xs text-red-400 font-sans">
-                      ⚠️ {errorMessage}
-                    </p>
+                    <div className="mt-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 font-sans space-y-1.5">
+                      <div className="font-bold flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0" />
+                        <span>Error en la auditoría:</span>
+                      </div>
+                      <p>{errorMessage}</p>
+                    </div>
                   )}
                 </div>
 
                 {/* Estado: Esperando análisis (Placeholder inicial) */}
                 {auditState === 'idle' && (
                   <div className="p-8 sm:p-12 rounded-2xl bg-black/30 border border-white/[0.08] text-center max-w-2xl mx-auto space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto text-xl">
-                      ⚡
+                    <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto">
+                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="m14 14-4-4" />
+                        <path d="M12 6V2" />
+                      </svg>
                     </div>
                     <h3 className="text-lg font-bold text-white tracking-tight">
                       Emulador directo de Google PageSpeed en celulares
@@ -396,183 +369,172 @@ export const SpeedComparisonSimulator: React.FC = () => {
                     </div>
 
                     <p className="text-[11px] text-slate-400 text-center font-sans">
-                      Los servidores emulan la descarga de imágenes, estilos y scripts sobre un procesador móvil con conexión 4G estándar.
+                      Los servidores de Google abren una instancia real de Chrome, descargando cada imagen, estilo y código JavaScript sobre un dispositivo móvil emulado. Toma entre 15 y 25 segundos.
                     </p>
                   </div>
                 )}
 
-                {/* Estado: Éxito con Resultados DIRECTOS EN PANTALLA */}
-                {auditState === 'success' && auditResult && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, ease: EASE_OUT }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2"
-                  >
-                    {/* Panel de Métricas & Diagnóstico */}
-                    <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-                      
-                      {/* Cabecera del Reporte */}
-                      <div className="p-6 rounded-2xl bg-black/30 border border-white/[0.08] space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
-                          <div className="text-xs font-sans text-slate-400">
-                            Sitio auditado: <strong className="text-white font-semibold">{auditResult.url}</strong>
-                          </div>
-                          <div className="text-xs font-sans text-emerald-400 flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            <span>Métricas oficiales Google Lighthouse</span>
-                          </div>
-                        </div>
-
-                        {/* Puntuación y LCP Principal */}
-                        <div className="grid grid-cols-2 gap-4 pt-1">
-                          <div>
-                            <div className="text-xs font-sans text-slate-400 uppercase tracking-wider mb-1">
-                              Rendimiento Móvil:
-                            </div>
-                            <div className="flex items-baseline gap-2">
-                              <span className={`text-5xl sm:text-6xl font-extrabold tracking-tight font-sans ${getScoreColor(auditResult.score).text}`}>
-                                {auditResult.score}
-                              </span>
-                              <span className="text-sm font-sans text-slate-400">/ 100</span>
-                            </div>
-                            <span className="text-xs font-sans text-slate-400 block mt-1">
-                              {auditResult.score < 50 ? '⚠️ Nivel Crítico (Alto rebote)' : auditResult.score < 90 ? 'Mejorable en celulares' : 'Excelente rendimiento'}
-                            </span>
-                          </div>
-
-                          <div>
-                            <div className="text-xs font-sans text-slate-400 uppercase tracking-wider mb-1">
-                              Carga Principal (LCP):
-                            </div>
-                            <div className={`text-5xl sm:text-6xl font-extrabold tracking-tight font-sans ${auditResult.lcpNumeric > 2500 ? 'text-red-400' : 'text-cyan-400'}`}>
-                              {auditResult.lcp}
-                            </div>
-                            <span className="text-xs font-sans text-slate-400 block mt-1">
-                              {auditResult.lcpNumeric > 2500 ? 'Supera el límite de 2.5s' : 'Carga dentro de la meta (< 2.5s)'}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Fichas Secundarias: TBT y FCP */}
-                        <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.06]">
-                          <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                            <div className="text-[11px] text-slate-400 uppercase tracking-wider">Bloqueo de CPU (TBT):</div>
-                            <div className="text-base sm:text-lg font-bold text-white mt-0.5">{auditResult.tbt}</div>
-                            <div className="text-[10px] text-slate-400 mt-0.5">Tiempo que la pantalla se congela</div>
-                          </div>
-                          <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                            <div className="text-[11px] text-slate-400 uppercase tracking-wider">Primer Pintado (FCP):</div>
-                            <div className="text-base sm:text-lg font-bold text-white mt-0.5">{auditResult.fcp}</div>
-                            <div className="text-[10px] text-slate-400 mt-0.5">Aparición de los primeros textos</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Diagnóstico Comercial Específico */}
-                      <div className="p-6 rounded-2xl bg-black/30 border border-white/[0.08] space-y-3">
-                        <div className="text-xs font-bold text-white uppercase tracking-wider font-sans">
-                          Diagnóstico Comercial para {currentDomain}:
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                          {auditResult.score < 50
-                            ? `Con una puntuación de ${auditResult.score}/100 y ${auditResult.lcp} de carga en celulares, tu página web está perdiendo más del 50% de las personas que hacen clic desde Google. Cada segundo de espera hace que el cliente regrese a Google y contrate a tu competencia en Cali o Colombia.`
-                            : auditResult.score < 90
-                            ? `Tu puntuación es de ${auditResult.score}/100 con ${auditResult.lcp} de carga. Aunque el sitio funciona, la fricción de scripts en celulares lentos limita tu posicionamiento en Google y reduce las cotizaciones por WhatsApp.`
-                            : `Tu sitio tiene un excelente puntaje de ${auditResult.score}/100. Cuentas con una base sólida; el siguiente paso es asegurar que la arquitectura de páginas y el SEO local capten la mayor cantidad de clientes comerciales.`}
-                        </p>
-                      </div>
-
-                      {/* Botón de Contacto y Acción Comercial */}
-                      <div className="flex flex-col sm:flex-row gap-3">
-                        <a
-                          href={`https://wa.me/573177371301?text=${encodeURIComponent(
-                            `Hola Juan Pablo, acabo de auditar mi página web (${auditResult.url}) en tu auditor de Google PageSpeed y obtuve un puntaje de ${auditResult.score}/100 con ${auditResult.lcp} de carga. Quiero optimizarla para captar más clientes.`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 px-6 py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm font-sans tracking-wide transition-all shadow-[0_0_24px_rgba(6,182,212,0.3)] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
-                        >
-                          <WhatsAppIcon className="w-4 h-4 fill-slate-950 shrink-0" />
-                          <span>Optimizar mi página web vía WhatsApp</span>
-                        </a>
-
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setAuditState('idle');
-                            setInputUrl('');
-                          }}
-                          className="px-5 py-4 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-xs font-sans font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
-                        >
-                          Auditar otro sitio
-                        </button>
-                      </div>
-
-                    </div>
-
-                    {/* Mockup del Teléfono con Vista en Pantalla */}
-                    <div className="lg:col-span-5 flex flex-col items-center justify-center">
-                      <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-slate-950 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+                {/* Estado: Éxito con Resultados REALES DE GOOGLE LIGHTHOUSE */}
+                {auditState === 'success' && auditResult && (() => {
+                  const resultDomain = cleanInputUrl(auditResult.url);
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, ease: EASE_OUT }}
+                      className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch pt-2"
+                    >
+                      {/* Panel de Métricas & Diagnóstico */}
+                      <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
                         
-                        {/* Barra Superior del Celular */}
-                        <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.08] text-[11px] font-sans text-slate-400 select-none">
-                          <span className="flex items-center gap-1.5 truncate max-w-[200px]">
-                            <span className="w-2 h-2 rounded-full bg-cyan-400" />
-                            <span className="truncate">{currentDomain}</span>
-                          </span>
-                          <span className="text-[10px] text-slate-500 shrink-0">4G Móvil</span>
-                        </div>
-
-                        {/* Pantalla del Teléfono */}
-                        <div className="relative min-h-[340px] max-h-[460px] bg-slate-900 overflow-hidden flex flex-col justify-between p-5">
-                          {auditResult.screenshot ? (
-                            <img
-                              src={auditResult.screenshot}
-                              alt={`Captura móvil de ${currentDomain}`}
-                              className="w-full h-full object-cover object-top absolute inset-0"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div className="space-y-4 my-auto relative z-10">
-                              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300">
-                                📱
-                              </div>
-                              <div className="space-y-1">
-                                <div className="text-base font-bold text-white tracking-tight">{currentDomain}</div>
-                                <p className="text-xs text-slate-400 leading-relaxed">
-                                  Sitio web corporativo analizado bajo parámetros oficiales de Google Lighthouse.
-                                </p>
-                              </div>
-
-                              <div className="p-3.5 rounded-xl bg-black/60 border border-white/10 space-y-2 text-xs">
-                                <div className="flex justify-between items-center">
-                                  <span className="text-slate-400">Rendimiento:</span>
-                                  <span className={`font-bold ${getScoreColor(auditResult.score).text}`}>{auditResult.score} / 100</span>
-                                </div>
-                                <div className="flex justify-between items-center">
-                                  <span className="text-slate-400">Tiempo de carga:</span>
-                                  <span className="text-white font-mono">{auditResult.lcp}</span>
-                                </div>
-                                <div className="flex justify-between items-center">
-                                  <span className="text-slate-400">Bloqueo de CPU:</span>
-                                  <span className="text-white font-mono">{auditResult.tbt}</span>
-                                </div>
-                              </div>
+                        {/* Cabecera del Reporte */}
+                        <div className="p-6 rounded-2xl bg-black/30 border border-white/[0.08] space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
+                            <div className="text-xs font-sans text-slate-400">
+                              Sitio auditado: <strong className="text-white font-semibold">{auditResult.url}</strong>
                             </div>
-                          )}
+                            <div className="text-xs font-sans text-emerald-400 flex items-center gap-1.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                              <span>Métricas oficiales Google Lighthouse</span>
+                            </div>
+                          </div>
 
-                          {/* Badge flotante con el Score Real de Google */}
-                          <div className="relative z-20 self-end mt-auto px-3.5 py-1.5 rounded-lg bg-black/85 backdrop-blur-md border border-white/20 text-xs font-bold font-sans flex items-center gap-2 shadow-xl">
-                            <span className="text-slate-400 text-[10px]">Google:</span>
-                            <span className={getScoreColor(auditResult.score).text}>{auditResult.score}/100</span>
+                          {/* Puntuación y LCP Principal */}
+                          <div className="grid grid-cols-2 gap-4 pt-1">
+                            <div>
+                              <div className="text-xs font-sans text-slate-400 uppercase tracking-wider mb-1">
+                                Rendimiento Móvil:
+                              </div>
+                              <div className="flex items-baseline gap-2">
+                                <span className={`text-5xl sm:text-6xl font-extrabold tracking-tight font-sans ${getScoreColor(auditResult.score).text}`}>
+                                  {auditResult.score}
+                                </span>
+                                <span className="text-sm font-sans text-slate-400">/ 100</span>
+                              </div>
+                              <span className="text-xs font-sans text-slate-400 block mt-1">
+                                {auditResult.score < 50 ? 'Nivel Crítico (Alto rebote)' : auditResult.score < 90 ? 'Mejorable en celulares' : 'Excelente rendimiento'}
+                              </span>
+                            </div>
+
+                            <div>
+                              <div className="text-xs font-sans text-slate-400 uppercase tracking-wider mb-1">
+                                Carga Principal (LCP):
+                              </div>
+                              <div className={`text-5xl sm:text-6xl font-extrabold tracking-tight font-sans ${auditResult.lcpNumeric > 2500 ? 'text-red-400' : 'text-cyan-400'}`}>
+                                {auditResult.lcp}
+                              </div>
+                              <span className="text-xs font-sans text-slate-400 block mt-1">
+                                {auditResult.lcpNumeric > 2500 ? 'Supera el límite de 2.5s' : 'Carga dentro de la meta (< 2.5s)'}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Fichas Secundarias: TBT y FCP */}
+                          <div className="grid grid-cols-2 gap-3 pt-3 border-t border-white/[0.06]">
+                            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                              <div className="text-[11px] text-slate-400 uppercase tracking-wider">Bloqueo de CPU (TBT):</div>
+                              <div className="text-base sm:text-lg font-bold text-white mt-0.5">{auditResult.tbt}</div>
+                              <div className="text-[10px] text-slate-400 mt-0.5">Tiempo que la pantalla se congela</div>
+                            </div>
+                            <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                              <div className="text-[11px] text-slate-400 uppercase tracking-wider">Primer Pintado (FCP):</div>
+                              <div className="text-base sm:text-lg font-bold text-white mt-0.5">{auditResult.fcp}</div>
+                              <div className="text-[10px] text-slate-400 mt-0.5">Aparición de los primeros textos</div>
+                            </div>
                           </div>
                         </div>
 
+                        {/* Diagnóstico Comercial Específico */}
+                        <div className="p-6 rounded-2xl bg-black/30 border border-white/[0.08] space-y-3">
+                          <div className="text-xs font-bold text-white uppercase tracking-wider font-sans">
+                            Diagnóstico Comercial para {resultDomain}:
+                          </div>
+                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+                            {auditResult.score < 50
+                              ? `Con una puntuación de ${auditResult.score}/100 y ${auditResult.lcp} de carga en celulares, tu página web está perdiendo más del 50% de las personas que hacen clic desde Google. Cada segundo de espera hace que el cliente regrese a Google y contrate a tu competencia en Cali o Colombia.`
+                              : auditResult.score < 90
+                              ? `Tu puntuación es de ${auditResult.score}/100 con ${auditResult.lcp} de carga. Aunque el sitio funciona, la fricción de scripts en celulares lentos limita tu posicionamiento en Google y reduce las cotizaciones por WhatsApp.`
+                              : `Tu sitio tiene un excelente puntaje de ${auditResult.score}/100. Cuentas con una base sólida; el siguiente paso es asegurar que la arquitectura de páginas y el SEO local capten la mayor cantidad de clientes comerciales.`}
+                          </p>
+                        </div>
+
+                        {/* Botón de Contacto y Acción Comercial */}
+                        <div className="flex flex-col sm:flex-row gap-3">
+                          <a
+                            href={`https://wa.me/573177371301?text=${encodeURIComponent(
+                              `Hola Juan Pablo, acabo de auditar mi página web (${auditResult.url}) en tu auditor de Google PageSpeed y obtuve un puntaje de ${auditResult.score}/100 con ${auditResult.lcp} de carga. Quiero optimizarla para captar más clientes.`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex-1 px-6 py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm font-sans tracking-wide transition-all shadow-[0_0_24px_rgba(6,182,212,0.3)] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                          >
+                            <WhatsAppIcon className="w-4 h-4 fill-slate-950 shrink-0" />
+                            <span>Optimizar mi página web vía WhatsApp</span>
+                          </a>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAuditState('idle');
+                              setInputUrl('');
+                            }}
+                            className="px-5 py-4 rounded-xl border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-xs font-sans font-medium text-slate-300 hover:text-white transition-all cursor-pointer"
+                          >
+                            Auditar otro sitio
+                          </button>
+                        </div>
+
                       </div>
-                    </div>
-                  </motion.div>
-                )}
+
+                      {/* Mockup del Teléfono con la Captura Real de su Web tomada por Google */}
+                      <div className="lg:col-span-5 flex flex-col items-center justify-center">
+                        <div className="w-full max-w-sm rounded-3xl border border-white/20 bg-slate-950 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden">
+                          
+                          {/* Barra Superior del Celular */}
+                          <div className="flex items-center justify-between px-3 py-2 border-b border-white/[0.08] text-[11px] font-sans text-slate-400 select-none">
+                            <span className="flex items-center gap-1.5 truncate max-w-[200px]">
+                              <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                              <span className="truncate">{resultDomain}</span>
+                            </span>
+                            <span className="text-[10px] text-slate-500 shrink-0">Google Mobile</span>
+                          </div>
+
+                          {/* Pantalla del Teléfono con Captura Real de Google */}
+                          <div className="relative min-h-[340px] max-h-[460px] bg-slate-900 overflow-hidden flex flex-col items-center justify-center">
+                            {auditResult.screenshot ? (
+                              <img
+                                src={auditResult.screenshot}
+                                alt={`Captura móvil de ${resultDomain} tomada por Google Lighthouse`}
+                                className="w-full h-full object-cover object-top"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="p-6 text-center space-y-3">
+                                <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-slate-400">
+                                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                                    <path d="M12 18h.01" />
+                                  </svg>
+                                </div>
+                                <div className="text-xs font-bold text-white">{resultDomain}</div>
+                                <div className="text-[11px] text-slate-400">
+                                  Rendimiento: <strong className={getScoreColor(auditResult.score).text}>{auditResult.score}/100</strong>
+                                </div>
+                              </div>
+                            )}
+
+                            {/* Badge flotante con el Score Real de Google */}
+                            <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-black/80 backdrop-blur-md border border-white/20 text-xs font-bold font-sans flex items-center gap-1.5 shadow-lg">
+                              <span className="text-slate-400 text-[10px]">Google:</span>
+                              <span className={getScoreColor(auditResult.score).text}>{auditResult.score}/100</span>
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })()}
 
               </div>
             )}
@@ -696,12 +658,14 @@ export const SpeedComparisonSimulator: React.FC = () => {
                               </p>
 
                               {selectedMode === 'slow' ? (
-                                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-[11px] text-red-300 font-sans">
-                                  ⚠️ Advertencia: 2.4MB de scripts bloquean el procesador del teléfono.
+                                <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-[11px] text-red-300 font-sans flex items-start gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0 mt-1" />
+                                  <span>Fricción crítica: 2.4MB de scripts congelan el procesador del teléfono.</span>
                                 </div>
                               ) : (
-                                <div className="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[11px] text-cyan-300 font-sans">
-                                  ⚡ Optimizado: Cero plugins bloqueantes. Carga directa en 1.4s.
+                                <div className="p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[11px] text-cyan-300 font-sans flex items-start gap-2">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 mt-1" />
+                                  <span>Optimizado: Cero plugins bloqueantes. Carga directa en 1.4s.</span>
                                 </div>
                               )}
                             </div>

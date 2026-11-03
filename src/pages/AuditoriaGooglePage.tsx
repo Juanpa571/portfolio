@@ -209,7 +209,7 @@ export const AuditoriaGooglePage: React.FC<AuditoriaGooglePageProps> = ({ onNavi
                   </div>
                   {domainError && (
                     <p className="mt-2 text-xs text-rose-400 flex items-center gap-1.5 font-mono">
-                      <span>⚠</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />
                       <span>{domainError}</span>
                     </p>
                   )}
