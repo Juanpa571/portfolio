@@ -12,7 +12,7 @@ export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'cyan' }) => {
   }, []);
 
   return (
-    <section id="hero" data-ambient-theme={accentPalette} className="relative min-h-[88vh] lg:min-h-screen pt-36 pb-20 lg:pt-44 lg:pb-32 bg-transparent text-slate-100 flex flex-col justify-center">
+    <section id="hero" data-ambient-theme={accentPalette} className="relative min-h-[88vh] lg:min-h-[92vh] pt-32 pb-16 lg:pt-40 lg:pb-24 bg-transparent text-slate-100 flex flex-col justify-center">
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto">
         

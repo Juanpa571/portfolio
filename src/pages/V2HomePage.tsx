@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { MetaTags } from '../components/seo/MetaTags';
 import { HeaderV2 } from '../components/v2/HeaderV2';
 import { HeroV2 } from '../components/v2/HeroV2';
@@ -8,6 +9,9 @@ import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
 // Importaciones dinámicas (Code Splitting) para componentes Below-the-Fold (Optimización TBT & LCP)
 const PainDiagnosisV2 = lazy(() =>
   import('../components/v2/PainDiagnosisV2').then((m) => ({ default: m.PainDiagnosisV2 }))
+);
+const SpeedComparisonSimulator = lazy(() =>
+  import('../components/v2/SpeedComparisonSimulator').then((m) => ({ default: m.SpeedComparisonSimulator }))
 );
 const ServicesV2 = lazy(() =>
   import('../components/v2/ServicesV2').then((m) => ({ default: m.ServicesV2 }))
@@ -30,6 +34,13 @@ const FooterV2 = lazy(() =>
 
 export const V2HomePage: React.FC = () => {
   const [showBelowFold, setShowBelowFold] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     // Si el usuario llega con ancla o ya scrolleó, montar inmediatamente
@@ -73,6 +84,12 @@ export const V2HomePage: React.FC = () => {
         canonicalUrl="https://jpchacon.com/"
       />
       
+      {/* Indicador sutil de progreso de scroll en el borde superior */}
+      <motion.div
+        className="fixed top-0 left-0 right-0 h-[2px] bg-cyan-400 z-50 origin-left pointer-events-none select-none"
+        style={{ scaleX }}
+      />
+
       {/* Fondo Cinético Vivo (Above the Fold) */}
       <KineticBackgroundV2 />
 
@@ -80,17 +97,23 @@ export const V2HomePage: React.FC = () => {
       <HeaderV2 logoPalette="cyan" />
 
       <main className="relative z-10 overflow-x-hidden">
-        {/* Bloque 1: Hero Section Minimalista */}
+        {/* Bloque 1: Hero Section Minimalista con altura 92vh (Visual Cliffhanger) */}
         <HeroV2 accentPalette="cyan" />
+
+        {/* Barra de Telemetría Arquitectónica (Asoma sobre el pliegue 92vh como gancho visual orgánico) */}
+        <TelemetryMetricsBar accentPalette="cyan" />
 
         {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
         {showBelowFold && (
           <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
-            {/* Barra de Telemetría Arquitectónica */}
-            <TelemetryMetricsBar accentPalette="cyan" />
-
             {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
             <PainDiagnosisV2 accentPalette="cyan" />
+
+            {/* Divisor Minimalista */}
+            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+
+            {/* Bloque Interactivo: Simulador Didáctico de Velocidad y Conversión */}
+            <SpeedComparisonSimulator />
 
             {/* Divisor Minimalista */}
             <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />

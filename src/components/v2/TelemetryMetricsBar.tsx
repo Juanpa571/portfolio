@@ -8,36 +8,44 @@ export interface TelemetryMetricsBarProps {
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const metricVariants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 16, scale: 0.98 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.45,
       ease: EASE_OUT,
-      delay: i * 0.1,
+      delay: i * 0.08,
     },
   }),
 };
 
 export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accentPalette = 'cyan' }) => {
   const accentClass = accentPalette === 'cyan' ? 'text-cyan-400' : 'text-emerald-400';
+  const borderHover = accentPalette === 'cyan' ? 'hover:border-cyan-500/25' : 'hover:border-emerald-500/25';
 
   const metrics = [
     {
       value: '24/7',
+      tag: 'Indexación Activa',
       label: 'Visibilidad en Google',
-      desc: 'Tu negocio activo cuando buscan tus servicios',
+      desc: 'Tu negocio activo cuando buscan tus servicios en Cali y Colombia',
+      isLive: true,
     },
     {
       value: '1 Clic',
+      tag: 'Conversión Directa',
       label: 'Contacto Directo',
-      desc: 'Rutas fáciles para llamadas y cotizaciones',
+      desc: 'Rutas inmediatas a WhatsApp y llamadas sin formularios pesados',
+      isLive: false,
     },
     {
       value: '< 2.5s',
-      label: 'Carga Rápida',
-      desc: 'Navegación fluida en cualquier celular',
+      tag: 'Garantía Técnica',
+      label: 'Carga Rápida en Celular',
+      desc: 'Navegación instantánea en redes 4G que evita el abandono de clientes',
+      isLive: false,
     },
   ];
 
@@ -51,11 +59,22 @@ export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accent
               custom={idx}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-30px' }}
+              viewport={{ once: true, margin: '-20px' }}
               variants={metricVariants}
-              className="p-4 sm:p-5 -m-2 sm:-m-3 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-white/[0.03] border border-transparent hover:border-white/10 group cursor-default"
+              className={`p-4 sm:p-5 -m-2 sm:-m-3 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-white/[0.035] border border-transparent ${borderHover} group cursor-default`}
             >
-              <div className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold ${accentClass} tracking-tight font-sans transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] origin-left inline-block`}>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-slate-300 transition-colors">
+                  {m.tag}
+                </span>
+                {m.isLive && (
+                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>En línea</span>
+                  </span>
+                )}
+              </div>
+              <div className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold ${accentClass} tracking-tight font-sans transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] origin-left inline-block`}>
                 {m.value}
               </div>
               <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1.5 transition-colors duration-200 group-hover:text-white">
