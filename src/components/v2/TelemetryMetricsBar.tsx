@@ -64,11 +64,11 @@ export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accent
               className={`p-4 sm:p-5 -m-2 sm:-m-3 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-white/[0.035] border border-transparent ${borderHover} group cursor-default`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-slate-300 transition-colors">
+                <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-slate-400 group-hover:text-slate-300 transition-colors">
                   {m.tag}
                 </span>
                 {m.isLive && (
-                  <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
+                  <span className="flex items-center gap-1.5 text-[11px] font-sans font-medium text-emerald-400">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span>En línea</span>
                   </span>
@@ -77,10 +77,10 @@ export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accent
               <div className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold ${accentClass} tracking-tight font-sans transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] origin-left inline-block`}>
                 {m.value}
               </div>
-              <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1.5 transition-colors duration-200 group-hover:text-white">
+              <div className="text-xs sm:text-sm font-bold text-slate-200 mt-1.5 transition-colors duration-200 group-hover:text-white font-sans">
                 {m.label}
               </div>
-              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-snug">
+              <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5 leading-snug font-sans">
                 {m.desc}
               </div>
             </motion.div>

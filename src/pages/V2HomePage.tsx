@@ -97,15 +97,15 @@ export const V2HomePage: React.FC = () => {
       <HeaderV2 logoPalette="cyan" />
 
       <main className="relative z-10 overflow-x-hidden">
-        {/* Bloque 1: Hero Section Minimalista con altura 92vh (Visual Cliffhanger) */}
+        {/* Bloque 1: Hero Section Minimalista (Ocupa el 100% de la pantalla: min-h-screen) */}
         <HeroV2 accentPalette="cyan" />
-
-        {/* Barra de Telemetría Arquitectónica (Asoma sobre el pliegue 92vh como gancho visual orgánico) */}
-        <TelemetryMetricsBar accentPalette="cyan" />
 
         {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
         {showBelowFold && (
           <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+            {/* Barra de Telemetría Arquitectónica */}
+            <TelemetryMetricsBar accentPalette="cyan" />
+
             {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
             <PainDiagnosisV2 accentPalette="cyan" />
 
