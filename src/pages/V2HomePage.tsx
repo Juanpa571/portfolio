@@ -7,9 +7,6 @@ import { TelemetryMetricsBar } from '../components/v2/TelemetryMetricsBar';
 import { KineticBackgroundV2 } from '../components/v2/KineticBackgroundV2';
 
 // Importaciones dinámicas (Code Splitting) para componentes Below-the-Fold (Optimización TBT & LCP)
-const PainDiagnosisV2 = lazy(() =>
-  import('../components/v2/PainDiagnosisV2').then((m) => ({ default: m.PainDiagnosisV2 }))
-);
 const SpeedComparisonSimulator = lazy(() =>
   import('../components/v2/SpeedComparisonSimulator').then((m) => ({ default: m.SpeedComparisonSimulator }))
 );
@@ -106,19 +103,13 @@ export const V2HomePage: React.FC = () => {
             {/* Barra de Telemetría Arquitectónica */}
             <TelemetryMetricsBar accentPalette="cyan" />
 
-            {/* Bloque 2: Diagnóstico y Agitación del Dolor Comercial */}
-            <PainDiagnosisV2 accentPalette="cyan" />
-
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
-
-            {/* Bloque Interactivo: Simulador Didáctico de Velocidad y Conversión */}
+            {/* Bloque Interactivo: Auditor de Rendimiento Google Lighthouse en Vivo */}
             <SpeedComparisonSimulator />
 
             {/* Divisor Minimalista */}
             <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 3: Solución y Pilares del Servicio */}
+            {/* Bloque 2: Solución y Pilares del Servicio */}
             <ServicesV2 />
 
             {/* Divisor Minimalista */}

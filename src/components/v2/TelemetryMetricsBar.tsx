@@ -31,21 +31,18 @@ export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accent
       tag: 'Indexación Activa',
       label: 'Visibilidad en Google',
       desc: 'Tu negocio activo cuando buscan tus servicios en Cali y Colombia',
-      isLive: true,
     },
     {
       value: '1 Clic',
       tag: 'Conversión Directa',
       label: 'Contacto Directo',
       desc: 'Rutas inmediatas a WhatsApp y llamadas sin formularios pesados',
-      isLive: false,
     },
     {
       value: '< 2.5s',
       tag: 'Garantía Técnica',
       label: 'Carga Rápida en Celular',
       desc: 'Navegación instantánea en redes 4G que evita el abandono de clientes',
-      isLive: false,
     },
   ];
 
@@ -63,16 +60,10 @@ export const TelemetryMetricsBar: React.FC<TelemetryMetricsBarProps> = ({ accent
               variants={metricVariants}
               className={`p-4 sm:p-5 -m-2 sm:-m-3 rounded-2xl transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:bg-white/[0.035] border border-transparent ${borderHover} group cursor-default`}
             >
-              <div className="flex items-center justify-between mb-2">
+              <div className="mb-2">
                 <span className="text-[11px] font-sans font-semibold uppercase tracking-wider text-slate-400 group-hover:text-slate-300 transition-colors">
                   {m.tag}
                 </span>
-                {m.isLive && (
-                  <span className="flex items-center gap-1.5 text-[11px] font-sans font-medium text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>En línea</span>
-                  </span>
-                )}
               </div>
               <div className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold ${accentClass} tracking-tight font-sans transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] origin-left inline-block`}>
                 {m.value}
