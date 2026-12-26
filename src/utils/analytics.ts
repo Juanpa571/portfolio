@@ -56,6 +56,7 @@ export const trackWhatsAppClick = (options: {
   location: 'header' | 'header_drawer' | 'hero' | 'pricing' | 'faq' | 'footer' | 'posicionar_web' | 'seo_cali' | 'not_found' | 'floating_cta';
   label?: string;
   subject?: string;
+  clickOnly?: boolean;
 }): void => {
   const { location, label, subject } = options;
 
@@ -67,6 +68,8 @@ export const trackWhatsAppClick = (options: {
     whatsapp_subject: subject || 'General',
     lead_source: 'whatsapp',
   });
+
+  if (options.clickOnly) return;
 
   // Standard GA4 Lead conversion event
   trackEvent('generate_lead', {

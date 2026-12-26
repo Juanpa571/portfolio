@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { MetaTags } from '../components/seo/MetaTags';
 import { HeaderV2 } from '../components/v2/HeaderV2';
@@ -30,48 +30,12 @@ const FooterV2 = lazy(() =>
 );
 
 export const V2HomePage: React.FC = () => {
-  const [showBelowFold, setShowBelowFold] = useState(false);
-
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    // Si el usuario llega con ancla o ya scrolleó, montar inmediatamente
-    if (typeof window !== 'undefined' && (window.scrollY > 20 || window.location.hash)) {
-      setShowBelowFold(true);
-      return;
-    }
-
-    const triggerMount = () => {
-      setShowBelowFold(true);
-    };
-
-    window.addEventListener('scroll', triggerMount, { once: true, passive: true });
-    window.addEventListener('touchstart', triggerMount, { once: true, passive: true });
-    window.addEventListener('wheel', triggerMount, { once: true, passive: true });
-
-    let idleId: any;
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      idleId = (window as any).requestIdleCallback(triggerMount, { timeout: 7000 });
-    } else {
-      idleId = setTimeout(triggerMount, 6000);
-    }
-
-    return () => {
-      window.removeEventListener('scroll', triggerMount);
-      window.removeEventListener('touchstart', triggerMount);
-      window.removeEventListener('wheel', triggerMount);
-      if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
-        (window as any).cancelIdleCallback(idleId);
-      } else {
-        clearTimeout(idleId);
-      }
-    };
-  }, []);
 
   return (
     <div className="min-h-screen bg-transparent text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 relative">
@@ -97,48 +61,45 @@ export const V2HomePage: React.FC = () => {
         {/* Bloque 1: Hero Section Minimalista (Ocupa el 100% de la pantalla: min-h-screen) */}
         <HeroV2 accentPalette="cyan" />
 
-        {/* Componentes Below-the-Fold cargados en segundo plano / scroll para blindar LCP y TBT */}
-        {showBelowFold && (
-          <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
-            {/* Barra de Telemetría Arquitectónica */}
-            <TelemetryMetricsBar accentPalette="cyan" />
+        <Suspense fallback={<div className="min-h-screen bg-transparent" />}>
+          {/* Barra de Telemetría Arquitectónica */}
+          <TelemetryMetricsBar accentPalette="cyan" />
 
-            {/* Bloque Interactivo: Auditor de Rendimiento Google Lighthouse en Vivo */}
-            <SpeedComparisonSimulator />
+          {/* Bloque Interactivo: Auditor de Rendimiento Google Lighthouse en Vivo */}
+          <SpeedComparisonSimulator />
 
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Divisor Minimalista */}
+          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 2: Solución y Pilares del Servicio */}
-            <ServicesV2 />
+          {/* Bloque 2: Solución y Pilares del Servicio */}
+          <ServicesV2 />
 
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Divisor Minimalista */}
+          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 4: Casos de Estudio & Prueba Empírica */}
-            <ProjectsV2 />
+          {/* Bloque 4: Casos de Estudio & Prueba Empírica */}
+          <ProjectsV2 />
 
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Divisor Minimalista */}
+          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 5: Metodología y Plazos de Entrega */}
-            <ProcessV2 />
+          {/* Bloque 5: Metodología y Plazos de Entrega */}
+          <ProcessV2 />
 
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Divisor Minimalista */}
+          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 6: Preguntas Frecuentes, Inversión & AEO */}
-            <FaqV2 />
+          {/* Bloque 6: Preguntas Frecuentes, Inversión & AEO */}
+          <FaqV2 />
 
-            {/* Divisor Minimalista */}
-            <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
+          {/* Divisor Minimalista */}
+          <div className="w-full border-t border-white/[0.08]" aria-hidden="true" />
 
-            {/* Bloque 7: Cotizador Interactivo de Cero Fricción & Cierre */}
-            <ContactV2 />
+          {/* Bloque 7: Cotizador Interactivo de Cero Fricción & Cierre */}
+          <ContactV2 />
 
-            <FooterV2 />
-          </Suspense>
-        )}
+          <FooterV2 />
+        </Suspense>
       </main>
     </div>
   );

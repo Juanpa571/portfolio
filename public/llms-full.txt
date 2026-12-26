@@ -123,7 +123,7 @@ En agencias tradicionales se pagan costos de intermediarios, oficinas y demoras 
 ## 6. URLs y Arquitectura de Contenidos
 
 - **Página de Inicio:** https://jpchacon.com/
-- **Diseño Web en Cali:** https://jpchacon.com/diseno-web-cali
+- **Diseño Web en Cali:** https://jpchacon.com/
 - **Posicionar Web en Google:** https://jpchacon.com/posicionar-web-en-google
 - **Posicionamiento Web en Cali:** https://jpchacon.com/posicionamiento-web-cali
 - **Políticas de Privacidad:** https://jpchacon.com/privacidad
