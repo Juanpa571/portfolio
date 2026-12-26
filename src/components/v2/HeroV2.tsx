@@ -60,7 +60,7 @@ export const HeroV2: React.FC<HeroV2Props> = ({ accentPalette = 'cyan' }) => {
               href="/cuanto-cuesta-una-pagina-web-en-colombia"
               className="px-5 py-4 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent hover:border-white/10 active:scale-[0.97] active:translate-y-0 text-sm sm:text-base font-medium transition-all duration-150 flex items-center gap-1.5 group cursor-pointer font-sans"
             >
-              <span>Precios 2026</span>
+              <span>Precios de páginas web en Colombia</span>
               <span className="text-slate-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-150">↗</span>
             </a>
           </div>

@@ -296,7 +296,7 @@ const pages = [
   },
   {
     route: 'cuanto-cuesta-una-pagina-web-en-colombia',
-    title: '¿Cuánto Cuesta una Página Web en Colombia? Precios Reales 2026 — JP Studios',
+    title: '¿Cuánto cuesta una página web en Colombia? | JP Studios',
     description: 'Tarifas 2026 sobre cuánto cuesta una página web en Colombia. Precios de dominio, hosting y desarrollo a medida, sin costos ocultos ni mensualidades forzadas.',
     canonical: 'https://jpchacon.com/cuanto-cuesta-una-pagina-web-en-colombia',
     breadcrumbName: 'Precios Páginas Web Colombia',
@@ -366,6 +366,16 @@ const pages = [
             </p>
           </div>
         </header>
+        <section id="tarifas-jp" class="relative z-10 max-w-4xl mx-auto px-4 py-14 text-slate-300">
+          <h2 class="text-2xl font-extrabold text-white">Tarifas de referencia de JP Studios</h2>
+          <ul class="mt-5 space-y-3">
+            <li>Landing page: $1.500.000 COP de inversión inicial.</li>
+            <li>Web corporativa: $2.500.000 a $3.500.000 COP de inversión inicial.</li>
+            <li>Plataforma a medida: desde $4.000.000 COP. Una tienda depende del catálogo, inventario, pagos e integraciones.</li>
+          </ul>
+          <p class="mt-5">El alojamiento estático puede usar el plan gratuito de Cloudflare dentro de sus límites. El dominio se renueva por separado. El mantenimiento es opcional y se cotiza según las tareas.</p>
+          <a class="inline-block mt-5 text-cyan-400 underline" href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web">Solicitar cotización por WhatsApp</a>
+        </section>
       </main>
     `,
   },
@@ -558,7 +568,7 @@ for (const page of pages) {
       "inLanguage": "es-CO",
       "mainEntityOfPage": page.canonical,
       "datePublished": "2026-09-26T12:00:00Z",
-      "dateModified": "2026-10-05T19:00:00Z",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Person",
         "@id": "https://jpchacon.com/#founder",

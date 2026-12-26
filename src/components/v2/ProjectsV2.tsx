@@ -106,6 +106,20 @@ export const ProjectsV2: React.FC = () => {
                         Catálogo digital de productos y sistema de cotizaciones directas a WhatsApp.
                       </p>
 
+                      <p className="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed">
+                        Para esta papelería de Cali, desarrollé un catálogo web adaptable a celulares
+                        que reemplaza el envío de un PDF pesado. El comprador puede buscar productos
+                        y enviar la referencia por WhatsApp para solicitar una cotización.
+                      </p>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex mt-4 text-sm font-semibold text-cyan-400 hover:text-white underline underline-offset-4"
+                      >
+                        Solicitar cotización por WhatsApp
+                      </a>
+
                       {/* Navegación por pestañas de análisis técnico en Geist Sans */}
                       <div className="mt-6 pt-5 border-t border-white/[0.08]">
                         <div className="flex border-b border-white/[0.08] gap-4 sm:gap-6 text-xs font-sans tracking-wide mb-4">

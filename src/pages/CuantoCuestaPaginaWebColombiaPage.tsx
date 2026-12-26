@@ -58,7 +58,7 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
   return (
     <>
       <MetaTags
-        title="¿Cuánto Cuesta una Página Web en Colombia? Precios Reales 2026 — JP Studios"
+        title="¿Cuánto cuesta una página web en Colombia? | JP Studios"
         description="Tarifas 2026 sobre cuánto cuesta una página web en Colombia. Precios de dominio, hosting y desarrollo a medida, sin costos ocultos ni mensualidades forzadas."
         canonicalUrl="https://jpchacon.com/cuanto-cuesta-una-pagina-web-en-colombia"
       />
@@ -85,8 +85,8 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
                   "name": "JP Studios",
                   "url": "https://jpchacon.com"
                 },
-                "datePublished": "2026-01-15",
-                "dateModified": "2026-03-30",
+                "datePublished": "2026-09-26",
+                "dateModified": "2026-12-26",
                 "mainEntityOfPage": "https://jpchacon.com/cuanto-cuesta-una-pagina-web-en-colombia"
               },
               {
@@ -631,6 +631,32 @@ export const CuantoCuestaPaginaWebColombiaPage: React.FC<CuantoCuestaPaginaWebCo
             <p className="mt-4 text-base text-slate-300 leading-relaxed font-normal">
               Para quienes buscan una solución profesional sin intermediarios: presupuestos cerrados desde el primer día, código a la medida en React 19, hosting serverless con $0 COP mensuales y entrega garantizada en 14 a 21 días.
             </p>
+          </div>
+
+          <div className="mb-8 max-w-prose space-y-4 text-base text-slate-300 leading-relaxed">
+            <p>
+              Estas son referencias de inversión inicial de JP Studios. La cotización final depende
+              del alcance y se confirma antes de comenzar.
+            </p>
+            <ul className="space-y-3 list-disc pl-5">
+              <li><strong className="text-white">Landing page · $1.500.000 COP.</strong> Una página para presentar una oferta y recibir consultas.</li>
+              <li><strong className="text-white">Web corporativa · $2.500.000 a $3.500.000 COP.</strong> El número de secciones, idiomas, formularios y contenidos modifica el alcance.</li>
+              <li><strong className="text-white">Plataforma a medida · desde $4.000.000 COP.</strong> Una tienda puede requerir catálogo, inventario, checkout, pasarela de pagos e integraciones. Su alcance se cotiza por separado.</li>
+            </ul>
+            <p>
+              <strong className="text-white">Hosting y dominio.</strong> El alojamiento estático en el plan gratuito de Cloudflare puede costar $0 COP al mes dentro de sus límites. El dominio se renueva por separado. Servicios adicionales pueden generar cargos.
+            </p>
+            <p>
+              <strong className="text-white">Mantenimiento.</strong> El soporte y las mejoras continuas son opcionales y se cotizan según las tareas. Las comisiones de la pasarela de pagos corresponden al proveedor.
+            </p>
+            <a
+              href="https://wa.me/573177371301?text=Hola%20Juan%20Pablo%2C%20quiero%20cotizar%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex font-semibold text-cyan-400 hover:text-white underline underline-offset-4"
+            >
+              Solicitar cotización por WhatsApp
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
